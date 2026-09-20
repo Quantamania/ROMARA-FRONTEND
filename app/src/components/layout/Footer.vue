@@ -270,7 +270,11 @@ const currentYear = new Date().getFullYear()
       <div class="relative z-10 border-t border-white/10">
         <div class="romara-container flex flex-col items-center gap-2 py-5 text-xs text-white/60 sm:flex-row sm:justify-between">
           <p>© {{ currentYear }} ROMARA Tours and Travel. All Rights Reserved.</p>
-          <p class="text-white/45">Creating Memorable African Journeys</p>
+          <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1" aria-label="Legal">
+            <a href="/privacy" class="transition-colors hover:text-romara-amber">Privacy Policy</a>
+            <span class="text-white/25" aria-hidden="true">·</span>
+            <a href="/terms" class="transition-colors hover:text-romara-amber">Terms &amp; Conditions</a>
+          </nav>
         </div>
       </div>
     </footer>

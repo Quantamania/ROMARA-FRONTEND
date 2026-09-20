@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
 import HomeView from '@/views/HomeView.vue'
 import { adminRoutes, adminAuthGuard } from '@/admin/router/adminRoutes'
+import { installPageMeta } from './meta'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -46,11 +47,18 @@ const router = createRouter({
         // Where the "pay for your booking" links in our emails land. ?ref=
         // pre-fills the reference; the customer still confirms with their email.
         { path: 'pay', name: 'pay', component: () => import('@/views/PayView.vue') },
+        { path: 'privacy', name: 'privacy', component: () => import('@/views/PrivacyView.vue') },
+        { path: 'terms', name: 'terms', component: () => import('@/views/TermsView.vue') },
+        // Catch-all 404 — must stay last within this layout's children.
+        { path: ':pathMatch(.*)*', name: 'not-found', component: () => import('@/views/NotFoundView.vue') },
       ],
     },
     ...adminRoutes,
   ],
 })
+
+// Keep the document title, meta description and social tags in sync per page.
+installPageMeta(router)
 
 router.beforeEach(async (to, _from, next) => {
   const result = await adminAuthGuard(to)

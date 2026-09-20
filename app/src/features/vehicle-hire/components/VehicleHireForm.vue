@@ -311,7 +311,7 @@ function hireAnother() {
             v-for="vehicle in mainVehicles"
             :key="vehicle.key"
             type="button"
-            class="group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-card text-left shadow-card transition-all duration-300 ease-out-expo sm:min-h-[340px]"
+            class="group relative flex min-h-[360px] flex-col justify-end overflow-hidden rounded-card text-left shadow-card transition-all duration-300 ease-out-expo sm:min-h-[420px]"
             :class="formData.vehicle === vehicle.key
               ? 'shadow-glow-amber ring-2 ring-romara-amber sm:-translate-y-1'
               : 'ring-1 ring-romara-green/10 hover:-translate-y-0.5 hover:shadow-elevated'"

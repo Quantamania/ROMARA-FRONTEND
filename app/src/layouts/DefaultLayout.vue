@@ -3,6 +3,7 @@ import NavBar from '@/components/layout/NavBar.vue'
 import Footer from '@/components/layout/Footer.vue'
 import WhatsAppFloatButton from '@/components/layout/WhatsAppFloatButton.vue'
 import MobileTabBar from '@/components/layout/MobileTabBar.vue'
+import CookieBanner from '@/components/layout/CookieBanner.vue'
 </script>
 
 <template>
@@ -38,6 +39,7 @@ import MobileTabBar from '@/components/layout/MobileTabBar.vue'
 
     <WhatsAppFloatButton />
     <MobileTabBar />
+    <CookieBanner />
   </div>
 </template>
 
