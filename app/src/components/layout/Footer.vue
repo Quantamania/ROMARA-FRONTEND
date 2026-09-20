@@ -17,6 +17,7 @@ const quickLinks = [
   { label: 'Safari Packages', href: '/safari-packages' },
   { label: 'Day Trips', href: '/day-trips' },
   { label: 'Airport Transfers', href: '/airport-transfers' },
+  { label: 'Vehicle Hire', href: '/vehicle-hire' },
   { label: 'Destinations', href: '/destinations' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'Reviews', href: '/reviews' },

@@ -6,6 +6,7 @@ import { resolveFromQuery } from '@/features/booking/api/selectedPackage.api'
 import IconPhone from '@/components/icons/IconPhone.vue'
 import IconMail from '@/components/icons/IconMail.vue'
 import IconWhatsapp from '@/components/icons/IconWhatsapp.vue'
+import IconCar from '@/components/icons/IconCar.vue'
 import BookingProgressIndicator from '@/features/booking/components/BookingProgressIndicator.vue'
 import BookingForm from '@/features/booking/components/BookingForm.vue'
 import PaymentInfo from '@/features/booking/components/PaymentInfo.vue'
@@ -72,6 +73,15 @@ const helpOptions: HelpOption[] = [
       <h1 class="max-w-2xl font-heading text-display-sm font-semibold text-balance animate-fade-up sm:text-display">
         Start Your Adventure Today
       </h1>
+
+      <a
+        href="/vehicle-hire"
+        class="mt-6 inline-flex items-center gap-2 rounded-full bg-romara-amber px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-white shadow-soft transition-all duration-300 ease-out-expo hover:-translate-y-0.5 hover:shadow-glow-amber animate-fade-up"
+        style="animation-delay: 120ms"
+      >
+        <IconCar class="h-4 w-4" />
+        Hire a Vehicle
+      </a>
     </div>
   </section>
 

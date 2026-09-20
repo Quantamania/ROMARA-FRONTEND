@@ -51,6 +51,7 @@ const navLinks: NavLink[] = [
       { label: 'Safari Packages', href: '/safari-packages' },
       { label: 'Day Trips', href: '/day-trips' },
       { label: 'Airport Transfers', href: '/airport-transfers' },
+      { label: 'Vehicle Hire', href: '/vehicle-hire' },
     ]
   },
   { label: 'Destinations', href: '/destinations', icon: IconMapPinRoute },
@@ -88,6 +89,7 @@ const isMobileMenuOpen = ref(false)
 const secondaryLinks = [
   { label: 'Day Trips', href: '/day-trips' },
   { label: 'Airport Transfers', href: '/airport-transfers' },
+  { label: 'Vehicle Hire', href: '/vehicle-hire' },
   { label: 'Destinations', href: '/destinations' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'About ROMARA', href: '/about' },

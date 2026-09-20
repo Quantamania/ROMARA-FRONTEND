@@ -296,11 +296,11 @@ function hireAnother() {
       </template>
     </section>
 
-    <!-- Step 2 — the vehicle. Revealed once a route is chosen; scrolled to on route click. -->
+    <!-- Step 2 — the vehicle. Cards stand on their own (no surrounding panel). -->
     <section
       v-if="selectedRoute"
       ref="vehicleSection"
-      class="scroll-mt-24 rounded-card bg-white p-6 shadow-card sm:p-8"
+      class="scroll-mt-24"
     >
       <div class="mb-5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <p class="eyebrow">Step 2 · Choose Your Vehicle</p>
@@ -311,42 +311,45 @@ function hireAnother() {
             v-for="vehicle in mainVehicles"
             :key="vehicle.key"
             type="button"
-            class="group relative flex flex-col overflow-hidden rounded-card bg-white text-left transition-all duration-300 ease-out-expo"
+            class="group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-card text-left shadow-card transition-all duration-300 ease-out-expo sm:min-h-[340px]"
             :class="formData.vehicle === vehicle.key
-              ? 'border-2 border-romara-amber shadow-glow-amber ring-2 ring-romara-amber/25 sm:-translate-y-1'
-              : 'border-2 border-romara-green/12 hover:-translate-y-0.5 hover:border-romara-green/40 hover:shadow-card'"
+              ? 'shadow-glow-amber ring-2 ring-romara-amber sm:-translate-y-1'
+              : 'ring-1 ring-romara-green/10 hover:-translate-y-0.5 hover:shadow-elevated'"
             :aria-pressed="formData.vehicle === vehicle.key"
             @click="selectVehicle(vehicle.key)"
           >
-            <!-- Clear 'Selected' flag so the chosen vehicle is obvious at a glance -->
+            <!-- Full-bleed vehicle photo -->
+            <img
+              v-if="!failedImages.has(vehicle.key)"
+              :src="vehicle.image"
+              :alt="vehicle.name"
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out-expo group-hover:scale-105"
+              @error="onImgError(vehicle.key)"
+              @load="onImgLoad($event, vehicle.key)"
+            />
+            <div v-else class="absolute inset-0 flex items-center justify-center bg-romara-bone px-6 text-romara-green">
+              <div class="w-full max-w-[240px]" v-html="vehicle.svg" />
+            </div>
+
+            <!-- Legibility scrim -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" aria-hidden="true" />
+
+            <!-- Selected flag -->
             <span
               v-if="formData.vehicle === vehicle.key"
-              class="absolute right-2.5 top-2.5 z-10 inline-flex items-center gap-1 rounded-full bg-romara-amber px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-soft"
+              class="absolute right-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-romara-amber px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-soft"
             >
               <IconCheck class="h-3 w-3 [stroke-width:2.5]" />Selected
             </span>
 
-            <div class="relative h-56 overflow-hidden bg-romara-bone text-romara-green sm:h-64">
-              <img
-                v-if="!failedImages.has(vehicle.key)"
-                :src="vehicle.image"
-                :alt="vehicle.name"
-                loading="lazy"
-                class="h-full w-full object-contain p-3 transition-transform duration-500 ease-out-expo group-hover:scale-105"
-                @error="onImgError(vehicle.key)"
-                @load="onImgLoad($event, vehicle.key)"
-              />
-              <div v-else class="flex h-full items-center justify-center px-6">
-                <div class="w-full max-w-[220px] transition-transform duration-500 ease-out-expo group-hover:scale-105" v-html="vehicle.svg" />
-              </div>
-              <span class="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-romara-green/95 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
+            <!-- Content over the image -->
+            <div class="relative p-5">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
                 <IconUsers class="h-3 w-3 text-romara-amber-300" />{{ vehicle.capacity }}
               </span>
-            </div>
-
-            <div class="flex flex-1 flex-col gap-1 p-4">
-              <span class="font-heading text-base font-semibold text-romara-green">{{ vehicle.name }}</span>
-              <p class="text-xs leading-relaxed text-romara-ink-soft">{{ vehicle.desc }}</p>
+              <h3 class="mt-2.5 font-heading text-lg font-semibold text-white drop-shadow-sm">{{ vehicle.name }}</h3>
+              <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-white/80">{{ vehicle.desc }}</p>
             </div>
           </button>
         </div>

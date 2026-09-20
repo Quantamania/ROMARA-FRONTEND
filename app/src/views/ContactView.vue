@@ -4,6 +4,7 @@ import IconPhone from '@/components/icons/IconPhone.vue'
 import IconMail from '@/components/icons/IconMail.vue'
 import IconWhatsapp from '@/components/icons/IconWhatsapp.vue'
 import IconArrowRight from '@/components/icons/IconArrowRight.vue'
+import IconCar from '@/components/icons/IconCar.vue'
 import IconCompass from '@/components/icons/IconCompass.vue'
 import IconFacebook from '@/components/icons/IconFacebook.vue'
 import IconInstagram from '@/components/icons/IconInstagram.vue'
@@ -141,6 +142,15 @@ const socialLinks = [
                 </a>
               </div>
             </div>
+
+            <!-- Vehicle hire CTA -->
+            <a
+              href="/vehicle-hire"
+              class="mt-9 inline-flex items-center gap-2 rounded-full bg-romara-amber px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] text-white shadow-soft transition-all duration-300 ease-out-expo hover:-translate-y-0.5 hover:shadow-glow-amber"
+            >
+              <IconCar class="h-4 w-4" />
+              Hire a Vehicle
+            </a>
           </div>
         </div>
 
