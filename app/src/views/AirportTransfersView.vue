@@ -186,8 +186,9 @@ const whyChooseItems: WhyChooseItem[] = [
               </li>
             </ul>
 
+            <!-- Detail pages aren't built yet — route to vehicle hire for now. -->
             <a
-              :href="`/airport-transfers/${service.slug}`"
+              href="/vehicle-hire"
               class="group/link mt-5 inline-flex items-center gap-1.5 border-t border-romara-green/10 pt-4 text-xs font-bold uppercase tracking-[0.14em] text-romara-green transition-colors hover:text-romara-amber"
             >
               View Details

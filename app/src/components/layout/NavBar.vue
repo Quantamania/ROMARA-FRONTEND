@@ -4,7 +4,6 @@ import { useRoute } from 'vue-router'
 const logoSrc = '/images/logos/logo-transparent.webp'
 import IconChevronDown from '@/components/icons/IconChevronDown.vue'
 import IconMenu from '@/components/icons/IconMenu.vue'
-import IconArrowRight from '@/components/icons/IconArrowRight.vue'
 import IconCompass from '@/components/icons/IconCompass.vue'
 import IconHome from '@/components/icons/IconHome.vue'
 import IconUsers from '@/components/icons/IconUsers.vue'
@@ -13,6 +12,9 @@ import IconMapPinRoute from '@/components/icons/IconMapPinRoute.vue'
 import IconCamera from '@/components/icons/IconCamera.vue'
 import IconTag from '@/components/icons/IconTag.vue'
 import IconHeadset from '@/components/icons/IconHeadset.vue'
+import IconPlaneLanding from '@/components/icons/IconPlaneLanding.vue'
+import IconCar from '@/components/icons/IconCar.vue'
+import IconStar from '@/components/icons/IconStar.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
 import IconPhone from '@/components/icons/IconPhone.vue'
 import IconMail from '@/components/icons/IconMail.vue'
@@ -21,12 +23,18 @@ import IconInstagram from '@/components/icons/IconInstagram.vue'
 import IconTripadvisor from '@/components/icons/IconTripadvisor.vue'
 import IconWhatsapp from '@/components/icons/IconWhatsapp.vue'
 
+interface NavChild {
+  label: string
+  href: string
+  icon: typeof IconCompass
+  desc: string
+}
+
 interface NavLink {
   label: string
   href: string
   icon: typeof IconCompass
-  children?: { label: string; href: string }[]
-  image?: string
+  children?: NavChild[]
 }
 
 const phone = '+254 700 123 456'
@@ -46,12 +54,11 @@ const navLinks: NavLink[] = [
     label: 'Experiences',
     href: '/safari-packages',
     icon: IconBinoculars,
-    image: '/images/booking/maasai-mara-safari.webp',
     children: [
-      { label: 'Safari Packages', href: '/safari-packages' },
-      { label: 'Day Trips', href: '/day-trips' },
-      { label: 'Airport Transfers', href: '/airport-transfers' },
-      { label: 'Vehicle Hire', href: '/vehicle-hire' },
+      { label: 'Safari Packages', href: '/safari-packages', icon: IconBinoculars, desc: 'Multi-day curated safaris' },
+      { label: 'Day Trips', href: '/day-trips', icon: IconCompass, desc: 'Single-day adventures' },
+      { label: 'Airport Transfers', href: '/airport-transfers', icon: IconPlaneLanding, desc: 'Reliable airport pickups' },
+      { label: 'Vehicle Hire', href: '/vehicle-hire', icon: IconCar, desc: '4x4s & vans, by route' },
     ]
   },
   { label: 'Destinations', href: '/destinations', icon: IconMapPinRoute },
@@ -59,20 +66,18 @@ const navLinks: NavLink[] = [
     label: 'Explore',
     href: '/gallery',
     icon: IconCamera,
-    image: '/images/gallery/cheetah.webp',
     children: [
-      { label: 'Gallery', href: '/gallery' },
-      { label: 'Reviews', href: '/reviews' },
+      { label: 'Gallery', href: '/gallery', icon: IconCamera, desc: 'Photos from the wild' },
+      { label: 'Reviews', href: '/reviews', icon: IconStar, desc: 'What our guests say' },
     ]
   },
   {
     label: 'Resources',
     href: '/faq',
     icon: IconTag,
-    image: '/images/blog/hero.webp',
     children: [
-      { label: 'FAQs', href: '/faq' },
-      { label: 'Travel Blog', href: '/blog' },
+      { label: 'FAQs', href: '/faq', icon: IconHeadset, desc: 'Answers to common questions' },
+      { label: 'Travel Blog', href: '/blog', icon: IconTag, desc: 'Tips & inspiration' },
     ]
   },
   { label: 'Contact Us', href: '/contact', icon: IconHeadset },
@@ -273,66 +278,37 @@ function isNavItemActive(link: NavLink) {
                preview slides in on hover. -->
           <span
             aria-hidden="true"
-            class="pointer-events-none absolute -bottom-1 left-0 h-[3px] rounded-full bg-romara-amber transition-all duration-300 ease-out-expo"
-            :class="isNavItemActive(link) ? 'w-full opacity-100' : 'w-0 opacity-0 group-hover:w-full group-hover:opacity-50'"
+            class="pointer-events-none absolute -bottom-1 left-1/2 h-[3px] -translate-x-1/2 rounded-full bg-romara-amber transition-all duration-300 ease-out-expo"
+            :class="isNavItemActive(link) ? 'w-2/3 opacity-100' : 'w-0 opacity-0 group-hover:w-2/3 group-hover:opacity-50'"
           />
 
+          <!-- Mega-menu: each item is clearly labelled with an icon and a short
+               description so it's easy to scan and find. -->
           <div
             v-if="link.children"
-            class="invisible translate-y-2 opacity-0 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 top-full absolute mt-4 w-[44rem] max-w-[calc(100vw-3rem)] overflow-hidden rounded-card bg-white shadow-elevated ring-1 ring-romara-green/10 transition-all duration-300 ease-out-expo"
+            class="invisible absolute top-full mt-3 w-[30rem] max-w-[calc(100vw-3rem)] translate-y-2 rounded-2xl bg-white p-2 opacity-0 shadow-elevated ring-1 ring-romara-green/10 transition-all duration-300 ease-out-expo group-hover:visible group-hover:translate-y-0 group-hover:opacity-100"
             :class="linkIndex >= navLinks.length - 2 ? 'right-0' : 'left-1/2 -translate-x-1/2'"
             @mouseenter="openDropdownLabel = link.label"
             @mouseleave="openDropdownLabel = null"
           >
-            <div class="grid grid-cols-[1.15fr_0.85fr]">
-              <!-- Links. No icon tiles: every row carried an identical arrow in
-                   a box, which is repetition rather than information. The row
-                   itself is the affordance — a solid green panel wipes in from
-                   the left on hover and the label flips to white. -->
-              <div class="p-3">
-                <ul>
-                  <li v-for="child in link.children" :key="child.label">
-                    <a
-                      :href="child.href"
-                      class="group/row flex items-center rounded-card px-5 py-2 transition-colors duration-200 hover:bg-romara-cream"
-                      :class="isActiveLink(child.href) ? 'bg-romara-cream' : ''"
-                    >
-                      <span
-                        class="font-heading text-[1rem] font-semibold normal-case tracking-normal text-romara-green transition-transform duration-200 ease-out-expo group-hover/row:translate-x-1"
-                      >
-                        {{ child.label }}
-                      </span>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-
-              <!-- Feature image, bled to the panel edge rather than floated
-                   inside it as a second rounded box. The panel's own asymmetric
-                   corner clips it, which is the signature shape used on cards
-                   across the site. -->
-              <div class="relative min-h-[9rem] overflow-hidden">
-                <img
-                  v-if="link.image"
-                  :src="link.image"
-                  :alt="link.label"
-                  class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
+            <div class="grid grid-cols-2 gap-1">
+              <a
+                v-for="child in link.children"
+                :key="child.label"
+                :href="child.href"
+                class="group/item relative flex items-center gap-3.5 rounded-xl p-4"
+              >
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-romara-amber/10 text-romara-amber">
+                  <component :is="child.icon" class="h-5 w-5" />
+                </span>
+                <span class="font-heading text-[15px] font-semibold text-romara-green">{{ child.label }}</span>
+                <!-- Amber line — hover preview + active-page identifier, matching the parent nav. -->
+                <span
+                  aria-hidden="true"
+                  class="pointer-events-none absolute bottom-2 left-[4.5rem] h-[3px] rounded-full bg-romara-amber transition-all duration-300 ease-out-expo"
+                  :class="isActiveLink(child.href) ? 'w-8 opacity-100' : 'w-0 opacity-0 group-hover/item:w-8 group-hover/item:opacity-60'"
                 />
-                <div v-else class="absolute inset-0 flex items-center justify-center bg-green-fade">
-                  <span class="font-heading text-lg font-bold text-white/40">{{ link.label }}</span>
-                </div>
-                <div class="absolute inset-0 bg-gradient-to-t from-romara-green-dark/92 via-romara-green-dark/25 to-transparent"></div>
-                <div class="absolute inset-x-0 bottom-0 p-4">
-                  <p class="font-heading text-base font-semibold leading-tight text-white">{{ link.label }}</p>
-                  <a
-                    :href="link.href"
-                    class="group/all mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-white/80 transition-colors hover:text-white"
-                  >
-                    View all
-                    <IconArrowRight class="h-3.5 w-3.5 transition-transform duration-300 ease-out-expo group-hover/all:translate-x-1" />
-                  </a>
-                </div>
-              </div>
+              </a>
             </div>
           </div>
 

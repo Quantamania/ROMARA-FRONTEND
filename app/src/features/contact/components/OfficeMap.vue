@@ -8,9 +8,9 @@ import { romaraOffice } from '@/features/contact/api/contact.api'
 </script>
 
 <template>
-  <div class="rounded-card bg-white p-6 shadow-card sm:p-7">
+  <div>
     <p class="eyebrow mb-3">
-      
+
       Visit Us
     </p>
     <h2 class="font-heading text-xl font-semibold text-romara-green sm:text-2xl">Our Office</h2>

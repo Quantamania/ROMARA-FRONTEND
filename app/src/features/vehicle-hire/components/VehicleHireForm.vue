@@ -143,9 +143,28 @@ function formatPrice(amount: number) {
   return new Intl.NumberFormat('en-KE').format(amount)
 }
 
+// Pick-up is a dropdown of common Nairobi points. "Hotel" and "Other" reveal an
+// extra field for the exact address, which is folded into the location on submit.
+const pickupOptions = [
+  'Jomo Kenyatta International Airport (JKIA)',
+  'Wilson Airport',
+  'Nairobi City Centre',
+  'Hotel',
+  'Other',
+]
+const pickupDetail = ref('')
+// "Hotel" and "Nairobi City Centre" reveal an address field.
+const needsPickupDetail = computed(
+  () => formData.pickupLocation === 'Hotel' || formData.pickupLocation === 'Nairobi City Centre',
+)
+const resolvedPickup = computed(() => {
+  if (!needsPickupDetail.value) return formData.pickupLocation
+  return pickupDetail.value ? `${formData.pickupLocation} — ${pickupDetail.value}` : formData.pickupLocation
+})
+
 const dropoffLabel = computed(() =>
   formData.dropoffSameAsPickup
-    ? formData.pickupLocation || 'Same as pick-up'
+    ? resolvedPickup.value || 'Same as pick-up'
     : formData.dropoffLocation || 'Not set yet',
 )
 
@@ -180,7 +199,7 @@ async function handleSubmit() {
   try {
     // Fold the chosen route into the notes so the consultant sees it — the
     // submit RPC has no dedicated route field.
-    const payload = { ...formData }
+    const payload = { ...formData, pickupLocation: resolvedPickup.value }
     if (selectedRouteData.value) {
       const routeNote = `Route: ${selectedRouteData.value.route} — KES ${formatPrice(selectedRouteData.value.priceKES)}/day (all-inclusive).`
       payload.additionalRequests = payload.additionalRequests
@@ -359,7 +378,7 @@ function hireAnother() {
     <div
       v-if="selectedRoute && selectedVehicle"
       ref="detailsSection"
-      class="scroll-mt-24 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_340px]"
+      class="scroll-mt-24 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_400px]"
     >
       <div class="space-y-8 rounded-card bg-white p-6 shadow-card sm:p-9">
         <!-- Driver option -->
@@ -423,10 +442,26 @@ function hireAnother() {
       <!-- Locations -->
       <div>
         <p :class="sectionLabelClasses">Pick-Up &amp; Drop-Off</p>
-        <div class="grid grid-cols-1 gap-4">
-          <div>
-            <label :class="labelClasses">Pick-Up Location</label>
-            <input v-model="formData.pickupLocation" type="text" required :class="inputClasses" placeholder="e.g. JKIA, Nairobi CBD, your hotel" />
+        <div class="space-y-4">
+          <!-- Pick-up point as a dropdown; Hotel / Other reveal an address field beside it. -->
+          <div class="grid grid-cols-1 gap-4" :class="needsPickupDetail ? 'sm:grid-cols-2' : ''">
+            <div>
+              <label :class="labelClasses">Pick-Up Location</label>
+              <select v-model="formData.pickupLocation" required :class="inputClasses">
+                <option value="" disabled>Select a pick-up point</option>
+                <option v-for="opt in pickupOptions" :key="opt" :value="opt">{{ opt }}</option>
+              </select>
+            </div>
+            <div v-if="needsPickupDetail">
+              <label :class="labelClasses">{{ formData.pickupLocation === 'Hotel' ? 'Hotel name &amp; address' : 'Pick-up address' }}</label>
+              <input
+                v-model="pickupDetail"
+                type="text"
+                :required="needsPickupDetail"
+                :class="inputClasses"
+                :placeholder="formData.pickupLocation === 'Hotel' ? 'Enter your hotel name and address' : 'Enter the pick-up address'"
+              />
+            </div>
           </div>
           <label class="flex cursor-pointer items-center gap-2.5 text-sm text-romara-ink">
             <input v-model="formData.dropoffSameAsPickup" type="checkbox" class="h-4 w-4 rounded border-romara-green/30 text-romara-amber focus:ring-romara-amber/30" />
@@ -479,10 +514,10 @@ function hireAnother() {
 
     <!-- Sticky summary — stays visible while the form scrolls -->
     <aside class="lg:sticky lg:top-24 lg:self-start">
-      <div class="overflow-hidden rounded-card bg-white shadow-elevated">
-        <div class="flex items-center gap-3 bg-green-fade px-6 py-5 text-white">
-          <IconCar class="h-5 w-5 text-romara-amber-300" />
-          <h2 class="font-heading text-sm font-semibold uppercase tracking-[0.14em]">Hire Summary</h2>
+      <div class="overflow-hidden rounded-2xl border border-romara-green/10 bg-white shadow-elevated">
+        <div class="flex items-center gap-2.5 border-b border-romara-green/10 px-6 py-5">
+          <IconCar class="h-5 w-5 text-romara-amber" />
+          <h2 class="font-heading text-sm font-semibold uppercase tracking-[0.14em] text-romara-green">Hire Summary</h2>
         </div>
 
         <!-- Selected vehicle preview + details -->
@@ -551,8 +586,8 @@ function hireAnother() {
             </div>
             <div class="flex items-baseline justify-between gap-3 py-2.5">
               <dt class="shrink-0 text-romara-ink-soft">Pick-up</dt>
-              <dd class="max-w-[160px] text-right font-semibold" :class="formData.pickupLocation ? 'text-romara-green' : 'font-normal italic text-romara-ink-soft/55'">
-                {{ formData.pickupLocation || 'Not set yet' }}
+              <dd class="max-w-[160px] text-right font-semibold" :class="resolvedPickup ? 'text-romara-green' : 'font-normal italic text-romara-ink-soft/55'">
+                {{ resolvedPickup || 'Not set yet' }}
               </dd>
             </div>
             <div class="flex items-baseline justify-between gap-3 py-2.5">
@@ -591,14 +626,14 @@ function hireAnother() {
           </template>
         </div>
 
-        <!-- Estimated total -->
-        <div class="flex items-center justify-between gap-3 border-t border-romara-green/10 bg-green-fade px-6 py-5 text-white">
+        <!-- Estimated total — a subtle amber-tinted band, not a heavy green block -->
+        <div class="flex items-center justify-between gap-3 border-t border-romara-green/10 bg-romara-amber/[0.07] px-6 py-5">
           <div>
-            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-romara-amber-300">Estimated Total</p>
-            <p class="text-[11px] text-white/55">Confirmed before pick-up</p>
+            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-romara-ink-soft">Estimated Total</p>
+            <p class="text-[11px] text-romara-ink-soft/70">Confirmed before pick-up</p>
           </div>
-          <p v-if="selectedVehicle" class="font-heading text-2xl font-semibold">KES {{ formatPrice(estimatedTotal) }}</p>
-          <p v-else class="font-heading text-lg font-semibold text-white/50">—</p>
+          <p v-if="selectedVehicle" class="font-heading text-2xl font-semibold text-romara-green">KES {{ formatPrice(estimatedTotal) }}</p>
+          <p v-else class="font-heading text-lg font-semibold text-romara-ink-soft/40">—</p>
         </div>
 
         <div class="space-y-3 border-t border-romara-green/10 bg-romara-cream/50 px-6 py-6">

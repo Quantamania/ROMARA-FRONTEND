@@ -7,7 +7,7 @@ import { submitContactForm } from '@/features/contact/api/contact.api'
 import type { ContactFormData, EnquirySubject } from '@/features/contact/api/contact.api'
 
 const inputClasses =
-  'w-full rounded-lg border border-romara-green/15 bg-romara-bone px-4 py-3 text-sm text-romara-ink placeholder:text-romara-ink-soft/50 transition-all duration-200 focus:border-romara-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-romara-green/20'
+  'w-full rounded-lg border border-romara-green/15 bg-white px-4 py-3 text-sm text-romara-ink placeholder:text-romara-ink-soft/50 shadow-soft transition-all duration-200 focus:border-romara-green focus:outline-none focus:ring-2 focus:ring-romara-green/20'
 const labelClasses = 'mb-1.5 block text-xs font-semibold uppercase tracking-[0.1em] text-romara-ink-soft'
 const errorClasses = 'mt-1.5 text-xs font-medium text-red-600'
 
@@ -141,7 +141,7 @@ function sendAnotherMessage() {
           <input v-model="formData.agreedToPrivacyPolicy" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 rounded border-black/20 text-romara-green focus:ring-romara-green" />
           <span>
             I agree to the
-            <a href="/privacy-policy" class="font-semibold text-romara-green underline hover:text-romara-amber">privacy policy</a>.
+            <a href="/privacy" class="font-semibold text-romara-green underline hover:text-romara-amber">privacy policy</a>.
           </span>
         </label>
         <p v-if="errors.agreedToPrivacyPolicy" :class="errorClasses">{{ errors.agreedToPrivacyPolicy }}</p>

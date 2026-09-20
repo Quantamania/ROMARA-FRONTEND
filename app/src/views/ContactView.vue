@@ -86,9 +86,9 @@ const socialLinks = [
        The bone sheet curves up out of the hero, echoing the home Why Choose card. -->
   <section class="section-y relative z-10 -mt-8 rounded-t-[2rem] bg-romara-bone sm:-mt-12 sm:rounded-t-[2.75rem]">
     <div class="romara-container">
-      <div class="grid overflow-hidden rounded-2xl shadow-elevated lg:grid-cols-[0.92fr_1.08fr]">
-        <!-- Left: green editorial panel -->
-        <div class="relative flex flex-col justify-center overflow-hidden bg-romara-green-dark p-7 text-white sm:p-10 lg:p-12">
+      <div class="grid gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-start lg:gap-12">
+        <!-- Left: green editorial panel (its own card) -->
+        <div class="relative flex flex-col justify-center overflow-hidden rounded-2xl bg-romara-green-dark p-7 text-white shadow-elevated sm:p-10 lg:p-12">
           <!-- One warm hairline along the top edge — the only flourish, in place of the old glow. -->
           <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-romara-amber/40 to-transparent" aria-hidden="true"></div>
           <IconCompass class="pointer-events-none absolute -bottom-10 -right-10 h-48 w-48 text-white/[0.04]" aria-hidden="true" />
@@ -154,10 +154,9 @@ const socialLinks = [
           </div>
         </div>
 
-        <!-- Right: white form -->
-        <div class="bg-white p-7 sm:p-10 lg:p-12">
+        <!-- Right: bare form — just the fields, no surrounding card. -->
+        <div class="lg:pt-2">
           <p class="eyebrow">Send a Message</p>
-         
 
           <div class="mt-8">
             <ContactForm />
