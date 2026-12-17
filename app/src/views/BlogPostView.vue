@@ -155,12 +155,6 @@ const contentSections = computed(() => {
       <div class="absolute inset-0 -z-10 bg-scrim-b" />
       <div class="absolute inset-0 -z-10 bg-gradient-to-r from-romara-green-dark/85 via-romara-green-dark/35 to-transparent" />
 
-      <!-- Corner ticks -->
-      <span aria-hidden="true" class="pointer-events-none absolute left-5 top-5 h-6 w-6 border-l border-t border-white/40 sm:left-8 sm:top-8" />
-      <span aria-hidden="true" class="pointer-events-none absolute right-5 top-5 h-6 w-6 border-r border-t border-white/40 sm:right-8 sm:top-8" />
-      <span aria-hidden="true" class="pointer-events-none absolute bottom-5 left-5 h-6 w-6 border-b border-l border-white/40 sm:bottom-8 sm:left-8" />
-      <span aria-hidden="true" class="pointer-events-none absolute bottom-5 right-5 h-6 w-6 border-b border-r border-white/40 sm:bottom-8 sm:right-8" />
-
       <div class="absolute inset-x-0 top-6">
         <div class="romara-container">
           <button
