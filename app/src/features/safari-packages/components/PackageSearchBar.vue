@@ -15,9 +15,9 @@ const packagesStore = usePackagesStore()
     <input
       v-model="packagesStore.searchQuery"
       type="search"
-      placeholder="Search packages or destinations…"
+      placeholder="Search safaris"
       aria-label="Search safari packages"
-      class="w-full rounded-full border border-romara-green/15 bg-white py-3.5 pl-11 pr-11 text-sm text-romara-ink shadow-soft transition-all duration-300 placeholder:text-romara-ink/40 hover:border-romara-green/30 focus:border-romara-green focus:outline-none focus:ring-2 focus:ring-romara-green/15"
+      class="w-full rounded-full border border-black bg-white py-3.5 pl-11 pr-11 text-sm text-romara-ink shadow-soft transition-all duration-300 placeholder:text-romara-ink/40 hover:border-black focus:border-black focus:outline-none focus:ring-2 focus:ring-black/15"
     />
     <button
       v-if="packagesStore.searchQuery"

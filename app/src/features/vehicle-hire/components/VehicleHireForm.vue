@@ -407,15 +407,15 @@ function hireAnother() {
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div class="sm:col-span-2">
             <label :class="labelClasses">Full Name</label>
-            <input v-model="formData.fullName" type="text" required :class="inputClasses" placeholder="Jane Wanjiru" />
+            <input v-model="formData.fullName" type="text" required :class="inputClasses" placeholder="Full name" />
           </div>
           <div>
             <label :class="labelClasses">Email Address</label>
-            <input v-model="formData.email" type="email" required :class="inputClasses" placeholder="jane@example.com" />
+            <input v-model="formData.email" type="email" required :class="inputClasses" placeholder="you@email.com" />
           </div>
           <div>
             <label :class="labelClasses">Phone Number (WhatsApp preferred)</label>
-            <input v-model="formData.phone" type="tel" required :class="inputClasses" placeholder="+254 700 123 456" />
+            <input v-model="formData.phone" type="tel" required :class="inputClasses" placeholder="+254 7XX XXX XXX" />
           </div>
         </div>
       </div>

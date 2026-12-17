@@ -44,10 +44,6 @@ const features: Feature[] = [
           class="group flex flex-col items-center gap-2 px-1.5 text-center sm:px-4"
         >
           <span class="relative inline-flex h-6 w-6 items-center justify-center sm:h-7 sm:w-7">
-            <span
-              class="pointer-events-none absolute inset-0 scale-75 rounded-full bg-romara-amber/25 opacity-0 blur-md transition-all duration-500 ease-out-expo group-hover:scale-150 group-hover:opacity-100"
-              aria-hidden="true"
-            />
             <component
               :is="feature.icon"
               class="relative h-6 w-6 text-romara-amber transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:scale-110 sm:h-7 sm:w-7"

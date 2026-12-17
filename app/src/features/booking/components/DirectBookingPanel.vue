@@ -187,11 +187,11 @@ function finish() {
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div class="sm:col-span-2">
             <label :class="labelClasses" for="book-name">Full name</label>
-            <input id="book-name" v-model="form.fullName" type="text" required placeholder="Jane Wanjiru" :class="inputClasses" />
+            <input id="book-name" v-model="form.fullName" type="text" required placeholder="Full name" :class="inputClasses" />
           </div>
           <div>
             <label :class="labelClasses" for="book-email">Email</label>
-            <input id="book-email" v-model="form.email" type="email" required placeholder="jane@example.com" :class="inputClasses" />
+            <input id="book-email" v-model="form.email" type="email" required placeholder="you@email.com" :class="inputClasses" />
           </div>
           <div>
             <label :class="labelClasses" for="book-phone">Phone</label>

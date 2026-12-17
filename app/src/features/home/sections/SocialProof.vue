@@ -20,7 +20,6 @@ const memberships = [
     <div class="absolute inset-0 bg-green-fade/90 mix-blend-multiply" aria-hidden="true" />
     <div class="absolute inset-0 bg-scrim-b" aria-hidden="true" />
 
-    <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-romara-amber/15 blur-3xl" aria-hidden="true" />
 
     <div class="romara-container relative">
       <div class="mx-auto max-w-2xl text-center">
@@ -35,17 +34,14 @@ const memberships = [
       <!-- Accreditation / memberships -->
       <div class="mt-12">
         <p class="text-center text-[11px] font-bold uppercase tracking-[0.2em] text-white/45">Proud members of</p>
-        <div class="mt-5 flex flex-wrap items-stretch justify-center gap-3 sm:gap-4">
-          <div
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-5 sm:gap-8">
+          <span
             v-for="body in memberships"
             :key="body.acronym"
-            class="flex w-full items-center gap-3.5 rounded-2xl border border-white/15 bg-white/5 px-4 py-3.5 backdrop-blur-sm sm:w-auto sm:min-w-[150px] sm:max-w-[260px] sm:flex-1"
+            class="flex h-20 items-center justify-center rounded-xl bg-white px-6 sm:h-24 sm:px-8"
           >
-            <span class="flex h-11 shrink-0 items-center justify-center rounded-lg bg-white px-2.5">
-              <img :src="body.logo" :alt="body.name" loading="lazy" class="h-8 w-auto object-contain" />
-            </span>
-            <span class="text-xs font-medium leading-snug text-white/80">{{ body.name }}</span>
-          </div>
+            <img :src="body.logo" :alt="body.name" :title="body.name" loading="lazy" class="h-12 w-auto object-contain sm:h-16" />
+          </span>
         </div>
       </div>
     </div>

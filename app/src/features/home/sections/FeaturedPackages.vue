@@ -45,9 +45,10 @@ function formatPrice(amount: number) {
             :src="pkg.image"
             :alt="pkg.name"
             loading="lazy"
-            class="absolute inset-0 h-full w-full object-cover"
+            class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
           />
-          <!-- Subtle top scrim so the badge stays legible; the photo stays visible. -->
+          <!-- Scrims: top keeps the badge legible, bottom keeps the title legible. -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" aria-hidden="true" />
           <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/30 to-transparent" aria-hidden="true" />
 
           <span
@@ -57,33 +58,39 @@ function formatPrice(amount: number) {
             {{ pkg.badge }}
           </span>
 
-          <!-- Content on a frosted white panel — readable on any image, photo stays visible above. -->
-          <div class="relative m-4 rounded-lg bg-white/90 p-5 shadow-sm backdrop-blur-md transition-all duration-300 ease-out-expo group-hover:-translate-y-1 group-hover:shadow-lg">
-            <div class="flex flex-wrap items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-romara-ink/70">
-              <span class="inline-flex items-center gap-1.5"><IconClock class="h-3.5 w-3.5 text-romara-amber" />{{ pkg.durationDays }} Days</span>
-              <span class="h-3 w-px bg-romara-green/20" aria-hidden="true" />
-              <span class="inline-flex items-center gap-1.5"><IconMapPin class="h-3.5 w-3.5 text-romara-amber" />{{ pkg.location }}</span>
-            </div>
-
+          <!-- Only the title shows until hover; the rest pops up on a white panel. -->
+          <div class="relative p-4 sm:p-5">
             <h3
-              class="mt-2.5 font-heading font-semibold leading-tight text-romara-green"
+              class="font-heading font-semibold leading-tight text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]"
               :class="index === 0 ? 'text-2xl sm:text-3xl' : 'text-xl'"
             >
               {{ pkg.name }}
             </h3>
 
-            <p v-if="index === 0" class="mt-2 max-w-md text-sm leading-relaxed text-romara-ink/65 line-clamp-2">
-              {{ pkg.description }}
-            </p>
+            <div class="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-out-expo group-hover:mt-3 group-hover:grid-rows-[1fr] group-hover:opacity-100">
+              <div class="overflow-hidden">
+                <div class="rounded-lg bg-white/95 p-4 shadow-lg backdrop-blur-md sm:p-5">
+                  <div class="flex flex-wrap items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-romara-ink/70">
+                    <span class="inline-flex items-center gap-1.5"><IconClock class="h-3.5 w-3.5 text-romara-amber" />{{ pkg.durationDays }} Days</span>
+                    <span class="h-3 w-px bg-romara-green/20" aria-hidden="true" />
+                    <span class="inline-flex items-center gap-1.5"><IconMapPin class="h-3.5 w-3.5 text-romara-amber" />{{ pkg.location }}</span>
+                  </div>
 
-            <div class="mt-4 flex items-center justify-between gap-3">
-              <p class="leading-none">
-                <span class="text-[11px] font-medium uppercase tracking-[0.12em] text-romara-ink/55">From</span>
-                <span class="mt-1 block font-heading text-xl font-semibold text-romara-amber">KES {{ formatPrice(pkg.priceFromKES) }}</span>
-              </p>
-              <span class="inline-flex items-center justify-center text-romara-green transition-colors duration-300 group-hover:text-romara-amber">
-                <IconArrowRight class="h-5 w-5 transition-transform duration-300 ease-out-expo group-hover:translate-x-1" />
-              </span>
+                  <p v-if="index === 0" class="mt-2 max-w-md text-sm leading-relaxed text-romara-ink/65 line-clamp-2">
+                    {{ pkg.description }}
+                  </p>
+
+                  <div class="mt-4 flex items-center justify-between gap-3">
+                    <p class="leading-none">
+                      <span class="text-[11px] font-medium uppercase tracking-[0.12em] text-romara-ink/55">From</span>
+                      <span class="mt-1 block font-heading text-xl font-semibold text-romara-amber">KES {{ formatPrice(pkg.priceFromKES) }}</span>
+                    </p>
+                    <span class="inline-flex items-center justify-center text-romara-green transition-colors duration-300 group-hover:text-romara-amber">
+                      <IconArrowRight class="h-5 w-5 transition-transform duration-300 ease-out-expo group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </a>

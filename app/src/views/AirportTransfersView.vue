@@ -1,30 +1,19 @@
 <script setup lang="ts">
 import BaseButton from '@/components/ui/BaseButton.vue'
 import Breadcrumbs from '@/components/ui/Breadcrumbs.vue'
-import CtaBand from '@/components/ui/CtaBand.vue'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
+import TransferBookingForm from '@/features/airport-transfers/components/TransferBookingForm.vue'
 import IconClock from '@/components/icons/IconClock.vue'
 import IconUser from '@/components/icons/IconUser.vue'
 import IconShield from '@/components/icons/IconShield.vue'
 import IconDollarCircle from '@/components/icons/IconDollarCircle.vue'
 import IconCar from '@/components/icons/IconCar.vue'
 import IconMapPin from '@/components/icons/IconMapPin.vue'
-import IconPlaneLanding from '@/components/icons/IconPlaneLanding.vue'
-import IconPlaneTakeoff from '@/components/icons/IconPlaneTakeoff.vue'
 import IconUsers from '@/components/icons/IconUsers.vue'
-import IconCheckSquare from '@/components/icons/IconCheckSquare.vue'
-import IconArrowRight from '@/components/icons/IconArrowRight.vue'
-import transferServicesData from '@/data/transferServices.json'
-import type { TransferService } from '@/features/airport-transfers/types/transfer.types'
+import { fleet } from '@/data/fleet'
 
-const services = transferServicesData as TransferService[]
-
-const serviceIcons = {
-  'plane-landing': IconPlaneLanding,
-  'plane-takeoff': IconPlaneTakeoff,
-  car: IconCar,
-  users: IconUsers,
-} as const
+// Airport transfers run on the same vehicles as Vehicle Hire — the two safari workhorses.
+const vehicles = fleet.filter((v) => ['cruiser', 'van'].includes(v.key))
 
 interface TrustFeature {
   icon: typeof IconClock
@@ -83,7 +72,7 @@ const whyChooseItems: WhyChooseItem[] = [
         <p class="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-white/75 sm:text-base">
           Fixed prices, live flight tracking, and a driver waiting at arrivals.
         </p>
-        <BaseButton as="a" href="/airport-transfers/book" variant="amber" size="lg" class="mt-8 w-full justify-center sm:w-auto">
+        <BaseButton as="a" href="#book" variant="amber" size="lg" class="mt-8 w-full justify-center sm:w-auto">
           <IconCar class="h-4 w-4" />
           Book Your Transfer
         </BaseButton>
@@ -140,60 +129,36 @@ const whyChooseItems: WhyChooseItem[] = [
     </div>
   </section>
 
-  <!-- Vehicle / service showcase -->
+  <!-- Vehicles — the same fleet used for Vehicle Hire -->
   <section v-scroll-reveal-left class="section-y bg-white">
     <div class="romara-container">
       <SectionHeading
         align="center"
-        eyebrow="Our Services"
-        title="Our Airport Transfer Services"
+        eyebrow="Our Fleet"
+        title="The Vehicles We Use"
       />
 
-      <div class="mobile-shelf mt-4 gap-6 sm:grid sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2">
         <article
-          v-for="(service, index) in services"
-          :key="service.id"
+          v-for="(vehicle, index) in vehicles"
+          :key="vehicle.key"
           v-scroll-reveal="{ delay: index * 100 }"
-          class="group relative flex flex-col overflow-hidden rounded-card bg-white shadow-card transition-all duration-500 ease-out-expo hover:-translate-y-1.5 hover:shadow-elevated"
+          class="group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-card shadow-card ring-1 ring-romara-green/10 transition-all duration-500 ease-out-expo even:rounded-card-alt hover:-translate-y-1.5 hover:shadow-elevated sm:min-h-[400px]"
         >
-          <div class="relative h-44 overflow-hidden">
-            <img
-              :src="service.image"
-              :alt="service.name"
-              loading="lazy"
-              class="h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent" />
-            <span
-              class="absolute -bottom-5 left-4 flex h-10 w-10 items-center justify-center rounded-full bg-amber-fade text-white shadow-elevated"
-            >
-              <component :is="serviceIcons[service.iconName]" class="h-4 w-4" />
+          <img
+            :src="vehicle.image"
+            :alt="vehicle.name"
+            loading="lazy"
+            class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" aria-hidden="true" />
+
+          <div class="relative p-5 sm:p-6">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
+              <IconUsers class="h-3 w-3 text-romara-amber-300" />{{ vehicle.capacity }}
             </span>
-          </div>
-
-          <div class="flex flex-1 flex-col p-5 pt-7">
-            <h3 class="font-heading text-base font-semibold leading-snug text-romara-green">{{ service.name }}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-romara-ink/70">{{ service.description }}</p>
-
-            <ul class="mt-4 space-y-2">
-              <li
-                v-for="feature in service.features"
-                :key="feature"
-                class="flex items-center gap-2 text-xs text-romara-ink/70"
-              >
-                <IconCheckSquare class="h-3.5 w-3.5 shrink-0 text-romara-amber" />
-                {{ feature }}
-              </li>
-            </ul>
-
-            <!-- Detail pages aren't built yet — route to vehicle hire for now. -->
-            <a
-              href="/vehicle-hire"
-              class="group/link mt-5 inline-flex items-center gap-1.5 border-t border-romara-green/10 pt-4 text-xs font-bold uppercase tracking-[0.14em] text-romara-green transition-colors hover:text-romara-amber"
-            >
-              View Details
-              <IconArrowRight class="h-4 w-4 transition-transform duration-300 ease-out-expo group-hover/link:translate-x-1" />
-            </a>
+            <h3 class="mt-2.5 font-heading text-xl font-semibold text-white drop-shadow-sm">{{ vehicle.name }}</h3>
+            <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-white/80">{{ vehicle.desc }}</p>
           </div>
         </article>
       </div>
@@ -228,11 +193,17 @@ const whyChooseItems: WhyChooseItem[] = [
     </div>
   </section>
 
-  <div v-scroll-reveal="{ delay: 75 }">
-    <CtaBand
-      title="Ready to book your transfer?"
-      primary-label="Book Now"
-      primary-href="/airport-transfers/book"
-    />
-  </div>
+  <!-- Booking form — now right here on the page, no separate booking page -->
+  <section id="book" v-scroll-reveal class="section-y scroll-mt-24 bg-romara-bone">
+    <div class="romara-container">
+      <SectionHeading
+        align="center"
+        eyebrow="Airport Transfer"
+        title="Book Your Transfer"
+      />
+      <div class="mt-10">
+        <TransferBookingForm />
+      </div>
+    </div>
+  </section>
 </template>

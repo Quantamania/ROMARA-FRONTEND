@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { companyStats, plus } from '@/data/companyStats'
-import IconMapPin from '@/components/icons/IconMapPin.vue'
 import AboutHero from '@/features/about/sections/AboutHero.vue'
 import OurStory from '@/features/about/sections/OurStory.vue'
 import MissionValues from '@/features/about/sections/MissionValues.vue'
@@ -40,14 +39,6 @@ const channels = [
       <div class="gap-x-12 gap-y-16 grid grid-cols-1 lg:grid-cols-12">
         <!-- Story, offset left -->
         <div class="lg:col-span-7">
-          <!-- Signature waypoint tag: the real coordinates of the place the copy names -->
-          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 backdrop-blur-sm">
-            <IconMapPin class="h-3.5 w-3.5 shrink-0 text-romara-amber" aria-hidden="true" />
-            <span class="font-mono text-white/70 text-[11px] tracking-[0.2em] uppercase">
-              01°17&#39;S 36°49&#39;E — Nairobi, where it began
-            </span>
-          </div>
-
           <h2 class="font-heading font-semibold text-white text-display leading-[1.05]">
             Born from
             <span class="block text-romara-amber">passion.</span>
@@ -126,14 +117,6 @@ const channels = [
     <div class="absolute inset-0 bg-gradient-to-b from-romara-green-dark/95 via-romara-green-dark/70 to-romara-green-dark" />
 
     <div class="romara-container relative flex flex-col items-center text-center">
-      <!-- Signature waypoint tag: still spans the geography the copy covers -->
-      <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 backdrop-blur-sm">
-        <IconMapPin class="h-3.5 w-3.5 shrink-0 text-romara-amber" aria-hidden="true" />
-        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-white/70">
-          01°30&#39;S 35°08&#39;E — 04°03&#39;S 39°40&#39;E — Mara to coast
-        </span>
-      </div>
-
       <h2 class="font-heading max-w-2xl text-display font-semibold leading-tight">
         Your Kenyan
         <span class="text-romara-amber">adventure</span>

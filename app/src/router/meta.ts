@@ -26,7 +26,6 @@ const PAGE_META: Record<string, { title?: string; description?: string }> = {
   'day-trips': { title: 'Day Trips', description: 'Single-day safaris and excursions from Nairobi and the Kenyan coast.' },
   'day-trip-detail': { title: 'Day Trip', description: 'Explore this ROMARA day trip — highlights, timings and pricing.' },
   'airport-transfers': { title: 'Airport Transfers', description: 'Reliable, fixed-price airport transfers with flight tracking and a driver waiting at arrivals.' },
-  'airport-transfers-book': { title: 'Book an Airport Transfer', description: 'Book your reliable airport transfer with ROMARA Tours & Travel.' },
   destinations: { title: 'Destinations', description: "Discover Kenya's best safari and beach destinations with ROMARA." },
   'destinations-directory': { title: 'Destinations', description: "Discover Kenya's best safari and beach destinations with ROMARA." },
   gallery: { title: 'Gallery', description: 'Photos from ROMARA safaris across Kenya — wildlife, landscapes and happy travellers.' },

@@ -43,7 +43,8 @@ const typeLabels: Record<DestinationType, string> = {
       class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
     />
 
-    <!-- Subtle top scrim so the kicker chips stay legible -->
+    <!-- Scrims: top keeps the kicker chips legible, bottom keeps the title legible -->
+    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" aria-hidden="true" />
     <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/35 to-transparent" aria-hidden="true" />
 
     <!-- Top row: type kicker + optional featured flag -->
@@ -62,45 +63,51 @@ const typeLabels: Record<DestinationType, string> = {
       </span>
     </div>
 
-    <!-- Content on a frosted white panel — readable on any image, image stays visible above -->
-    <div class="relative m-3 rounded-lg bg-white/90 p-4 text-left shadow-sm backdrop-blur-md" :class="props.featured ? 'sm:m-4 sm:p-6' : ''">
-      <p class="flex items-center gap-1.5 text-romara-ink/70" :class="props.featured ? 'text-sm' : 'text-xs'">
-        <IconMapPin class="text-romara-amber" :class="props.featured ? 'h-4 w-4' : 'h-3.5 w-3.5'" />
-        {{ props.destination.county }}
-      </p>
-
+    <!-- Only the title shows until hover; the rest pops up on a white panel. -->
+    <div class="relative p-4 text-left" :class="props.featured ? 'sm:p-6' : ''">
       <h3
-        class="mt-1 font-heading font-semibold leading-tight text-balance text-romara-green"
+        class="font-heading font-semibold leading-tight text-balance text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]"
         :class="props.featured ? 'text-3xl sm:text-4xl' : 'text-xl'"
       >
         {{ props.destination.name }}
       </h3>
 
-      <p
-        class="mt-2 leading-relaxed text-romara-ink/65"
-        :class="props.featured ? 'max-w-xl text-base line-clamp-3' : 'text-sm line-clamp-2'"
-      >
-        {{ props.destination.description }}
-      </p>
+      <div class="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-out-expo group-hover:mt-3 group-hover:grid-rows-[1fr] group-hover:opacity-100">
+        <div class="overflow-hidden">
+          <div class="rounded-lg bg-white/95 p-4 shadow-lg backdrop-blur-md" :class="props.featured ? 'sm:p-6' : ''">
+            <p class="flex items-center gap-1.5 text-romara-ink/70" :class="props.featured ? 'text-sm' : 'text-xs'">
+              <IconMapPin class="text-romara-amber" :class="props.featured ? 'h-4 w-4' : 'h-3.5 w-3.5'" />
+              {{ props.destination.county }}
+            </p>
 
-      <!-- Editorial meta chips drawn from destination data -->
-      <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-romara-green">
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-romara-green/5 px-2.5 py-1">
-          <IconCalendar class="h-3.5 w-3.5 text-romara-amber" />
-          {{ props.destination.bestTimeToVisit }}
-        </span>
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-romara-green/5 px-2.5 py-1">
-          <IconClock class="h-3.5 w-3.5 text-romara-amber" />
-          {{ props.destination.durationSuggestion }}
-        </span>
+            <p
+              class="mt-2 leading-relaxed text-romara-ink/65"
+              :class="props.featured ? 'max-w-xl text-base line-clamp-3' : 'text-sm line-clamp-2'"
+            >
+              {{ props.destination.description }}
+            </p>
+
+            <!-- Editorial meta chips drawn from destination data -->
+            <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-romara-green">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-romara-green/5 px-2.5 py-1">
+                <IconCalendar class="h-3.5 w-3.5 text-romara-amber" />
+                {{ props.destination.bestTimeToVisit }}
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-romara-green/5 px-2.5 py-1">
+                <IconClock class="h-3.5 w-3.5 text-romara-amber" />
+                {{ props.destination.durationSuggestion }}
+              </span>
+            </div>
+
+            <span
+              class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-romara-amber transition-colors group-hover:text-romara-green"
+            >
+              View details
+              <IconArrowRight class="h-4 w-4 transition-transform duration-300 ease-out-expo group-hover:translate-x-1" />
+            </span>
+          </div>
+        </div>
       </div>
-
-      <span
-        class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-romara-amber transition-colors group-hover:text-romara-green"
-      >
-        View details
-        <IconArrowRight class="h-4 w-4 transition-transform duration-300 ease-out-expo group-hover:translate-x-1" />
-      </span>
     </div>
   </button>
 </template>

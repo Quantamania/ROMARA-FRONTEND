@@ -250,13 +250,9 @@ const contentSections = computed(() => {
 
               <h2
                 v-else-if="section.type === 'heading'"
-                class="mb-6 mt-14 flex items-baseline gap-4 border-t border-dashed border-romara-green/20 pt-8 font-heading text-2xl font-semibold text-romara-green sm:text-3xl"
+                class="mb-6 mt-14 border-t border-dashed border-romara-green/20 pt-8 font-heading text-2xl font-semibold text-romara-green sm:text-3xl"
               >
-                <span
-                  aria-hidden="true"
-                  class="mt-1 shrink-0 font-sans text-xs font-bold tracking-[0.18em] text-romara-amber-600"
-                >{{ String(index + 1).padStart(2, '0') }}</span>
-                <span>{{ section.content }}</span>
+                {{ section.content }}
               </h2>
 
               <ul v-else-if="section.type === 'list'" class="my-8 space-y-4">
@@ -433,7 +429,6 @@ const contentSections = computed(() => {
     <!-- Ready for Adventure CTA -->
     <section class="section-y relative isolate overflow-hidden bg-romara-green text-white">
       <div class="absolute inset-0 -z-10 bg-green-fade opacity-60" />
-      <div class="absolute -right-20 -top-20 -z-10 h-80 w-80 rounded-full bg-romara-amber/10 blur-3xl" />
       <div class="absolute -bottom-20 -left-20 -z-10 h-72 w-72 rounded-full bg-white/5 blur-3xl" />
 
       <div class="romara-container">

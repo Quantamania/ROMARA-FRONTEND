@@ -147,15 +147,15 @@ function bookAnotherTransfer() {
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div class="sm:col-span-2">
             <label :class="labelClasses">Full Name</label>
-            <input v-model="formData.fullName" type="text" required :class="inputClasses" placeholder="Jane Wanjiru" />
+            <input v-model="formData.fullName" type="text" required :class="inputClasses" placeholder="Full name" />
           </div>
           <div>
             <label :class="labelClasses">Email Address</label>
-            <input v-model="formData.email" type="email" required :class="inputClasses" placeholder="jane@example.com" />
+            <input v-model="formData.email" type="email" required :class="inputClasses" placeholder="you@email.com" />
           </div>
           <div>
             <label :class="labelClasses">Phone Number (WhatsApp preferred)</label>
-            <input v-model="formData.phone" type="tel" required :class="inputClasses" placeholder="+254 700 123 456" />
+            <input v-model="formData.phone" type="tel" required :class="inputClasses" placeholder="+254 7XX XXX XXX" />
           </div>
         </div>
       </div>
@@ -184,11 +184,11 @@ function bookAnotherTransfer() {
           </div>
           <div>
             <label :class="labelClasses">Flight Number</label>
-            <input v-model="formData.flightNumber" type="text" :class="inputClasses" placeholder="KQ100" />
+            <input v-model="formData.flightNumber" type="text" :class="inputClasses" placeholder="Flight number" />
           </div>
           <div>
             <label :class="labelClasses">Airline</label>
-            <input v-model="formData.airline" type="text" :class="inputClasses" placeholder="Kenya Airways" />
+            <input v-model="formData.airline" type="text" :class="inputClasses" placeholder="Airline" />
           </div>
           <div>
             <label :class="labelClasses">Arrival / Departure Date</label>
@@ -218,7 +218,7 @@ function bookAnotherTransfer() {
           </div>
           <div>
             <label :class="labelClasses">Address / Hotel Name</label>
-            <input v-model="formData.destinationAddress" type="text" required :class="inputClasses" placeholder="e.g. Sarova Stanley, Nairobi" />
+            <input v-model="formData.destinationAddress" type="text" required :class="inputClasses" placeholder="Hotel name or address" />
           </div>
         </div>
       </div>

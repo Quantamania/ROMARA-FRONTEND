@@ -46,10 +46,6 @@ const members = [
           class="group flex flex-col items-center gap-2 px-1.5 text-center"
         >
           <span class="relative inline-flex h-6 w-6 items-center justify-center">
-            <span
-              class="pointer-events-none absolute inset-0 scale-75 rounded-full bg-romara-amber/25 opacity-0 blur-md transition-all duration-500 ease-out-expo group-hover:scale-150 group-hover:opacity-100 group-active:scale-150 group-active:opacity-100"
-              aria-hidden="true"
-            />
             <component
               :is="item.icon"
               class="relative h-6 w-6 text-romara-amber transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:scale-110 group-active:scale-110"
@@ -116,7 +112,7 @@ const members = [
     <div class="content-auto-section"><FleetShowcase /></div>
     <div class="content-auto-section"><FeaturedPackages /></div>
 
-    <section class="content-auto-section section-y bg-romara-sand">
+    <section class="content-auto-section section-y bg-white">
       <div class="romara-container grid grid-cols-1 items-stretch gap-8 lg:grid-cols-2 lg:gap-12">
         <WhyChooseUs />
         <TestimonialsPreview :card="false" bare />

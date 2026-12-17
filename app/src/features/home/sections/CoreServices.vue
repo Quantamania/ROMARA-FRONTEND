@@ -78,7 +78,6 @@ onMounted(() => {
     />
     <div class="absolute inset-0 bg-green-fade/90 mix-blend-multiply" aria-hidden="true" />
     <div class="absolute inset-0 bg-romara-green-dark/50" aria-hidden="true" />
-    <div class="pointer-events-none absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-romara-amber/15 blur-3xl" aria-hidden="true" />
 
     <div class="romara-container relative">
       <!-- Header -->

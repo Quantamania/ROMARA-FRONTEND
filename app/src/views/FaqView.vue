@@ -61,7 +61,6 @@ const sectionHeading = computed(function getSectionHeading() {
     <!-- Soft, quiet ambience: a faint green wash + blurred tint, no imagery -->
     <div class="pointer-events-none absolute inset-0 bg-green-fade opacity-[0.035]" aria-hidden="true" />
     <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-romara-green-100/50 blur-3xl" aria-hidden="true" />
-    <div class="pointer-events-none absolute -left-24 top-1/3 h-64 w-64 rounded-full bg-romara-amber-100/40 blur-3xl" aria-hidden="true" />
 
     <!-- Oversized ROMARA wordmark. Bleeds off the edge (clipped by the section's
          overflow-hidden) and stays behind the content. On mobile it tucks into

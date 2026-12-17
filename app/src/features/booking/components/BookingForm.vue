@@ -232,17 +232,17 @@ function startNewBooking() {
         <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
           <div class="sm:col-span-2">
             <label :class="labelClasses">Full Name *</label>
-            <input v-model="bookingStore.yourDetails.fullName" type="text" placeholder="Jane Wanjiru" :class="inputClasses" />
+            <input v-model="bookingStore.yourDetails.fullName" type="text" placeholder="Full name" :class="inputClasses" />
             <p v-if="bookingStore.stepErrors.fullName" :class="errorClasses">{{ bookingStore.stepErrors.fullName }}</p>
           </div>
           <div>
             <label :class="labelClasses">Email Address *</label>
-            <input v-model="bookingStore.yourDetails.email" type="email" placeholder="jane@example.com" :class="inputClasses" />
+            <input v-model="bookingStore.yourDetails.email" type="email" placeholder="you@email.com" :class="inputClasses" />
             <p v-if="bookingStore.stepErrors.email" :class="errorClasses">{{ bookingStore.stepErrors.email }}</p>
           </div>
           <div>
             <label :class="labelClasses">Phone Number *</label>
-            <input v-model="bookingStore.yourDetails.phone" type="tel" placeholder="+254 700 123 456" :class="inputClasses" />
+            <input v-model="bookingStore.yourDetails.phone" type="tel" placeholder="+254 7XX XXX XXX" :class="inputClasses" />
             <p v-if="bookingStore.stepErrors.phone" :class="errorClasses">{{ bookingStore.stepErrors.phone }}</p>
           </div>
           <div class="sm:col-span-2">

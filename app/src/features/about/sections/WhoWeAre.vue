@@ -104,7 +104,7 @@ onUnmounted(() => {
         >
           <div class="flex lg:grid lg:grid-cols-2 gap-x-10 gap-y-0 px-4 lg:px-0 snap-x lg:snap-none snap-mandatory">
             <div
-              v-for="(reason, i) in reasons"
+              v-for="reason in reasons"
               :key="reason.title"
               class="group flex-shrink-0 snap-start border-romara-green/15 border-t min-w-[240px] lg:min-w-0"
             >
@@ -113,10 +113,7 @@ onUnmounted(() => {
                   <component :is="reason.icon" class="w-5 h-5" />
                 </span>
                 <div>
-                  <div class="flex items-baseline gap-2">
-                    <span class="font-mono text-[10px] tracking-[0.2em] text-romara-amber/70">{{ String(i + 1).padStart(2, '0') }}</span>
-                    <p class="font-semibold text-romara-green text-sm">{{ reason.title }}</p>
-                  </div>
+                  <p class="font-semibold text-romara-green text-sm">{{ reason.title }}</p>
                   <p class="mt-1 max-w-[220px] text-romara-ink-soft text-xs leading-relaxed">{{ reason.description }}</p>
                 </div>
               </div>
@@ -154,9 +151,8 @@ onUnmounted(() => {
 
       <div class="mt-12 overflow-hidden rounded-[2rem] border border-romara-green/10 bg-white p-4 shadow-soft sm:p-5 lg:p-6">
         <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-0 lg:divide-x lg:divide-romara-green/10">
-          <div v-for="(reason, i) in reasons" :key="reason.title" class="group flex flex-col items-center rounded-[1.25rem] border border-romara-green/5 bg-white px-3 py-5 text-center transition-all duration-300 ease-out-expo hover:-translate-y-0.5 hover:border-romara-amber/20 hover:shadow-soft sm:px-4 lg:border-0 lg:bg-transparent lg:shadow-none lg:hover:bg-transparent lg:hover:shadow-none">
-            <span class="font-mono text-romara-amber/70 text-[10px] tracking-[0.2em] uppercase">{{ String(i + 1).padStart(2, '0') }}</span>
-            <span class="mt-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-romara-green/5 text-romara-green shadow-soft transition-colors duration-300 ease-out-expo group-hover:bg-romara-green group-hover:text-romara-amber">
+          <div v-for="reason in reasons" :key="reason.title" class="group flex flex-col items-center rounded-[1.25rem] border border-romara-green/5 bg-white px-3 py-5 text-center transition-all duration-300 ease-out-expo hover:-translate-y-0.5 hover:border-romara-amber/20 hover:shadow-soft sm:px-4 lg:border-0 lg:bg-transparent lg:shadow-none lg:hover:bg-transparent lg:hover:shadow-none">
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-romara-green/5 text-romara-green shadow-soft transition-colors duration-300 ease-out-expo group-hover:bg-romara-green group-hover:text-romara-amber">
               <component :is="reason.icon" class="w-6 h-6" />
             </span>
             <p class="mt-4 font-semibold text-romara-green text-sm leading-tight">{{ reason.title }}</p>

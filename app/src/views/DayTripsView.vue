@@ -38,11 +38,11 @@ interface WhyChooseItem {
 }
 
 const whyChooseItems: WhyChooseItem[] = [
-  { icon: IconStopwatch, title: 'Perfect for Busy Schedules', description: 'No overnight stay needed — see more of Kenya in a single day.' },
-  { icon: IconCamera, title: 'Top Attractions', description: "Curated experiences covering Kenya's best wildlife, nature and culture." },
-  { icon: IconUsers, title: 'Private & Group Options', description: 'Travel solo, as a couple, or with a group — we tailor each trip.' },
-  { icon: IconWallet, title: 'Affordable Experiences', description: 'Great value pricing with no hidden costs.' },
-  { icon: IconThumbsUp, title: 'Memorable Moments', description: 'Every trip is planned to make the most of your time in Kenya.' },
+  { icon: IconStopwatch, title: 'No Overnight Needed', description: 'See more in one day.' },
+  { icon: IconCamera, title: 'Top Attractions', description: "Kenya's best spots." },
+  { icon: IconUsers, title: 'Private or Group', description: 'Tailored to your party.' },
+  { icon: IconWallet, title: 'Great Value', description: 'No hidden costs.' },
+  { icon: IconThumbsUp, title: 'Memorable', description: 'Every minute planned.' },
 ]
 </script>
 
@@ -69,7 +69,7 @@ const whyChooseItems: WhyChooseItem[] = [
         </nav>
 
         <h1 class="font-heading text-display font-semibold leading-[1.04] text-balance animate-fade-up" style="animation-delay: 90ms">
-          Amazing Experiences. Unforgettable Memories.
+          Unforgettable Day Trips.
         </h1>
 
         <div class="mt-8 flex flex-wrap gap-3 animate-fade-up" style="animation-delay: 180ms">
@@ -137,36 +137,39 @@ const whyChooseItems: WhyChooseItem[] = [
 
   <!-- Why Choose Our Day Trips -->
   <section v-scroll-reveal-right class="pb-20 romara-container">
-    <div class="overflow-hidden rounded-card bg-romara-cream shadow-soft">
-      <div class="items-stretch gap-8 grid grid-cols-1 lg:grid-cols-5">
-        <div class="lg:col-span-2 relative min-h-[240px] overflow-hidden">
-          <img
-            src="/images/day-trips/why.webp"
-            alt="Safari vehicle with rhino on a day trip"
-            loading="lazy"
-            class="absolute inset-0 h-full w-full object-cover"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-romara-green-dark/40 to-transparent" />
-        </div>
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
+      <!-- Left: heading + short feature list (no card) -->
+      <div class="lg:col-span-7">
+        <p class="eyebrow mb-3">The ROMARA Difference</p>
+        <h2 class="font-heading text-display-sm font-semibold text-romara-green">Why Choose Our Day Trips?</h2>
 
-        <div class="lg:col-span-3 p-8 sm:p-10">
-          <p class="eyebrow mb-3">
-            
-            The ROMARA Difference
-          </p>
-          <h2 class="font-heading text-display-sm font-semibold text-romara-green">Why Choose Our Day Trips?</h2>
-          <span class="accent-rule mt-4" />
-
-          <div class="gap-6 grid grid-cols-2 sm:grid-cols-5 mt-8">
-            <div v-for="(item, index) in whyChooseItems" :key="item.title" v-scroll-reveal="{ delay: index * 75 }">
-              <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-romara-green shadow-soft">
-                <component :is="item.icon" class="h-5 w-5" />
-              </span>
-              <p class="mt-3 font-heading font-semibold text-romara-green text-sm">{{ item.title }}</p>
-              <p class="mt-1 text-romara-ink/60 text-xs leading-relaxed">{{ item.description }}</p>
+        <div class="mt-8 grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
+          <div
+            v-for="(item, index) in whyChooseItems"
+            :key="item.title"
+            v-scroll-reveal="{ delay: index * 70 }"
+            class="flex items-start gap-3.5"
+          >
+            <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-romara-green/[0.06] text-romara-amber">
+              <component :is="item.icon" class="h-5 w-5" />
+            </span>
+            <div class="min-w-0">
+              <p class="font-heading text-sm font-semibold leading-snug text-romara-green">{{ item.title }}</p>
+              <p class="mt-0.5 text-xs text-romara-ink/55">{{ item.description }}</p>
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- Right: the photo, standing on its own -->
+      <div class="relative min-h-[260px] overflow-hidden rounded-card lg:col-span-5 lg:self-stretch">
+        <img
+          src="/images/day-trips/why.webp"
+          alt="Safari vehicle with rhino on a day trip"
+          loading="lazy"
+          class="absolute inset-0 h-full w-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-romara-green-dark/40 to-transparent" />
       </div>
     </div>
   </section>

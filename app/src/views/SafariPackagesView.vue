@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, onMounted, onUnmounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import TrustBuilding from '@/features/home/sections/TrustBuilding.vue'
 import WhoWeAre from '@/features/about/sections/WhoWeAre.vue'
@@ -23,6 +23,28 @@ const { filteredPackages } = storeToRefs(packagesStore)
 const featuredPackage = computed(() => filteredPackages.value[0])
 const sidePackages = computed(() => filteredPackages.value.slice(1, 3))
 const gridPackages = computed(() => filteredPackages.value.slice(3))
+
+// Sticky toolbar behaviour: at rest it shows the full search + filters; once it
+// sticks to the top (the visitor is scrolling the list) it collapses to just the
+// search field, docked to the side so it stays handy without covering the content.
+const stickyBar = ref<HTMLElement | null>(null)
+const isStuck = ref(false)
+function updateStuck() {
+  if (!stickyBar.value) return
+  const top = stickyBar.value.getBoundingClientRect().top
+  // Hysteresis so the slide doesn't flicker right at the threshold.
+  if (top <= 64) isStuck.value = true
+  else if (top > 88) isStuck.value = false
+}
+onMounted(() => {
+  updateStuck()
+  window.addEventListener('scroll', updateStuck, { passive: true })
+  window.addEventListener('resize', updateStuck, { passive: true })
+})
+onUnmounted(() => {
+  window.removeEventListener('scroll', updateStuck)
+  window.removeEventListener('resize', updateStuck)
+})
 
 function formatPrice(amount: number) {
   return new Intl.NumberFormat('en-KE').format(amount)
@@ -75,18 +97,38 @@ const tailorMadePoints: TailorMadePoint[] = [
 
   <TrustBuilding />
 
-  <!-- Sticky filter / search bar — desktop only; hidden on mobile per request -->
-  <div class="sticky top-16 z-30 hidden border-y border-romara-green/10 bg-romara-bone/90 backdrop-blur-md lg:block">
-    <div class="romara-container flex flex-col gap-3 py-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
-      <div class="w-full lg:max-w-xs">
-        <PackageSearchBar />
-      </div>
-      <div class="min-w-0 lg:flex lg:items-center lg:gap-4">
-        <p class="mb-2 hidden shrink-0 text-[11px] font-bold uppercase tracking-[0.14em] text-romara-ink/40 lg:mb-0 lg:block">
-          {{ filteredPackages.length }}
-          {{ filteredPackages.length === 1 ? 'Journey' : 'Journeys' }}
-        </p>
-        <PackageFilters />
+  <!-- Desktop toolbar. At rest: full search (left) + filters (right), as they were.
+       While scrolling it sticks and the search slides smoothly to the side while the
+       filters and the background band fade away. -->
+  <div ref="stickyBar" class="sticky top-16 z-30 hidden lg:block">
+    <div
+      class="border-y transition-colors duration-500 ease-out-expo"
+      :class="isStuck
+        ? 'pointer-events-none border-transparent bg-transparent'
+        : 'border-romara-green/10 bg-romara-bone/90 backdrop-blur-md'"
+    >
+      <div class="romara-container">
+        <div class="relative h-20">
+          <!-- Search: slides from the left to the right edge as it sticks -->
+          <div
+            class="pointer-events-auto absolute top-1/2 -translate-y-1/2 transition-all duration-500 ease-out-expo"
+            :class="isStuck ? 'left-[calc(100%-15rem)] w-60' : 'left-0 w-80'"
+          >
+            <PackageSearchBar />
+          </div>
+
+          <!-- Count + filters: fade out while scrolling -->
+          <div
+            class="absolute right-0 top-1/2 flex -translate-y-1/2 items-center gap-4 transition-opacity duration-300 ease-out-expo"
+            :class="isStuck ? 'pointer-events-none opacity-0' : 'pointer-events-auto opacity-100'"
+          >
+            <p class="shrink-0 text-[11px] font-bold uppercase tracking-[0.14em] text-romara-ink/40">
+              {{ filteredPackages.length }}
+              {{ filteredPackages.length === 1 ? 'Journey' : 'Journeys' }}
+            </p>
+            <PackageFilters />
+          </div>
+        </div>
       </div>
     </div>
   </div>

@@ -31,7 +31,6 @@ const router = createRouter({
         { path: 'day-trips', name: 'day-trips', component: () => import('@/views/DayTripsView.vue') },
         { path: 'day-trips/:slug', name: 'day-trip-detail', component: () => import('@/views/DayTripDetailView.vue') },
         { path: 'airport-transfers', name: 'airport-transfers', component: () => import('@/views/AirportTransfersView.vue') },
-        { path: 'airport-transfers/book', name: 'airport-transfers-book', component: () => import('@/views/AirportTransferBookingView.vue') },
         { path: 'destinations', name: 'destinations', component: () => import('@/views/DestinationsView.vue') },
         { path: 'destinations/directory', name: 'destinations-directory', component: () => import('@/views/DestinationDetailView.vue') },
         { path: 'gallery', name: 'gallery', component: () => import('@/views/GalleryView.vue') },

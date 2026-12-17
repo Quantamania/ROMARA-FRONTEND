@@ -107,17 +107,17 @@ function sendAnotherMessage() {
       <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
           <label :class="labelClasses">Full Name *</label>
-          <input v-model="formData.fullName" type="text" :class="inputClasses" placeholder="Jane Wanjiru" />
+          <input v-model="formData.fullName" type="text" :class="inputClasses" placeholder="Full name" />
           <p v-if="errors.fullName" :class="errorClasses">{{ errors.fullName }}</p>
         </div>
         <div>
           <label :class="labelClasses">Email Address *</label>
-          <input v-model="formData.email" type="email" :class="inputClasses" placeholder="jane@example.com" />
+          <input v-model="formData.email" type="email" :class="inputClasses" placeholder="you@email.com" />
           <p v-if="errors.email" :class="errorClasses">{{ errors.email }}</p>
         </div>
         <div>
           <label :class="labelClasses">Phone Number *</label>
-          <input v-model="formData.phone" type="tel" :class="inputClasses" placeholder="+254 700 123 456" />
+          <input v-model="formData.phone" type="tel" :class="inputClasses" placeholder="+254 7XX XXX XXX" />
           <p v-if="errors.phone" :class="errorClasses">{{ errors.phone }}</p>
         </div>
         <div>

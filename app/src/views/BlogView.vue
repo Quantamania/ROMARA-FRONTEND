@@ -314,7 +314,6 @@ function formatDate(isoDate: string | number | Date) {
     <div class="romara-container">
       <div class="relative isolate overflow-hidden rounded-card bg-romara-green px-6 py-10 shadow-elevated sm:px-10 sm:py-12">
         <div class="absolute inset-0 -z-10 bg-green-fade opacity-60" />
-        <div class="absolute -right-16 -top-16 -z-10 h-64 w-64 rounded-full bg-romara-amber/10 blur-3xl" />
         <div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div class="flex items-start gap-5">
             <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-amber-fade text-white shadow-glow-amber">

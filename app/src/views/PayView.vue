@@ -84,7 +84,7 @@ onMounted(() => {
               v-model="reference"
               type="text"
               required
-              placeholder="RMR-20260907-A1B2"
+              placeholder="RMR-XXXXXXXX-XXXX"
               autocomplete="off"
               spellcheck="false"
               :class="inputClasses"
