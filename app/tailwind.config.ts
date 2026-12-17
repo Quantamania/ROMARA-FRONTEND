@@ -67,11 +67,10 @@ export default {
         'glow-amber': '0 10px 30px -10px rgb(200 134 58 / 0.45)',
       },
       borderRadius: {
-        // Signature asymmetric card corners: one large diagonal, one near-sharp,
-        // so cards read as intentionally shaped rather than uniformly rounded.
-        // `card-alt` mirrors the diagonal for alternating rhythm across grids.
-        card: '0.625rem 0.2rem',
-        'card-alt': '0.2rem 0.625rem',
+        // Uniform card corners matching the home hero buttons (rounded-md, 0.375rem),
+        // so every card — big or small — shares the same gentle radius.
+        card: '0.375rem',
+        'card-alt': '0.375rem',
         '2.5xl': '1.375rem',
       },
       backgroundImage: {

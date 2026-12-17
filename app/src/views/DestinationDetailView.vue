@@ -125,7 +125,7 @@ function resetFilters() {
     <div class="romara-container py-4">
       <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-4">
         <!-- Search: full-width on mobile -->
-        <div class="flex w-full items-center gap-2.5 rounded-full border border-romara-green/15 bg-white px-4 py-2.5 transition-colors focus-within:border-romara-green/40 lg:max-w-xs">
+        <div class="flex w-full items-center gap-2.5 rounded-md border border-romara-green/15 bg-white px-4 py-2.5 transition-colors focus-within:border-romara-green/40 lg:max-w-xs">
           <IconSearch class="h-4 w-4 shrink-0 text-romara-ink-soft" />
           <input
             v-model="searchQuery"

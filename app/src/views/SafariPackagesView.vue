@@ -13,6 +13,10 @@ import IconCalendarCheck from '@/components/icons/IconCalendarCheck.vue'
 import IconCompass from '@/components/icons/IconCompass.vue'
 import IconClock from '@/components/icons/IconClock.vue'
 import IconArrowRight from '@/components/icons/IconArrowRight.vue'
+import IconUserCheck from '@/components/icons/IconUserCheck.vue'
+import IconShield from '@/components/icons/IconShield.vue'
+import IconHeadset from '@/components/icons/IconHeadset.vue'
+import IconMedal from '@/components/icons/IconMedal.vue'
 import { usePackagesStore } from '@/features/safari-packages/store/packages.store'
 
 const packagesStore = usePackagesStore()
@@ -60,19 +64,27 @@ const tailorMadePoints: TailorMadePoint[] = [
   { icon: IconCalendarCheck, label: 'Flexible travel dates' },
   { icon: IconCompass, label: 'Unique experiences' },
 ]
+
+// Mirrors the home page's mobile "Why Choose ROMARA?" strip.
+const whyChoose = [
+  { icon: IconUserCheck, title: 'Local Experts' },
+  { icon: IconShield, title: 'Safe & Reliable' },
+  { icon: IconHeadset, title: '24/7 Support' },
+  { icon: IconMedal, title: 'Best Value' },
+]
 </script>
 
 <template>
   <!-- Hero: full-bleed safari image with an editorial overlay -->
   <section class="relative isolate min-h-[380px] overflow-hidden bg-romara-green text-white sm:min-h-[58vh]">
     <img
-      src="/images/safari-packages/maasai-mara.webp"
-      alt="Wildlife on the Maasai Mara plains at golden hour"
+      src="/images/safari-packages/kenya-explorer.webp"
+      alt="Safari landscape across the Kenyan wilderness"
       fetchpriority="high"
       class="ken-burns absolute inset-0 h-full w-full object-cover object-center"
     />
-    <!-- Directional scrim: readable on the left, the bright plains show through on the right -->
-    <div class="absolute inset-0 bg-gradient-to-r from-romara-green-dark/92 via-romara-green-dark/55 to-transparent" aria-hidden="true" />
+    <!-- Directional scrim: keeps the headline readable on the left, photo shows through on the right -->
+    <div class="absolute inset-0 bg-gradient-to-r from-romara-green-dark/95 via-romara-green-dark/65 to-romara-green-dark/20" aria-hidden="true" />
     <div class="absolute inset-0 bg-scrim-b" aria-hidden="true" />
 
     <div class="romara-container relative flex min-h-[380px] flex-col justify-center py-12 sm:min-h-[58vh] sm:py-20">
@@ -87,15 +99,40 @@ const tailorMadePoints: TailorMadePoint[] = [
           Unforgettable Journeys. Extraordinary Memories.
         </h1>
 
+        <p class="mt-3.5 max-w-md text-[15px] font-medium leading-snug text-white/85 sm:text-base lg:text-lg">
+          Expertly crafted safaris across Kenya's wild heart.
+        </p>
+
         <div class="mt-8 flex flex-wrap gap-3.5">
           <BaseButton as="a" href="/book-now" variant="amber" size="lg">Book a Safari</BaseButton>
           <BaseButton as="a" href="/contact" variant="ghost" size="lg">Request a Quote</BaseButton>
         </div>
       </div>
     </div>
+
   </section>
 
-  <TrustBuilding />
+  <!-- Mobile: curved "Why Choose ROMARA?" panel lifting out of the hero (mirrors home) -->
+  <section class="relative z-10 rounded-t-[1.75rem] bg-white px-4 pb-4 pt-6 shadow-[0_-12px_30px_-16px_rgba(0,0,0,0.25)] lg:hidden">
+    <h2 class="text-center font-heading text-lg font-bold text-romara-green">Why Choose ROMARA?</h2>
+    <div class="mt-4 grid grid-cols-4 divide-x divide-romara-green/10">
+      <div
+        v-for="item in whyChoose"
+        :key="item.title"
+        class="group flex flex-col items-center gap-2 px-1.5 text-center"
+      >
+        <span class="inline-flex h-6 w-6 items-center justify-center">
+          <component :is="item.icon" class="h-6 w-6 text-romara-amber" />
+        </span>
+        <p class="text-[12px] font-bold leading-tight text-romara-green">{{ item.title }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Desktop keeps the fuller trust section -->
+  <div class="hidden lg:block">
+    <TrustBuilding />
+  </div>
 
   <!-- Desktop toolbar. At rest: full search (left) + filters (right), as they were.
        While scrolling it sticks and the search slides smoothly to the side while the

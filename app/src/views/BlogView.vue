@@ -110,7 +110,7 @@ function formatDate(isoDate: string | number | Date) {
 
       <!-- Slim search bar sits under the masthead line -->
       <form
-        class="mt-6 flex w-full max-w-md items-center gap-2 rounded-full border border-romara-green/15 bg-white py-1.5 pl-5 pr-1.5 shadow-elevated transition-shadow focus-within:shadow-glow-amber"
+        class="mt-6 flex w-full max-w-md items-center gap-2 rounded-md border border-romara-green/15 bg-white py-1.5 pl-5 pr-1.5 shadow-elevated transition-shadow focus-within:shadow-glow-amber"
         @submit.prevent
       >
         <IconSearch class="h-4 w-4 shrink-0 text-romara-ink/40" />

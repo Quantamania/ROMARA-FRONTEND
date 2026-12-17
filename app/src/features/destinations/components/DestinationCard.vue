@@ -72,7 +72,7 @@ const typeLabels: Record<DestinationType, string> = {
         {{ props.destination.name }}
       </h3>
 
-      <div class="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-out-expo group-hover:mt-3 group-hover:grid-rows-[1fr] group-hover:opacity-100">
+      <div class="mt-3 grid grid-rows-[1fr] opacity-100 transition-all duration-500 ease-out-expo lg:mt-0 lg:grid-rows-[0fr] lg:opacity-0 lg:group-hover:mt-3 lg:group-hover:grid-rows-[1fr] lg:group-hover:opacity-100">
         <div class="overflow-hidden">
           <div class="rounded-lg bg-white/95 p-4 shadow-lg backdrop-blur-md" :class="props.featured ? 'sm:p-6' : ''">
             <p class="flex items-center gap-1.5 text-romara-ink/70" :class="props.featured ? 'text-sm' : 'text-xs'">

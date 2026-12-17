@@ -40,8 +40,8 @@ function formatPrice(amount: number) {
       <!-- Always visible: the title -->
       <h3 class="font-heading text-xl font-semibold leading-tight text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]">{{ props.package.name }}</h3>
 
-      <!-- Hidden until hover: everything else pops up smoothly on a white panel -->
-      <div class="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-out-expo group-hover:mt-2.5 group-hover:grid-rows-[1fr] group-hover:opacity-100">
+      <!-- Mobile: details shown (no hover). Desktop: hidden until hover, then pops up. -->
+      <div class="mt-2.5 grid grid-rows-[1fr] opacity-100 transition-all duration-500 ease-out-expo lg:mt-0 lg:grid-rows-[0fr] lg:opacity-0 lg:group-hover:mt-2.5 lg:group-hover:grid-rows-[1fr] lg:group-hover:opacity-100">
         <div class="overflow-hidden">
           <div class="rounded-lg bg-white/95 p-4 shadow-lg backdrop-blur-md">
             <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-romara-ink/70">
