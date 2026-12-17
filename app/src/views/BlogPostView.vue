@@ -155,11 +155,6 @@ const contentSections = computed(() => {
       <div class="absolute inset-0 -z-10 bg-scrim-b" />
       <div class="absolute inset-0 -z-10 bg-gradient-to-r from-romara-green-dark/85 via-romara-green-dark/35 to-transparent" />
 
-      <!-- Blueprint grid over the masthead -->
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-0 -z-10 text-white opacity-[0.07] [background-image:linear-gradient(currentColor_1px,transparent_1px),linear-gradient(90deg,currentColor_1px,transparent_1px)] [background-size:42px_42px]"
-      />
       <!-- Corner ticks -->
       <span aria-hidden="true" class="pointer-events-none absolute left-5 top-5 h-6 w-6 border-l border-t border-white/40 sm:left-8 sm:top-8" />
       <span aria-hidden="true" class="pointer-events-none absolute right-5 top-5 h-6 w-6 border-r border-t border-white/40 sm:right-8 sm:top-8" />
@@ -218,17 +213,6 @@ const contentSections = computed(() => {
 
     <!-- Long-form article: the blueprint reading room -->
     <section class="section-y relative isolate overflow-hidden bg-romara-bone">
-      <!-- Fine blueprint grid, spread down the whole reading body -->
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-0 -z-10 text-romara-green opacity-[0.06] [background-image:linear-gradient(currentColor_1px,transparent_1px),linear-gradient(90deg,currentColor_1px,transparent_1px)] [background-size:38px_38px]"
-      />
-      <!-- Major vertical gutter guides -->
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-0 -z-10 text-romara-green opacity-[0.09] [background-image:linear-gradient(90deg,currentColor_1px,transparent_1px)] [background-size:114px_100%]"
-      />
-
       <div class="romara-container">
         <article class="relative mx-auto max-w-3xl">
           <!-- Ruled left/right margin lines flanking the reading column (md+) -->
@@ -277,11 +261,6 @@ const contentSections = computed(() => {
             class="relative my-12 overflow-hidden rounded-card bg-romara-green px-7 py-8 shadow-elevated"
           >
             <div class="absolute inset-0 bg-green-fade opacity-50" />
-            <!-- Blueprint grid inside the callout -->
-            <div
-              aria-hidden="true"
-              class="pointer-events-none absolute inset-0 text-white opacity-[0.06] [background-image:linear-gradient(currentColor_1px,transparent_1px),linear-gradient(90deg,currentColor_1px,transparent_1px)] [background-size:30px_30px]"
-            />
             <span aria-hidden="true" class="pointer-events-none absolute left-3 top-3 h-5 w-5 border-l border-t border-romara-amber/60" />
             <span aria-hidden="true" class="pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-b border-r border-romara-amber/60" />
             <div class="relative flex gap-5">

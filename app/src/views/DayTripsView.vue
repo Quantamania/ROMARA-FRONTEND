@@ -143,7 +143,7 @@ const whyChooseItems: WhyChooseItem[] = [
         <p class="eyebrow mb-3">The ROMARA Difference</p>
         <h2 class="font-heading text-display-sm font-semibold text-romara-green">Why Choose Our Day Trips?</h2>
 
-        <div class="mt-8 grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
+        <div class="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-8">
           <div
             v-for="(item, index) in whyChooseItems"
             :key="item.title"
