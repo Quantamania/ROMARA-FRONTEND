@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import IconWhatsapp from '@/components/icons/IconWhatsapp.vue'
 import IconArrowRight from '@/components/icons/IconArrowRight.vue'
+import IconCompass from '@/components/icons/IconCompass.vue'
 
 interface Props {
   title?: string
   subtitle?: string
   primaryLabel?: string
   primaryHref?: string
-  /** Place names that scroll as the kinetic backdrop. */
-  places?: string[]
 }
 
 withDefaults(defineProps<Props>(), {
@@ -16,100 +15,46 @@ withDefaults(defineProps<Props>(), {
   subtitle: 'Book your next day trip with ROMARA today.',
   primaryLabel: 'Book a Day Trip',
   primaryHref: '/book-now',
-  places: () => [
-    'Maasai Mara',
-    'Amboseli',
-    'Lake Nakuru',
-    'Nairobi',
-    'Diani Beach',
-    'Tsavo',
-    'Mount Kenya',
-    'Hell’s Gate',
-  ],
 })
 </script>
 
 <template>
-  <!-- Full-bleed band: no romara-container, no rounded corners and no ring, so
-       the green runs edge to edge. Horizontal padding moves onto the inner
-       content instead, which keeps the text off the screen edges. -->
+  <!-- Contained white CTA card -->
   <section class="content-auto pb-16 sm:pb-20">
-    <div class="relative isolate overflow-hidden bg-romara-green px-6 py-14 sm:px-10 sm:py-16">
-      <!-- Kinetic marquee backdrop: two rows drifting opposite directions -->
-      <div class="pointer-events-none absolute inset-0 -z-10 flex flex-col justify-between py-6 [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
-        <div class="marquee marquee--l flex whitespace-nowrap">
-          <span v-for="n in 2" :key="'a' + n" class="flex shrink-0 items-center">
-            <span v-for="place in places" :key="'a' + n + place" class="mx-6 font-heading text-4xl font-semibold uppercase tracking-tight text-white/[0.06] sm:text-6xl">
-              {{ place }}
-            </span>
-          </span>
-        </div>
-        <div class="marquee marquee--r flex whitespace-nowrap">
-          <span v-for="n in 2" :key="'b' + n" class="flex shrink-0 items-center">
-            <span v-for="place in [...places].reverse()" :key="'b' + n + place" class="mx-6 font-heading text-4xl font-semibold uppercase tracking-tight text-white/[0.06] sm:text-6xl">
-              {{ place }}
-            </span>
-          </span>
-        </div>
-      </div>
+    <div class="romara-container">
+      <div class="relative isolate overflow-hidden rounded-card border border-romara-green/10 bg-white px-6 py-10 shadow-card sm:px-10 sm:py-12">
+        <!-- A faint compass for quiet depth -->
+        <IconCompass class="pointer-events-none absolute -bottom-8 -right-8 h-40 w-40 text-romara-green/[0.05]" aria-hidden="true" />
 
-      <div class="relative mx-auto max-w-2xl text-center">
-        <h2 class="font-heading text-display font-semibold leading-[1.04] text-white text-balance">
-          {{ title }}
-        </h2>
-        <p class="mx-auto mt-4 max-w-lg text-base leading-relaxed text-white/75 sm:text-lg">
-          {{ subtitle }}
-        </p>
+        <div class="relative mx-auto max-w-xl text-center">
+          <p class="eyebrow justify-center">Day Trips</p>
+          <h2 class="mt-2.5 font-heading text-2xl font-semibold leading-tight text-romara-green text-balance sm:text-3xl">
+            {{ title }}
+          </h2>
+          <p class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-romara-ink-soft sm:text-base">
+            {{ subtitle }}
+          </p>
 
-        <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-          <a
-            :href="primaryHref"
-            class="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-amber-fade px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-white shadow-glow-amber transition-transform duration-300 ease-out-expo hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-romara-amber/60 focus-visible:ring-offset-2 focus-visible:ring-offset-romara-green sm:w-auto"
-          >
-            {{ primaryLabel }}
-            <IconArrowRight class="h-4 w-4 transition-transform duration-300 ease-out-expo group-hover:translate-x-1" />
-          </a>
-          <a
-            href="https://wa.me/254700123456"
-            target="_blank"
-            rel="noopener"
-            class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-7 py-4 text-sm font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm transition-colors duration-300 hover:border-white/50 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 sm:w-auto"
-          >
-            <IconWhatsapp class="h-4 w-4 text-romara-amber-300" />
-            Chat on WhatsApp
-          </a>
+          <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+            <a
+              :href="primaryHref"
+              class="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-amber-fade px-7 py-3 text-sm font-bold uppercase tracking-[0.14em] text-white shadow-glow-amber transition-transform duration-300 ease-out-expo hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-romara-amber/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white sm:w-auto"
+            >
+              {{ primaryLabel }}
+              <IconArrowRight class="h-4 w-4 transition-transform duration-300 ease-out-expo group-hover:translate-x-1" />
+            </a>
+            <a
+              href="https://wa.me/254700123456"
+              target="_blank"
+              rel="noopener"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-romara-green/20 bg-white px-6 py-3 text-sm font-bold uppercase tracking-[0.14em] text-romara-green transition-colors duration-300 hover:border-romara-green/40 hover:bg-romara-green/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-romara-green/40 sm:w-auto"
+            >
+              <IconWhatsapp class="h-4 w-4 text-romara-amber" />
+              Chat on WhatsApp
+            </a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 </template>
-
-<style scoped>
-.marquee {
-  width: max-content;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .marquee--l {
-    animation: cta-marquee-l 32s linear infinite;
-  }
-  .marquee--r {
-    animation: cta-marquee-r 38s linear infinite;
-  }
-}
-@keyframes cta-marquee-l {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-@keyframes cta-marquee-r {
-  from {
-    transform: translateX(-50%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-</style>
