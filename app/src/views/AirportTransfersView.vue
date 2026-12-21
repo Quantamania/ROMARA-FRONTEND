@@ -230,7 +230,7 @@ const whyChooseItems: WhyChooseItem[] = [
         <ComingSoonNotice
           v-else
           title="Online Transfer Booking Coming Soon"
-          message="We're finishing our online transfer booking. In the meantime, contact us and we'll confirm your airport transfer and a fixed price."
+          message=""
         />
       </div>
     </div>

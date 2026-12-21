@@ -14,6 +14,7 @@ import IconStar from '@/components/icons/IconStar.vue'
 import IconTag from '@/components/icons/IconTag.vue'
 import IconWallet from '@/components/icons/IconWallet.vue'
 import IconUsers from '@/components/icons/IconUsers.vue'
+import IconUserCheck from '@/components/icons/IconUserCheck.vue'
 
 defineProps<{ open: boolean }>()
 defineEmits<{ close: [] }>()
@@ -62,7 +63,10 @@ const groups: { label: string; items: NavItem[] }[] = [
   },
   {
     label: 'Settings',
-    items: [{ to: '/admin/team', label: 'Admin Team', icon: IconUsers, roles: ['owner'] }],
+    items: [
+      { to: '/admin/settings', label: 'My Profile', icon: IconUserCheck },
+      { to: '/admin/team', label: 'Admin Team', icon: IconUsers, roles: ['owner'] },
+    ],
   },
 ]
 

@@ -26,7 +26,7 @@ withDefaults(
     </span>
 
     <h2 class="mt-4 font-heading text-2xl font-semibold text-romara-green">{{ title }}</h2>
-    <p class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-romara-ink-soft">{{ message }}</p>
+    <p v-if="message" class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-romara-ink-soft">{{ message }}</p>
 
     <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
       <a
