@@ -2,6 +2,8 @@
 import { ref, computed, onMounted } from 'vue'
 import { supabase } from '@/shared/api/supabaseClient'
 import { useAdminAuth } from '@/admin/composables/useAdminAuth'
+import IconEye from '@/components/icons/IconEye.vue'
+import IconEyeOff from '@/components/icons/IconEyeOff.vue'
 
 const { checkAdminStatus } = useAdminAuth()
 
@@ -22,6 +24,8 @@ const profileErr = ref('')
 // Password form state
 const newPassword = ref('')
 const confirmPassword = ref('')
+const showNew = ref(false)
+const showConfirm = ref(false)
 const savingPassword = ref(false)
 const passwordMsg = ref('')
 const passwordErr = ref('')
@@ -181,12 +185,32 @@ async function changePassword() {
 
         <div>
           <label for="new-password" class="admin-label">New password</label>
-          <input id="new-password" v-model="newPassword" type="password" autocomplete="new-password" class="admin-input" placeholder="At least 8 characters" />
+          <div class="relative">
+            <input id="new-password" v-model="newPassword" :type="showNew ? 'text' : 'password'" autocomplete="new-password" class="admin-input pr-11" placeholder="At least 8 characters" />
+            <button
+              type="button"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-romara-ink-soft transition-colors hover:text-romara-green"
+              :aria-label="showNew ? 'Hide password' : 'Show password'"
+              @click="showNew = !showNew"
+            >
+              <component :is="showNew ? IconEyeOff : IconEye" class="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
         <div>
           <label for="confirm-password" class="admin-label">Confirm new password</label>
-          <input id="confirm-password" v-model="confirmPassword" type="password" autocomplete="new-password" class="admin-input" placeholder="Re-type the new password" />
+          <div class="relative">
+            <input id="confirm-password" v-model="confirmPassword" :type="showConfirm ? 'text' : 'password'" autocomplete="new-password" class="admin-input pr-11" placeholder="Re-type the new password" />
+            <button
+              type="button"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-romara-ink-soft transition-colors hover:text-romara-green"
+              :aria-label="showConfirm ? 'Hide password' : 'Show password'"
+              @click="showConfirm = !showConfirm"
+            >
+              <component :is="showConfirm ? IconEyeOff : IconEye" class="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
         <p v-if="passwordErr" class="admin-notice" role="alert">{{ passwordErr }}</p>

@@ -2,9 +2,12 @@
 import { ref } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useAdminAuth } from '@/admin/composables/useAdminAuth'
+import IconEye from '@/components/icons/IconEye.vue'
+import IconEyeOff from '@/components/icons/IconEyeOff.vue'
 
 const email = ref('')
 const password = ref('')
+const showPassword = ref(false)
 const error = ref('')
 const loading = ref(false)
 
@@ -63,14 +66,24 @@ async function handleSubmit() {
 
         <div>
           <label for="password" class="admin-label">Password</label>
-          <input
-            id="password"
-            v-model="password"
-            type="password"
-            required
-            autocomplete="current-password"
-            class="admin-input"
-          />
+          <div class="relative">
+            <input
+              id="password"
+              v-model="password"
+              :type="showPassword ? 'text' : 'password'"
+              required
+              autocomplete="current-password"
+              class="admin-input pr-11"
+            />
+            <button
+              type="button"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-romara-ink-soft transition-colors hover:text-romara-green"
+              :aria-label="showPassword ? 'Hide password' : 'Show password'"
+              @click="showPassword = !showPassword"
+            >
+              <component :is="showPassword ? IconEyeOff : IconEye" class="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
         <p v-if="error" class="admin-notice" role="alert">{{ error }}</p>
