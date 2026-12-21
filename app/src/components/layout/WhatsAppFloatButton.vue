@@ -3,7 +3,7 @@ import IconWhatsapp from '@/components/icons/IconWhatsapp.vue'
 
 // Not shown in the homepage mockup itself, but required site-wide per the
 // contract doc (§2.6: "floating WhatsApp button... accessible on all pages").
-const whatsappNumber = '254700123456'
+const whatsappNumber = '254780389444'
 </script>
 
 <template>

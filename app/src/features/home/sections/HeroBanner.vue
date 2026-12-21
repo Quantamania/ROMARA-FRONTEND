@@ -64,7 +64,7 @@ onMounted(() => {
         <div class="mt-5 flex flex-nowrap gap-2 sm:mt-7 sm:gap-3 lg:mt-10">
           <a
             href="/book-now"
-            class="flex items-center justify-center gap-1.5 rounded-md bg-romara-amber px-4 py-2.5 text-xs font-bold uppercase tracking-[0.05em] text-white shadow-card transition-all duration-300 ease-out-expo hover:bg-romara-amber/90 active:scale-[0.98] sm:gap-2.5 sm:px-6 sm:py-3 sm:text-sm"
+            class="flex items-center justify-center gap-1.5 rounded-md bg-romara-amber px-4 py-2.5 text-xs sm:px-6 sm:py-3 sm:text-sm font-bold uppercase tracking-[0.05em] text-white shadow-card transition-all duration-300 ease-out-expo hover:bg-romara-amber/90 active:scale-[0.98] sm:gap-2.5 sm:px-6 sm:py-3 sm:text-sm"
           >
             <IconCalendarCheck class="h-3.5 w-3.5 sm:h-5 sm:w-5" />
             Book Safari

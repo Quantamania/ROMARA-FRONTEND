@@ -264,16 +264,16 @@ onBeforeUnmount(() => {
             <div class="dm-stagger relative mt-9 flex flex-col gap-3 sm:flex-row" style="--d: 270ms">
               <a
                 href="/booking"
-                class="group inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-amber-fade px-6 py-3.5 text-sm font-bold uppercase tracking-[0.14em] text-white shadow-glow-amber transition-transform duration-300 ease-out-expo hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-romara-amber/50"
+                class="group inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-amber-fade px-4 py-2.5 text-xs sm:px-6 sm:py-3 sm:text-sm font-bold uppercase tracking-[0.14em] text-white shadow-glow-amber transition-transform duration-300 ease-out-expo hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-romara-amber/50"
               >
                 Plan a trip here
                 <IconArrowRight class="h-4 w-4 transition-transform duration-300 ease-out-expo group-hover:translate-x-1" />
               </a>
               <a
-                href="https://wa.me/254700123456"
+                href="https://wa.me/254780389444"
                 target="_blank"
                 rel="noopener"
-                class="inline-flex items-center justify-center gap-2 rounded-full border border-romara-green/20 bg-white px-6 py-3.5 text-sm font-bold uppercase tracking-[0.14em] text-romara-green transition-colors duration-300 hover:border-romara-green/40 hover:bg-romara-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-romara-green/30"
+                class="inline-flex items-center justify-center gap-2 rounded-md border border-romara-green/20 bg-white px-4 py-2.5 text-xs sm:px-6 sm:py-3 sm:text-sm font-bold uppercase tracking-[0.14em] text-romara-green transition-colors duration-300 hover:border-romara-green/40 hover:bg-romara-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-romara-green/30"
               >
                 <IconWhatsapp class="h-4 w-4 text-romara-amber" />
                 Ask an expert

@@ -54,7 +54,7 @@ async function handleSubmit() {
     <button
       type="submit"
       :disabled="isSubmitting"
-      class="group/btn inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-amber-fade px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white shadow-soft transition-all duration-300 ease-out-expo hover:shadow-glow-amber focus:outline-none focus-visible:ring-2 focus-visible:ring-romara-amber/40 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 sm:py-2.5"
+      class="group/btn inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-amber-fade px-4 py-2.5 text-xs sm:px-6 sm:py-3 sm:text-sm font-semibold uppercase tracking-[0.14em] text-white shadow-soft transition-all duration-300 ease-out-expo hover:shadow-glow-amber focus:outline-none focus-visible:ring-2 focus-visible:ring-romara-amber/40 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 sm:py-2.5"
     >
       <span
         v-if="isSubmitting"

@@ -67,7 +67,7 @@ const updated = 'September 2026'
           ROMARA Tours &amp; Travel<br />
           Ngong Road, Nairobi, Kenya<br />
           Email: <a href="mailto:info@romaratours.com">info@romaratours.com</a><br />
-          Phone: <a href="tel:+254700123456">+254 700 123 456</a>
+          Phone: <a href="tel:+254780389444">+254 780 389 444</a>
         </p>
       </div>
     </div>

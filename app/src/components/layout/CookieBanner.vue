@@ -46,7 +46,7 @@ function decline() {
         <div class="mt-3.5 flex items-center gap-2.5">
           <button
             type="button"
-            class="flex-1 rounded-full bg-romara-amber px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white transition-all duration-300 ease-out-expo hover:shadow-glow-amber sm:flex-none sm:px-6"
+            class="flex-1 rounded-md bg-romara-amber px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white transition-all duration-300 ease-out-expo hover:shadow-glow-amber sm:flex-none sm:px-6"
             @click="accept"
           >
             Accept

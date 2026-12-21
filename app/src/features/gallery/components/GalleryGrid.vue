@@ -66,7 +66,7 @@ function formatSrc(src: string) {
     <div v-if="hasMore" class="mt-12 flex justify-center">
       <button
         type="button"
-        class="group inline-flex items-center gap-2.5 rounded-full border border-romara-green/30 bg-white px-8 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-romara-green shadow-soft transition-all duration-300 ease-out-expo hover:border-romara-green hover:bg-romara-green hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-romara-amber"
+        class="group inline-flex items-center gap-2.5 rounded-md border border-romara-green/30 bg-white px-4 py-2.5 text-xs sm:px-6 sm:py-3 sm:text-sm font-bold uppercase tracking-[0.14em] text-romara-green shadow-soft transition-all duration-300 ease-out-expo hover:border-romara-green hover:bg-romara-green hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-romara-amber"
         @click="loadMore"
       >
         Load More Photos

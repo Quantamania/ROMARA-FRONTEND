@@ -32,10 +32,14 @@ const variantClasses: Record<string, string> = {
   link: 'bg-transparent px-0 text-romara-green hover:text-romara-amber focus-visible:ring-romara-amber/30',
 }
 
+// Every button matches the home hero buttons' size — compact on mobile, a touch
+// larger from `sm` up — so sizes are uniform across the whole site (the `size`
+// prop is kept for API compatibility but no longer changes the dimensions).
+const HERO_SIZE = 'px-4 py-2.5 text-xs sm:px-6 sm:py-3 sm:text-sm'
 const sizeClasses: Record<string, string> = {
-  sm: 'px-4 py-2 text-[11px]',
-  md: 'px-5 py-3 text-xs',
-  lg: 'px-7 py-3.5 text-sm',
+  sm: HERO_SIZE,
+  md: HERO_SIZE,
+  lg: HERO_SIZE,
 }
 </script>
 
@@ -45,7 +49,7 @@ const sizeClasses: Record<string, string> = {
     :href="as === 'a' ? href : undefined"
     :aria-busy="loading || undefined"
     :class="[variantClasses[variant], sizeClasses[size], block ? 'w-full' : '']"
-    class="group relative inline-flex items-center justify-center gap-2 rounded-lg font-semibold uppercase tracking-[0.14em] transition-all duration-300 ease-out-expo focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:cursor-not-allowed disabled:opacity-60"
+    class="group relative inline-flex items-center justify-center gap-2 rounded-md font-semibold uppercase tracking-[0.14em] transition-all duration-300 ease-out-expo focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:cursor-not-allowed disabled:opacity-60"
   >
     <span
       v-if="loading"

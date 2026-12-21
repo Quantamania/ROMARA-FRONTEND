@@ -160,7 +160,7 @@ const contentSections = computed(() => {
           <button
             type="button"
             @click="goBack"
-            class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm transition-colors hover:border-romara-amber hover:text-romara-amber-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-romara-amber/50"
+            class="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm transition-colors hover:border-romara-amber hover:text-romara-amber-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-romara-amber/50"
           >
             <IconArrowLeft class="h-4 w-4" />
             <span>Back to Blog</span>

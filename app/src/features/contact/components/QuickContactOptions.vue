@@ -16,8 +16,8 @@ const options: ContactOption[] = [
   {
     icon: IconPhone,
     label: 'Call Us',
-    value: '+254 700 123 456',
-    href: 'tel:+254700123456',
+    value: '+254 780 389 444',
+    href: 'tel:+254780389444',
     hours: 'Mon - Sat: 8:00 AM - 6:00 PM EAT',
   },
   {
@@ -30,8 +30,8 @@ const options: ContactOption[] = [
   {
     icon: IconWhatsapp,
     label: 'Chat on WhatsApp',
-    value: '+254 700 123 456',
-    href: 'https://wa.me/254700123456',
+    value: '+254 780 389 444',
+    href: 'https://wa.me/254780389444',
     hours: 'Mon - Sat: 8:00 AM - 6:00 PM EAT',
   },
 ]

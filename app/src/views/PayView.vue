@@ -5,6 +5,8 @@ import BaseButton from '@/components/ui/BaseButton.vue'
 import Breadcrumbs from '@/components/ui/Breadcrumbs.vue'
 import IconShield from '@/components/icons/IconShield.vue'
 import PaymentPanel from '@/features/payments/components/PaymentPanel.vue'
+import ComingSoonNotice from '@/components/ui/ComingSoonNotice.vue'
+import { BOOKING_ENABLED } from '@/config/features'
 import { lookupPayable, type Payable } from '@/features/payments/api/payments.api'
 
 const route = useRoute()
@@ -74,8 +76,16 @@ onMounted(() => {
         </p>
       </div>
 
+      <!-- Online payment not live yet -->
+      <div v-if="!BOOKING_ENABLED" class="mt-8">
+        <ComingSoonNotice
+          title="Online Payment Coming Soon"
+          message="Secure online payment is launching soon. Contact us and we'll send you simple payment instructions for your booking."
+        />
+      </div>
+
       <!-- Lookup -->
-      <div v-if="!payable" class="mt-8 rounded-card bg-white p-6 shadow-elevated sm:p-8">
+      <div v-else-if="!payable" class="mt-8 rounded-card bg-white p-6 shadow-elevated sm:p-8">
         <form class="space-y-5" @submit.prevent="find">
           <div>
             <label :class="labelClasses" for="pay-reference">Booking reference</label>

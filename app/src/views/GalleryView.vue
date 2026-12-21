@@ -169,7 +169,7 @@ function formatSrc(src: string) {
           <BaseButton as="a" href="/book-now" variant="amber" size="lg" class="w-full sm:w-auto">Book Your Safari</BaseButton>
           <div class="flex gap-3">
             <BaseButton as="a" href="/contact" variant="outline" size="lg" class="flex-1 sm:flex-none">Request a Quote</BaseButton>
-            <BaseButton as="a" href="https://wa.me/254700123456" variant="ghost" size="lg" class="flex-1 sm:flex-none px-4">
+            <BaseButton as="a" href="https://wa.me/254780389444" target="_blank" rel="noopener" variant="ghost" size="lg" class="flex-1 sm:flex-none px-4">
               <IconWhatsapp class="w-5 h-5" />
             </BaseButton>
           </div>

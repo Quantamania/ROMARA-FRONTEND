@@ -124,7 +124,7 @@ function formatDate(isoDate: string | number | Date) {
         />
         <button
           type="submit"
-          class="shrink-0 rounded-full bg-romara-green px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white shadow-soft transition-all duration-300 ease-out-expo hover:shadow-glow-amber focus:outline-none focus-visible:ring-2 focus-visible:ring-romara-amber/50 focus-visible:ring-offset-1"
+          class="shrink-0 rounded-md bg-romara-green px-4 py-2.5 text-xs sm:px-6 sm:py-3 sm:text-sm font-semibold uppercase tracking-[0.14em] text-white shadow-soft transition-all duration-300 ease-out-expo hover:shadow-glow-amber focus:outline-none focus-visible:ring-2 focus-visible:ring-romara-amber/50 focus-visible:ring-offset-1"
         >
           Search
         </button>

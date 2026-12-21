@@ -48,7 +48,7 @@ function selectCategory(value: GalleryCategory | 'all') {
       v-for="category in categories"
       :key="category.value"
       type="button"
-      class="group flex shrink-0 snap-start items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] transition-all duration-300 ease-out-expo focus:outline-none focus-visible:ring-2 focus-visible:ring-romara-amber focus-visible:ring-offset-2"
+      class="group flex shrink-0 snap-start items-center gap-2 rounded-md px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] transition-all duration-300 ease-out-expo focus:outline-none focus-visible:ring-2 focus-visible:ring-romara-amber focus-visible:ring-offset-2"
       :class="
         modelValue === category.value
           ? 'bg-romara-green text-white shadow-card'

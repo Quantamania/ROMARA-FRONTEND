@@ -23,16 +23,16 @@ interface ContactAction {
 }
 
 const contactActions: ContactAction[] = [
-  { icon: IconPhone, label: 'Call Us', value: '+254 700 123 456', href: 'tel:+254700123456' },
+  { icon: IconPhone, label: 'Call Us', value: '+254 780 389 444', href: 'tel:+254780389444' },
   { icon: IconMail, label: 'Email Us', value: 'info@romaratours.com', href: 'mailto:info@romaratours.com' },
-  { icon: IconWhatsapp, label: 'WhatsApp', value: 'Chat with an expert', href: 'https://wa.me/254700123456', external: true },
+  { icon: IconWhatsapp, label: 'WhatsApp', value: 'Chat with an expert', href: 'https://wa.me/254780389444', external: true },
 ]
 
 const socialLinks = [
   { name: 'Facebook', href: 'https://facebook.com', icon: IconFacebook },
   { name: 'Instagram', href: 'https://instagram.com', icon: IconInstagram },
   { name: 'TripAdvisor', href: 'https://tripadvisor.com', icon: IconTripadvisor },
-  { name: 'WhatsApp', href: 'https://wa.me/254700123456', icon: IconWhatsapp },
+  { name: 'WhatsApp', href: 'https://wa.me/254780389444', icon: IconWhatsapp },
 ]
 
 
@@ -146,7 +146,7 @@ const socialLinks = [
             <!-- Vehicle hire CTA -->
             <a
               href="/vehicle-hire"
-              class="mt-9 inline-flex items-center gap-2 rounded-full bg-romara-amber px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] text-white shadow-soft transition-all duration-300 ease-out-expo hover:-translate-y-0.5 hover:shadow-glow-amber"
+              class="mt-9 inline-flex items-center gap-2 rounded-md bg-romara-amber px-4 py-2.5 text-xs sm:px-6 sm:py-3 sm:text-sm font-bold uppercase tracking-[0.12em] text-white shadow-soft transition-all duration-300 ease-out-expo hover:-translate-y-0.5 hover:shadow-glow-amber"
             >
               <IconCar class="h-4 w-4" />
               Hire a Vehicle

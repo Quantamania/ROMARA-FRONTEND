@@ -1,21 +1,20 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, nextTick } from 'vue'
-import IconMedal from '@/components/icons/IconMedal.vue'
-import IconShield from '@/components/icons/IconShield.vue'
+import IconMapPin from '@/components/icons/IconMapPin.vue'
 import IconUserCheck from '@/components/icons/IconUserCheck.vue'
-import IconDollarCircle from '@/components/icons/IconDollarCircle.vue'
-import IconHeadset from '@/components/icons/IconHeadset.vue'
-import IconThumbsUp from '@/components/icons/IconThumbsUp.vue'
+import IconClock from '@/components/icons/IconClock.vue'
+import IconShield from '@/components/icons/IconShield.vue'
+import IconTag from '@/components/icons/IconTag.vue'
+import IconStar from '@/components/icons/IconStar.vue'
 
 interface Reason {
-  icon: typeof IconMedal
+  icon: typeof IconMapPin
   title: string
   description: string
 }
 
 interface Props {
-  /** 'card' = editorial manifest on a cream field (About page).
-   *  'flat' = boarding-pass style strip with hairline dividers (Safari Packages page). */
+  /** 'card' = card grid on a white field (About page).
+   *  'flat' = boarding-pass style strip (Safari Packages page). */
   variant?: 'card' | 'flat'
 }
 
@@ -24,109 +23,64 @@ withDefaults(defineProps<Props>(), {
 })
 
 const reasons: Reason[] = [
-  { icon: IconMedal, title: 'Local Expertise', description: 'Deep local knowledge.' },
-  { icon: IconShield, title: 'Safe & Reliable', description: 'Comfort first.' },
+  { icon: IconMapPin, title: 'Local Expertise', description: 'Deep local knowledge.' },
   { icon: IconUserCheck, title: 'Personalized Service', description: 'Tailored to you.' },
-  { icon: IconDollarCircle, title: 'Great Value', description: 'Fair pricing.' },
-  { icon: IconHeadset, title: '24/7 Support', description: 'Always on.' },
-  { icon: IconThumbsUp, title: 'Trusted Partner', description: 'Reliable, always.' },
+  { icon: IconClock, title: '24/7 Support', description: 'Always on.' },
+  { icon: IconShield, title: 'Safe & Reliable', description: 'Comfort first.' },
+  { icon: IconTag, title: 'Great Value', description: 'Fair pricing.' },
+  { icon: IconStar, title: 'Trusted Partner', description: 'Reliable, always.' },
 ]
-
-const scrollSection = ref<HTMLElement | null>(null)
-const scrollIndicatorWidth = ref('0%')
-
-function updateScrollIndicator() {
-  if (!scrollSection.value) {
-    scrollIndicatorWidth.value = '0%'
-    return
-  }
-
-  const el = scrollSection.value
-  const maxScroll = el.scrollWidth - el.clientWidth
-  if (maxScroll <= 0) {
-    scrollIndicatorWidth.value = '0%'
-    return
-  }
-
-  const progress = Math.min(100, Math.max(0, (el.scrollLeft / maxScroll) * 100))
-  scrollIndicatorWidth.value = `${progress}%`
-}
-
-function handleScroll() {
-  updateScrollIndicator()
-}
-
-function handleResize() {
-  updateScrollIndicator()
-}
-
-onMounted(async () => {
-  await nextTick()
-  updateScrollIndicator()
-  scrollSection.value?.addEventListener('scroll', handleScroll, { passive: true })
-  window.addEventListener('resize', handleResize, { passive: true })
-})
-
-onUnmounted(() => {
-  scrollSection.value?.removeEventListener('scroll', handleScroll)
-  window.removeEventListener('resize', handleResize)
-})
 </script>
 
 <template>
-  <!--
-    Card variant (About page).
-    Replaces the centered icon-circle grid with an editorial split: a fixed
-    intro column on the left, and the six reasons run as a hairline-ruled
-    manifest on the right — read like field notes rather than marketing
-    badges. Mobile keeps the horizontal scroll-snap strip, restyled to match.
-  -->
-  <section v-if="variant === 'card'" class="romara-container py-20 md:py-28">
-    <div class="gap-x-16 gap-y-10 grid grid-cols-1 lg:grid-cols-12">
-      <!-- Intro column -->
-      <div class="lg:col-span-4">
-        <div class="mb-5">
-          <span class="font-mono text-romara-ink-soft text-xs tracking-[0.2em] uppercase">Field notes</span>
+  <!-- Card variant (About page): big heading on the left, colour cards on the right. -->
+  <section v-if="variant === 'card'" class="section-y bg-white">
+    <div class="romara-container">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_2fr] lg:items-center lg:gap-16">
+        <!-- Big statement heading -->
+        <div>
+          <h2 class="font-heading text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-romara-ink sm:text-6xl lg:text-7xl xl:text-8xl">
+            Why travel with ROMARA?
+          </h2>
         </div>
-        <h2 class="font-heading font-semibold text-romara-green text-display-sm leading-tight">
-          Why travel
-          <span class="block text-romara-amber">with ROMARA?</span>
-        </h2>
-        <span class="accent-rule mt-5" />
-        <p class="mt-6 text-romara-ink/50 text-xs sm:hidden">Swipe to read all six →</p>
-      </div>
 
-      <!-- Manifest -->
-      <div class="lg:col-span-8">
-        <div
-          ref="scrollSection"
-          class="pb-4 lg:pb-0 overflow-x-auto lg:overflow-visible [-ms-overflow-style:none] [scrollbar-width:none] scroll-smooth [&::-webkit-scrollbar]:hidden"
-        >
-          <div class="flex lg:grid lg:grid-cols-2 gap-x-10 gap-y-0 px-4 lg:px-0 snap-x lg:snap-none snap-mandatory">
-            <div
-              v-for="reason in reasons"
-              :key="reason.title"
-              class="group flex-shrink-0 snap-start border-romara-green/15 border-t min-w-[240px] lg:min-w-0"
+        <!-- Reason cards — coloured like the airport-transfers bento -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+          <div
+            v-for="(reason, i) in reasons"
+            :key="reason.title"
+            v-scroll-reveal
+            class="group flex min-h-[210px] flex-col rounded-md p-7 shadow-card transition-all duration-300 ease-out-expo hover:-translate-y-1 hover:shadow-elevated sm:min-h-[230px]"
+            :class="i === 0
+              ? 'bg-romara-green-dark'
+              : i === reasons.length - 1
+                ? 'bg-romara-amber'
+                : 'border border-romara-green/10 bg-white'"
+          >
+            <span
+              class="flex h-11 w-11 items-center justify-center rounded-md"
+              :class="i === 0
+                ? 'bg-white/10 text-romara-amber'
+                : i === reasons.length - 1
+                  ? 'bg-romara-ink/10 text-romara-ink'
+                  : 'bg-romara-green/[0.06] text-romara-amber'"
             >
-              <div class="flex items-start gap-4 py-6">
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-romara-green/5 text-romara-amber transition-colors duration-300 ease-out-expo group-hover:bg-romara-green group-hover:text-romara-amber">
-                  <component :is="reason.icon" class="w-5 h-5" />
-                </span>
-                <div>
-                  <p class="font-semibold text-romara-green text-sm">{{ reason.title }}</p>
-                  <p class="mt-1 max-w-[220px] text-romara-ink-soft text-xs leading-relaxed">{{ reason.description }}</p>
-                </div>
-              </div>
+              <component :is="reason.icon" class="h-5 w-5" />
+            </span>
+            <div class="mt-auto pt-8">
+              <p
+                class="font-heading text-lg font-semibold"
+                :class="i === 0 ? 'text-white' : i === reasons.length - 1 ? 'text-romara-ink' : 'text-romara-green'"
+              >
+                {{ reason.title }}
+              </p>
+              <p
+                class="mt-1.5 text-sm leading-relaxed"
+                :class="i === 0 ? 'text-white/70' : i === reasons.length - 1 ? 'text-romara-ink/80' : 'text-romara-ink-soft'"
+              >
+                {{ reason.description }}
+              </p>
             </div>
-          </div>
-        </div>
-
-        <div class="mt-2 sm:hidden">
-          <div class="bg-romara-green/10 rounded-full w-full h-1 overflow-hidden">
-            <div
-              class="bg-romara-green/30 rounded-full h-full transition-all duration-200"
-              :style="{ width: scrollIndicatorWidth }"
-            />
           </div>
         </div>
       </div>
@@ -135,9 +89,7 @@ onUnmounted(() => {
 
   <!--
     Flat variant (Safari Packages page).
-    A single boarding-pass style strip: vertical hairline dividers, a
-    micro-label above each icon, title below. Reads like an itinerary
-    manifest rather than six identical centered blocks.
+    A single boarding-pass style strip: a micro-label above each icon, title below.
   -->
   <section v-else class="section-y bg-white">
     <div class="romara-container">

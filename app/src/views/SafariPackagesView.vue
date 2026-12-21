@@ -241,7 +241,7 @@ const whyChoose = [
                 </p>
               </div>
               <span
-                class="inline-flex items-center gap-2 rounded-full bg-white/95 px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] text-romara-green transition-colors duration-300 group-hover:bg-romara-amber group-hover:text-white"
+                class="inline-flex items-center gap-2 rounded-md bg-white/95 px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] text-romara-green transition-colors duration-300 group-hover:bg-romara-amber group-hover:text-white"
               >
                 View Journey
                 <IconArrowRight class="h-4 w-4" />

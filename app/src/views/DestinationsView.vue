@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import SectionHeading from '@/components/ui/SectionHeading.vue'
-import BaseButton from '@/components/ui/BaseButton.vue'
+import CtaMarquee from '@/components/ui/CtaMarquee.vue'
 import DestinationCard from '@/features/destinations/components/DestinationCard.vue'
 import DestinationDetailModal from '@/features/destinations/components/DestinationDetailModal.vue'
 import DestinationFilters from '@/features/destinations/components/DestinationFilters.vue'
@@ -179,48 +178,23 @@ const heroTiles = [
   <!-- Browse Destinations by Type -->
   <section v-scroll-reveal class="section-y bg-romara-bone">
     <div class="romara-container">
-      <SectionHeading
-        align="center"
-        eyebrow="By Interest"
-        title="Browse Destinations by Type"
-      />
-      <div class="mt-4">
+      <h2 class="font-heading text-3xl font-bold text-romara-green sm:text-4xl">
+        What kind of trip are you after?
+      </h2>
+      <div class="mt-8">
         <DestinationFilters />
       </div>
     </div>
   </section>
 
-  <!-- Why Visit Kenya: immersive image band -->
-  <section v-scroll-reveal class="relative isolate overflow-hidden bg-romara-green py-20 text-white sm:py-28">
-    <img
-      src="/images/destinations/maasai-mara.webp"
-      alt="Maasai Mara landscape at golden hour"
-      loading="lazy"
-      class="ken-burns absolute inset-0 h-full w-full object-cover"
-    />
-    <div class="absolute inset-0 bg-romara-green/85" />
-    <div class="absolute inset-0 bg-scrim-b" />
-
-    <div class="romara-container relative">
-      <!-- One statement, one decision. This was a two-column split with glass
-           pill chips on the left and a bordered glass card on the right, each
-           carrying its own icon, heading and paragraph — three competing
-           surfaces saying the same thing. -->
-      <div class="mx-auto max-w-2xl text-center">
-        <p class="eyebrow text-romara-amber-300">Why Visit Kenya?</p>
-
-        <p class="mt-5 font-heading text-display-sm font-semibold leading-tight text-balance">
-          &ldquo;Kenya is a land of breathtaking landscapes, diverse wildlife, rich cultures and warm
-          hospitality.&rdquo;
-        </p>
-
-        <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
-          <BaseButton as="a" href="/book-now" variant="amber" size="lg">Book Now</BaseButton>
-          <BaseButton as="a" href="/contact" variant="ghost" size="lg">Request a Quote</BaseButton>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- CTA — same style as the Day Trips page -->
+  <CtaMarquee
+    eyebrow="Destinations"
+    title="Ready to explore Kenya?"
+    subtitle="Let's plan a journey to the destination that's calling you."
+    primary-label="Book Now"
+    primary-href="/book-now"
+  />
 
   <!-- Destination detail pop-out -->
   <DestinationDetailModal

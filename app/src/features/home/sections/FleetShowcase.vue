@@ -151,7 +151,7 @@ const vehicles = [
                     KES {{ formatRate(vehicle.dailyRate) }}<span class="text-xs font-medium text-romara-ink-soft"> / day</span>
                   </span>
                 </p>
-                <span class="inline-flex items-center gap-1.5 rounded-full bg-romara-green px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-white transition-colors duration-300 group-hover:bg-romara-amber">
+                <span class="inline-flex items-center gap-1.5 rounded-md bg-romara-green px-4 py-2.5 text-xs sm:px-6 sm:py-3 sm:text-sm font-bold uppercase tracking-[0.1em] text-white transition-colors duration-300 group-hover:bg-romara-amber">
                   Hire
                   <IconArrowRight class="h-4 w-4 transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5" />
                 </span>

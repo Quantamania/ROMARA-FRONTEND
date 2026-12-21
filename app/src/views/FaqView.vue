@@ -122,7 +122,9 @@ const sectionHeading = computed(function getSectionHeading() {
               Our team replies fast on WhatsApp — usually within the hour.
             </p>
             <a
-              href="https://wa.me/254700123456"
+              href="https://wa.me/254780389444"
+              target="_blank"
+              rel="noopener"
               class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-romara-green transition-colors hover:text-romara-amber"
             >
               <IconWhatsapp class="h-4 w-4 text-romara-amber" />
@@ -177,11 +179,11 @@ const sectionHeading = computed(function getSectionHeading() {
           </div>
 
           <div class="flex flex-wrap gap-3">
-            <BaseButton as="a" href="tel:+254700123456" variant="amber">
+            <BaseButton as="a" href="tel:+254780389444" variant="amber">
               <IconPhone class="h-4 w-4" />
               Call Us
             </BaseButton>
-            <BaseButton as="a" href="https://wa.me/254700123456" variant="ghost">
+            <BaseButton as="a" href="https://wa.me/254780389444" target="_blank" rel="noopener" variant="ghost">
               <IconWhatsapp class="h-4 w-4" />
               WhatsApp
             </BaseButton>

@@ -43,7 +43,7 @@ const socialLinks = [
   { name: 'Facebook', href: 'https://facebook.com', icon: IconFacebook, color: '#1877F2' },
   { name: 'Instagram', href: 'https://instagram.com', icon: IconInstagram, color: '#E4405F' },
   { name: 'TripAdvisor', href: 'https://tripadvisor.com', icon: IconTripadvisor, color: '#34E0A1' },
-  { name: 'WhatsApp', href: 'https://wa.me/254700123456', icon: IconWhatsapp, color: '#25D366' },
+  { name: 'WhatsApp', href: 'https://wa.me/254780389444', icon: IconWhatsapp, color: '#25D366' },
 ]
 
 const newsletterEmail = ref('')
@@ -128,7 +128,7 @@ const currentYear = new Date().getFullYear()
               </div>
               <a
                 href="/book-now"
-                class="inline-flex items-center gap-2 rounded-full bg-romara-amber px-6 py-3 text-sm font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-romara-amber/90"
+                class="inline-flex items-center gap-2 rounded-md bg-romara-amber px-4 py-2.5 text-xs sm:px-6 sm:py-3 sm:text-sm font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-romara-amber/90"
               >
                 Plan Your Trip
                 <IconArrowRight class="h-4 w-4" />
@@ -159,7 +159,7 @@ const currentYear = new Date().getFullYear()
               <ul class="mt-5 space-y-4 text-sm text-white/75">
                 <li class="flex items-start gap-2.5">
                   <IconPhone class="mt-0.5 h-4 w-4 shrink-0 text-romara-amber" />
-                  <a href="tel:+254700123456" class="hover:text-romara-amber">+254 700 123 456</a>
+                  <a href="tel:+254780389444" class="hover:text-romara-amber">+254 780 389 444</a>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <IconMail class="mt-0.5 h-4 w-4 shrink-0 text-romara-amber" />

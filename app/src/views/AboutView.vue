@@ -8,8 +8,8 @@ import StatsBanner from '@/features/about/sections/StatsBanner.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
 
 const channels = [
-  { label: 'Call us', value: '+254 700 123 456', href: 'tel:+254700123456' },
-  { label: 'WhatsApp', value: 'Chat with an expert', href: 'https://wa.me/254700123456' },
+  { label: 'Call us', value: '+254 780 389 444', href: 'tel:+254780389444' },
+  { label: 'WhatsApp', value: 'Chat with an expert', href: 'https://wa.me/254780389444' },
   { label: 'Email', value: 'info@romaratours.com', href: 'mailto:info@romaratours.com' },
 ]
 </script>
@@ -81,21 +81,10 @@ const channels = [
     </OurStory>
   </div>
 
-  <!-- Who We Are with background image -->
-  <section class="relative overflow-hidden">
-    <img
-      src="/images/gallery/elephant1.webp"
-      alt="Elephant herd"
-      loading="lazy"
-      class="absolute inset-0 opacity-15 w-full h-full object-cover"
-    />
-    <div class="absolute inset-0 bg-romara-cream/95" />
-    <div class="relative romara-container">
-      <div v-scroll-reveal-scale>
-        <WhoWeAre />
-      </div>
-    </div>
-  </section>
+  <!-- Who We Are -->
+  <div v-scroll-reveal-scale>
+    <WhoWeAre />
+  </div>
 
   <!-- Stats Banner with left animation -->
   <div v-scroll-reveal-left>
@@ -141,6 +130,8 @@ const channels = [
           v-for="c in channels"
           :key="c.label"
           :href="c.href"
+          :target="c.href.startsWith('http') ? '_blank' : undefined"
+          :rel="c.href.startsWith('http') ? 'noopener' : undefined"
           class="group flex flex-col items-center gap-1 px-6 py-6 text-center transition-colors hover:bg-white/5"
         >
           <span class="text-xs uppercase tracking-[0.2em] text-romara-amber">{{ c.label }}</span>

@@ -46,7 +46,7 @@ withDefaults(defineProps<Props>(), {
 
           <a
             :href="primaryHref"
-            class="group/btn mt-9 inline-flex items-center justify-center gap-2 rounded-full bg-amber-fade px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-white shadow-glow-amber transition-transform duration-300 ease-out-expo hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-romara-amber/60 focus-visible:ring-offset-2 focus-visible:ring-offset-romara-green"
+            class="group/btn mt-9 inline-flex items-center justify-center gap-2 rounded-md bg-amber-fade px-4 py-2.5 text-xs sm:px-6 sm:py-3 sm:text-sm font-bold uppercase tracking-[0.14em] text-white shadow-glow-amber transition-transform duration-300 ease-out-expo hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-romara-amber/60 focus-visible:ring-offset-2 focus-visible:ring-offset-romara-green"
           >
             {{ primaryLabel }}
             <IconArrowRight class="h-4 w-4 transition-transform duration-300 ease-out-expo group-hover/btn:translate-x-1" />

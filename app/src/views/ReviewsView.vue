@@ -160,7 +160,7 @@ function formatSrc(src: string) {
         <div v-if="hasMoreReviews" class="flex justify-center lg:justify-start mt-8">
           <button
             type="button"
-            class="flex items-center gap-2 hover:bg-romara-green px-6 py-3 border border-romara-green rounded-full font-semibold text-romara-green hover:text-white text-xs uppercase tracking-wide transition-colors"
+            class="flex items-center gap-2 hover:bg-romara-green px-6 py-3 border border-romara-green rounded-md font-semibold text-romara-green hover:text-white text-xs uppercase tracking-wide transition-colors"
             @click="loadMoreReviews"
           >
             View More Reviews
@@ -215,7 +215,7 @@ function formatSrc(src: string) {
             companies in Kenya.
           </p>
         </div>
-        <BaseButton as="a" href="https://www.tripadvisor.com" variant="amber" class="shrink-0">
+        <BaseButton as="a" href="https://www.tripadvisor.com" target="_blank" rel="noopener" variant="amber" class="shrink-0">
           View Our TripAdvisor Reviews
         </BaseButton>
       </div>
@@ -247,7 +247,7 @@ function formatSrc(src: string) {
         <div class="flex flex-wrap gap-3 mt-8">
           <BaseButton as="a" href="/book-now" variant="amber">Book Now</BaseButton>
           <BaseButton as="a" href="/contact" variant="outline">Request a Quote</BaseButton>
-          <BaseButton as="a" href="https://wa.me/254700123456" variant="ghost">
+          <BaseButton as="a" href="https://wa.me/254780389444" target="_blank" rel="noopener" variant="ghost">
             <IconWhatsapp class="w-4 h-4" />
             Chat on WhatsApp
           </BaseButton>

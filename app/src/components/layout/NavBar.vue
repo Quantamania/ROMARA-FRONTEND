@@ -37,14 +37,14 @@ interface NavLink {
   children?: NavChild[]
 }
 
-const phone = '+254 700 123 456'
+const phone = '+254 780 389 444'
 const email = 'info@romaratours.com'
 
 const socialLinks = [
   { name: 'Facebook', href: 'https://facebook.com', icon: IconFacebook },
   { name: 'Instagram', href: 'https://instagram.com', icon: IconInstagram },
   { name: 'TripAdvisor', href: 'https://tripadvisor.com', icon: IconTripadvisor },
-  { name: 'WhatsApp', href: 'https://wa.me/254700123456', icon: IconWhatsapp },
+  { name: 'WhatsApp', href: 'https://wa.me/254780389444', icon: IconWhatsapp },
 ]
 
 const navLinks: NavLink[] = [
@@ -245,16 +245,11 @@ function isNavItemActive(link: NavLink) {
           <button
             v-if="link.children"
             type="button"
-            class="group relative flex items-center gap-1 py-2 font-semibold hover:text-romara-green text-xs uppercase tracking-wide"
+            class="group relative flex items-center gap-1 py-2 font-semibold hover:text-romara-green text-sm uppercase tracking-wide"
             :class="isActiveLink(link.href) || hasActiveChild(link.children) ? 'text-romara-green' : 'text-romara-ink'"
             @mouseenter="openDropdownLabel = link.label"
             @mouseleave="openDropdownLabel = null"
           >
-            <component
-              :is="link.icon"
-              class="h-[18px] w-[18px] shrink-0 text-romara-green/70 transition-all duration-300 ease-out-expo group-hover:-translate-y-0.5 group-hover:scale-110 group-hover:text-romara-green"
-              :class="(isActiveLink(link.href) || hasActiveChild(link.children)) ? 'text-romara-green' : ''"
-            />
             {{ link.label }}
             <IconChevronDown class="w-3.5 h-3.5 transition-transform duration-300 group-hover:rotate-180" />
           </button>
@@ -262,14 +257,9 @@ function isNavItemActive(link: NavLink) {
           <a
             v-else
             :href="link.href"
-            class="group relative flex items-center gap-1 py-2 font-semibold hover:text-romara-green text-xs uppercase tracking-wide"
+            class="group relative flex items-center gap-1 py-2 font-semibold hover:text-romara-green text-sm uppercase tracking-wide"
             :class="isActiveLink(link.href) ? 'text-romara-green' : 'text-romara-ink'"
           >
-            <component
-              :is="link.icon"
-              class="h-[18px] w-[18px] shrink-0 text-romara-green/70 transition-all duration-300 ease-out-expo group-hover:-translate-y-0.5 group-hover:scale-110 group-hover:text-romara-green"
-              :class="isActiveLink(link.href) ? 'text-romara-green' : ''"
-            />
             {{ link.label }}
           </a>
 

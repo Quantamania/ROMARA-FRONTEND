@@ -120,8 +120,8 @@ function resetFilters() {
     </div>
   </header>
 
-  <!-- Filter command bar: full-width search + horizontal chip strip on mobile, sticky rail on desktop -->
-  <div class="sticky top-20 z-20 border-b border-romara-green/10 bg-white/90 shadow-soft backdrop-blur">
+  <!-- Filter command bar: full-width search + horizontal chip strip. Scrolls with the page. -->
+  <div class="border-b border-romara-green/10 bg-white">
     <div class="romara-container py-4">
       <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-4">
         <!-- Search: full-width on mobile -->
@@ -142,7 +142,7 @@ function resetFilters() {
               v-for="option in typeOptions"
               :key="option.value"
               type="button"
-              class="shrink-0 rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-[0.1em] transition-all duration-300 ease-out-expo"
+              class="shrink-0 rounded-md border px-4 py-2 text-xs font-bold uppercase tracking-[0.1em] transition-all duration-300 ease-out-expo"
               :class="selectedType === option.value
                 ? 'border-romara-green bg-romara-green text-white shadow-soft'
                 : 'border-romara-green/15 bg-white text-romara-ink-soft hover:border-romara-green/40 hover:text-romara-green'"

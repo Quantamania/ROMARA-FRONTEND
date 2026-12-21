@@ -11,6 +11,8 @@ import BookingProgressIndicator from '@/features/booking/components/BookingProgr
 import BookingForm from '@/features/booking/components/BookingForm.vue'
 import PaymentInfo from '@/features/booking/components/PaymentInfo.vue'
 import PopularExperiences from '@/features/booking/components/PopularExperiences.vue'
+import ComingSoonNotice from '@/components/ui/ComingSoonNotice.vue'
+import { BOOKING_ENABLED } from '@/config/features'
 
 interface HelpOption {
   icon: typeof IconPhone
@@ -40,9 +42,9 @@ watch(
 )
 
 const helpOptions: HelpOption[] = [
-  { icon: IconPhone, label: 'Call Us', value: '+254 700 123 456', href: 'tel:+254700123456' },
+  { icon: IconPhone, label: 'Call Us', value: '+254 780 389 444', href: 'tel:+254780389444' },
   { icon: IconMail, label: 'Email Us', value: 'info@romaratours.com', href: 'mailto:info@romaratours.com' },
-  { icon: IconWhatsapp, label: 'Chat on WhatsApp', value: '+254 700 123 456', href: 'https://wa.me/254700123456', external: true },
+  { icon: IconWhatsapp, label: 'Chat on WhatsApp', value: '+254 780 389 444', href: 'https://wa.me/254780389444', external: true },
 ]
 
 </script>
@@ -75,7 +77,7 @@ const helpOptions: HelpOption[] = [
 
       <a
         href="/vehicle-hire"
-        class="mt-6 inline-flex items-center gap-2 rounded-full bg-romara-amber px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-white shadow-soft transition-all duration-300 ease-out-expo hover:-translate-y-0.5 hover:shadow-glow-amber animate-fade-up"
+        class="mt-6 inline-flex items-center gap-2 rounded-md bg-romara-amber px-4 py-2.5 text-xs sm:px-6 sm:py-3 sm:text-sm font-bold uppercase tracking-[0.12em] text-white shadow-soft transition-all duration-300 ease-out-expo hover:-translate-y-0.5 hover:shadow-glow-amber animate-fade-up"
         style="animation-delay: 120ms"
       >
         <IconCar class="h-4 w-4" />
@@ -86,8 +88,8 @@ const helpOptions: HelpOption[] = [
 
   <!-- The bone sheet curves up out of the green header, echoing the home Why Choose card. -->
   <div class="relative z-10 -mt-8 rounded-t-[2rem] bg-romara-bone sm:-mt-12 sm:rounded-t-[2.75rem]">
-    <!-- Progress indicator — a slim strip, not a heavy card -->
-    <section class="romara-container pt-10 sm:pt-12">
+    <!-- Progress indicator — a slim strip, not a heavy card (only while booking is live) -->
+    <section v-if="BOOKING_ENABLED" class="romara-container pt-10 sm:pt-12">
       <div class="mx-auto max-w-2xl rounded-2xl border border-romara-green/10 bg-white px-5 py-4 shadow-soft">
         <BookingProgressIndicator />
       </div>
@@ -96,7 +98,12 @@ const helpOptions: HelpOption[] = [
     <!-- Form + sidebar, two-column -->
     <section class="romara-container py-12 sm:py-14">
       <div class="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_360px] lg:gap-10">
-        <BookingForm />
+        <BookingForm v-if="BOOKING_ENABLED" />
+        <ComingSoonNotice
+          v-else
+          title="Online Booking Coming Soon"
+          message="We're putting the final touches on online booking and payment. In the meantime, reach out and our team will plan and confirm your safari for you."
+        />
 
         <aside class="space-y-8">
           <!-- Need help booking -->
@@ -139,8 +146,8 @@ const helpOptions: HelpOption[] = [
       </div>
     </section>
 
-    <!-- Payment info -->
-    <section class="romara-container pb-16 sm:pb-20">
+    <!-- Payment info — only while booking is live -->
+    <section v-if="BOOKING_ENABLED" class="romara-container pb-16 sm:pb-20">
       <PaymentInfo />
     </section>
   </div>

@@ -50,7 +50,7 @@ function selectCategory(value: FaqCategory, isActive: boolean) {
       v-for="category in categories"
       :key="category.value"
       type="button"
-      class="group inline-flex shrink-0 items-center gap-2.5 rounded-full border px-5 py-3 text-sm font-semibold transition-all duration-300 ease-out-expo focus:outline-none focus-visible:ring-2 focus-visible:ring-romara-amber/40 focus-visible:ring-offset-2 lg:w-full lg:shrink lg:justify-start lg:rounded-xl lg:px-4 lg:py-3.5"
+      class="group inline-flex shrink-0 items-center gap-2.5 rounded-md border px-5 py-3 text-sm font-semibold transition-all duration-300 ease-out-expo focus:outline-none focus-visible:ring-2 focus-visible:ring-romara-amber/40 focus-visible:ring-offset-2 lg:w-full lg:shrink lg:justify-start lg:rounded-md lg:px-4 lg:py-3.5"
       :class="modelValue === category.value
         ? 'border-transparent bg-romara-green text-white shadow-soft'
         : 'border-romara-green/15 bg-white text-romara-green hover:-translate-y-0.5 hover:border-romara-green/30 hover:shadow-card lg:hover:translate-y-0 lg:hover:translate-x-1'"

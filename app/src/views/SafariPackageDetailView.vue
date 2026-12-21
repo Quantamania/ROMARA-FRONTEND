@@ -5,6 +5,8 @@ import BaseButton from '@/components/ui/BaseButton.vue'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import PackageCard from '@/features/safari-packages/components/PackageCard.vue'
 import DirectBookingPanel from '@/features/booking/components/DirectBookingPanel.vue'
+import ComingSoonNotice from '@/components/ui/ComingSoonNotice.vue'
+import { BOOKING_ENABLED } from '@/config/features'
 import IconCheck from '@/components/icons/IconCheck.vue'
 import IconX from '@/components/icons/IconX.vue'
 import IconArrowLeft from '@/components/icons/IconArrowLeft.vue'
@@ -314,7 +316,12 @@ function formatSrc(src: string) {
     <section ref="bookingPanel" class="scroll-mt-24 border-t border-romara-green/10 bg-romara-cream/40">
       <div class="romara-container section-y">
         <div class="mx-auto max-w-2xl">
-          <DirectBookingPanel :pkg="currentPackage" />
+          <DirectBookingPanel v-if="BOOKING_ENABLED" :pkg="currentPackage" />
+          <ComingSoonNotice
+            v-else
+            title="Online Booking Coming Soon"
+            message="We're putting the final touches on online booking and payment. In the meantime, reach out and our team will plan and confirm this safari for you."
+          />
         </div>
       </div>
     </section>

@@ -99,7 +99,7 @@ function goBack() {
         <div class="relative flex flex-col justify-between py-8 min-h-[300px] sm:min-h-[600px] romara-container">
           <button
             @click="goBack"
-            class="glass inline-flex items-center gap-2 self-start rounded-full px-4 py-2 text-sm font-semibold text-white transition-colors hover:text-romara-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-romara-amber/50"
+            class="glass inline-flex items-center gap-2 self-start rounded-md px-4 py-2 text-sm font-semibold text-white transition-colors hover:text-romara-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-romara-amber/50"
           >
             <IconChevronRight class="w-4 h-4 rotate-180" />
             Back to Day Trips
@@ -170,7 +170,7 @@ function goBack() {
                 <div
                   v-for="(animal, i) in wildlife"
                   :key="animal.label"
-                  class="inline-flex items-center gap-2 px-5 py-2.5 border-2 rounded-full font-heading font-bold text-sm uppercase tracking-wider"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 border-2 rounded-md font-heading font-bold text-sm uppercase tracking-wider"
                   :class="[
                     i % 2 === 0 ? 'border-romara-green text-romara-green' : 'border-romara-amber text-romara-amber',
                     i % 3 === 0 ? '-rotate-2' : 'rotate-1',

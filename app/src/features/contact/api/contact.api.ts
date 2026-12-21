@@ -24,7 +24,7 @@ export interface OfficeInfo {
 export const romaraOffice: OfficeInfo = {
   name: 'ROMARA Tours & Travel',
   addressLines: ['Delta Corner, Office Suite 5', 'Westlands Road, Nairobi, Kenya'],
-  phone: '+254 700 123 456',
+  phone: '+254 780 389 444',
   email: 'info@romaratours.com',
   hours: 'Mon - Sat: 8:00 AM - 6:00 PM EAT',
   website: 'www.romaratours.com',

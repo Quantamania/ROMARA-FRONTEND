@@ -102,7 +102,7 @@ onBeforeUnmount(() => {
           <!-- Primary: shine-sweep CTA -->
           <a
             :href="primaryHref"
-            class="cta-primary group/btn relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-amber-fade px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-white shadow-glow-amber transition-transform duration-300 ease-out-expo hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-romara-amber/60 focus-visible:ring-offset-2 focus-visible:ring-offset-romara-green-dark"
+            class="cta-primary group/btn relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-md bg-amber-fade px-4 py-2.5 text-xs sm:px-6 sm:py-3 sm:text-sm font-bold uppercase tracking-[0.14em] text-white shadow-glow-amber transition-transform duration-300 ease-out-expo hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-romara-amber/60 focus-visible:ring-offset-2 focus-visible:ring-offset-romara-green-dark"
           >
             <span class="relative z-10">{{ primaryLabel }}</span>
             <IconArrowRight class="relative z-10 h-4 w-4 transition-transform duration-300 ease-out-expo group-hover/btn:translate-x-1" />
@@ -111,10 +111,10 @@ onBeforeUnmount(() => {
 
           <!-- Secondary: WhatsApp -->
           <a
-            href="https://wa.me/254700123456"
+            href="https://wa.me/254780389444"
             target="_blank"
             rel="noopener"
-            class="group/wa inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-7 py-4 text-sm font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm transition-colors duration-300 hover:border-white/50 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+            class="group/wa inline-flex items-center justify-center gap-2 rounded-md border border-white/25 bg-white/5 px-4 py-2.5 text-xs sm:px-6 sm:py-3 sm:text-sm font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm transition-colors duration-300 hover:border-white/50 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
           >
             <IconWhatsapp class="h-4 w-4 text-romara-amber-300" />
             Chat on WhatsApp

@@ -6,14 +6,14 @@ import IconInstagram from '@/components/icons/IconInstagram.vue'
 import IconTripadvisor from '@/components/icons/IconTripadvisor.vue'
 import IconWhatsapp from '@/components/icons/IconWhatsapp.vue'
 
-const phone = '+254 700 123 456'
+const phone = '+254 780 389 444'
 const email = 'info@romaratours.com'
 
 const socialLinks = [
   { name: 'Facebook', href: 'https://facebook.com', icon: IconFacebook },
   { name: 'Instagram', href: 'https://instagram.com', icon: IconInstagram },
   { name: 'TripAdvisor', href: 'https://tripadvisor.com', icon: IconTripadvisor },
-  { name: 'WhatsApp', href: 'https://wa.me/254700123456', icon: IconWhatsapp },
+  { name: 'WhatsApp', href: 'https://wa.me/254780389444', icon: IconWhatsapp },
 ]
 </script>
 

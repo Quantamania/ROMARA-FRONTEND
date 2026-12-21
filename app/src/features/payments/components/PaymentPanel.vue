@@ -156,7 +156,7 @@ const bank = {
         </div>
         <span
           v-if="formattedAmount"
-          class="inline-flex items-center rounded-full bg-romara-green px-4 py-2 text-sm font-bold text-white"
+          class="inline-flex items-center rounded-md bg-romara-green px-4 py-2.5 text-xs sm:px-6 sm:py-3 sm:text-sm font-bold text-white"
         >
           {{ formattedAmount }}
         </span>

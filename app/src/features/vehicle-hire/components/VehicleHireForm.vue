@@ -12,6 +12,8 @@ import { fleet, fleetByKey, CHAUFFEUR_PER_DAY, type FleetKey } from '@/data/flee
 import { vehicleHireRates } from '@/data/vehicleHireRates'
 import { submitVehicleHire } from '@/features/vehicle-hire/api/vehicleHire.api'
 import type { VehicleHireFormData } from '@/features/vehicle-hire/types/vehicleHire.types'
+import ComingSoonNotice from '@/components/ui/ComingSoonNotice.vue'
+import { BOOKING_ENABLED } from '@/config/features'
 
 const inputClasses =
   'w-full rounded-lg border border-romara-green/15 bg-romara-bone px-4 py-3 text-sm text-romara-ink placeholder:text-romara-ink-soft/50 transition-all duration-200 focus:border-romara-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-romara-green/20'
@@ -376,7 +378,7 @@ function hireAnother() {
 
     <!-- Step 3 — booking details on the left, a live summary on the right. Revealed once a vehicle is picked. -->
     <div
-      v-if="selectedRoute && selectedVehicle"
+      v-if="selectedRoute && selectedVehicle && BOOKING_ENABLED"
       ref="detailsSection"
       class="scroll-mt-24 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_400px]"
     >
@@ -651,6 +653,18 @@ function hireAnother() {
         </div>
       </div>
     </aside>
+    </div>
+
+    <!-- Step 3 blocked — route and vehicle are chosen, but online booking isn't live yet. -->
+    <div
+      v-else-if="selectedRoute && selectedVehicle"
+      ref="detailsSection"
+      class="scroll-mt-24"
+    >
+      <ComingSoonNotice
+        title="Online Booking Coming Soon"
+        message="Your route and vehicle are set — online booking and payment are launching soon. For now, contact us and we'll confirm your hire and a fixed quote."
+      />
     </div>
   </form>
 </template>

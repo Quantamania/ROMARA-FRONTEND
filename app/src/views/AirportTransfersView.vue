@@ -3,6 +3,8 @@ import BaseButton from '@/components/ui/BaseButton.vue'
 import Breadcrumbs from '@/components/ui/Breadcrumbs.vue'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import TransferBookingForm from '@/features/airport-transfers/components/TransferBookingForm.vue'
+import ComingSoonNotice from '@/components/ui/ComingSoonNotice.vue'
+import { BOOKING_ENABLED } from '@/config/features'
 import IconClock from '@/components/icons/IconClock.vue'
 import IconUser from '@/components/icons/IconUser.vue'
 import IconShield from '@/components/icons/IconShield.vue'
@@ -80,52 +82,47 @@ const whyChooseItems: WhyChooseItem[] = [
     </div>
   </section>
 
-  <!-- Trust strip, moved below the hero with a rounded safari-style panel -->
-  <section v-scroll-reveal class="relative z-10 mt-5 sm:mt-6">
-    <div class="rounded-[1.75rem] border border-romara-green/10 bg-white p-3 shadow-[0_-12px_30px_-16px_rgba(0,0,0,0.18)] sm:rounded-[2rem] sm:p-5 lg:rounded-[2rem] lg:p-6">
-      <div class="mx-auto max-w-6xl">
-        <div class="grid grid-cols-2 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+  <!-- How it works (dark) + trust features (cream): full-bleed two-panel band -->
+  <section v-scroll-reveal class="relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-[2fr_3fr]">
+      <!-- Left: How it works on dark green -->
+      <div class="bg-romara-green-dark px-6 py-12 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
+        <h2 class="font-heading text-4xl font-bold text-white sm:text-5xl">How it works</h2>
+        <ol class="mt-8 divide-y divide-white/10 border-t border-white/10">
+          <li
+            v-for="(step, i) in [
+              { title: 'Share the details', text: 'Your flight number, pickup point and destination.' },
+              { title: 'We confirm everything', text: 'Driver, vehicle and a fixed price.' },
+              { title: 'Meet &amp; greet', text: 'Your driver meets you at arrivals with a name sign.' },
+            ]"
+            :key="step.title"
+            class="flex items-start gap-5 py-6"
+          >
+            <span class="font-heading text-4xl font-bold leading-none text-romara-amber">{{ i + 1 }}</span>
+            <div>
+              <p class="font-heading text-lg font-semibold text-white" v-html="step.title"></p>
+              <p class="mt-1 text-sm leading-relaxed text-white/60" v-html="step.text"></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Right: trust features on cream, 2×2, vertically centred (no rules) -->
+      <div class="flex flex-col justify-center bg-romara-bone px-6 py-12 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
+        <div class="grid grid-cols-1 gap-x-12 gap-y-9 sm:grid-cols-2">
           <div
             v-for="(feature, index) in trustFeatures"
             :key="feature.title"
             v-scroll-reveal="{ delay: index * 60 }"
-            class="group flex flex-col items-center gap-2 rounded-[1.25rem] border border-romara-green/5 bg-white px-2 py-3 text-center shadow-soft transition-all duration-300 ease-out-expo hover:-translate-y-0.5 hover:border-romara-amber/20 hover:shadow-elevated sm:px-3"
           >
-            <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-amber-fade text-white shadow-soft">
-              <component :is="feature.icon" class="h-5 w-5" />
-            </span>
-            <p class="text-[11px] font-heading font-semibold leading-tight text-romara-green sm:text-xs lg:text-sm">{{ feature.title }}</p>
+            <div class="flex items-center gap-2.5">
+              <component :is="feature.icon" class="h-5 w-5 shrink-0 text-romara-amber" />
+              <p class="font-heading text-lg font-semibold text-romara-green">{{ feature.title }}</p>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-romara-ink-soft">{{ feature.description }}</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- How it works — the three steps, now in their own clean section -->
-  <section v-scroll-reveal class="section-y bg-white">
-    <div class="romara-container">
-      <div class="mx-auto max-w-xl text-center">
-        <h2 class="font-heading text-display-sm font-semibold text-romara-green">How it works</h2>
-      </div>
-      <ol class="mx-auto mt-10 grid max-w-4xl gap-8 sm:grid-cols-3 sm:gap-6">
-        <li
-          v-for="(step, i) in [
-            { title: 'Share the details', text: 'Your flight number, pickup point and destination.' },
-            { title: 'We confirm everything', text: 'Driver, vehicle and a fixed price.' },
-            { title: 'Meet &amp; greet', text: 'Your driver meets you at arrivals with a name sign.' },
-          ]"
-          :key="step.title"
-          class="flex items-start gap-4 text-left sm:flex-col sm:items-center sm:gap-3 sm:text-center"
-        >
-          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-fade text-sm font-bold text-white shadow-soft">
-            {{ i + 1 }}
-          </span>
-          <div>
-            <p class="font-heading text-base font-semibold text-romara-green" v-html="step.title"></p>
-            <p class="mt-1 text-sm leading-relaxed text-romara-ink-soft" v-html="step.text"></p>
-          </div>
-        </li>
-      </ol>
     </div>
   </section>
 
@@ -165,29 +162,56 @@ const whyChooseItems: WhyChooseItem[] = [
     </div>
   </section>
 
-  <!-- Why Choose ROMARA for Airport Transfers -->
+  <!-- Why Choose ROMARA for Airport Transfers — bento grid -->
   <section v-scroll-reveal-right class="section-y bg-romara-bone">
     <div class="romara-container">
-      <SectionHeading
-        align="center"
-        eyebrow="Why ROMARA"
-        title="Why Choose Romara for Your Airport Transfers?"
-      />
+      <h2 class="max-w-xl font-heading text-3xl font-semibold leading-tight text-romara-green sm:text-display-sm">
+        Why choose ROMARA for your airport transfers?
+      </h2>
 
-      <div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-6">
+      <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
         <div
           v-for="(item, index) in whyChooseItems"
           :key="item.title"
-          v-scroll-reveal="{ delay: index * 75 }"
-          class="group rounded-card border border-romara-green/10 bg-white p-5 text-center transition-all duration-500 ease-out-expo hover:-translate-y-1.5 hover:border-romara-amber/30 hover:shadow-elevated sm:p-6"
+          v-scroll-reveal="{ delay: index * 70 }"
+          class="group flex min-h-[200px] flex-col rounded-card p-6 transition-all duration-300 ease-out-expo hover:-translate-y-1 hover:shadow-elevated sm:p-7"
+          :class="[
+            index === 0 || index === whyChooseItems.length - 1 ? 'sm:col-span-2' : '',
+            index === 0
+              ? 'bg-romara-green-dark'
+              : index === whyChooseItems.length - 1
+                ? 'bg-romara-amber'
+                : 'border border-romara-green/10 bg-white shadow-card',
+          ]"
         >
           <span
-            class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-romara-green-100 text-romara-green transition-transform duration-500 ease-out-expo group-hover:scale-105"
+            class="flex h-10 w-10 items-center justify-center"
+            :class="index === whyChooseItems.length - 1 ? 'text-romara-green-dark' : 'text-romara-amber'"
           >
             <component :is="item.icon" class="h-6 w-6" />
           </span>
-          <p class="mt-4 font-heading text-sm font-semibold text-romara-green">{{ item.title }}</p>
-          <p class="mt-1.5 text-xs leading-relaxed text-romara-ink-soft">{{ item.description }}</p>
+          <div class="mt-auto pt-10">
+            <p
+              class="font-heading text-xl font-semibold"
+              :class="index === 0
+                ? 'text-white'
+                : index === whyChooseItems.length - 1
+                  ? 'text-romara-green-dark'
+                  : 'text-romara-green'"
+            >
+              {{ item.title }}
+            </p>
+            <p
+              class="mt-1.5 text-sm leading-relaxed"
+              :class="index === 0
+                ? 'text-white/70'
+                : index === whyChooseItems.length - 1
+                  ? 'text-romara-green-dark/80'
+                  : 'text-romara-ink-soft'"
+            >
+              {{ item.description }}
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -202,7 +226,12 @@ const whyChooseItems: WhyChooseItem[] = [
         title="Book Your Transfer"
       />
       <div class="mt-10">
-        <TransferBookingForm />
+        <TransferBookingForm v-if="BOOKING_ENABLED" />
+        <ComingSoonNotice
+          v-else
+          title="Online Transfer Booking Coming Soon"
+          message="We're finishing our online transfer booking. In the meantime, contact us and we'll confirm your airport transfer and a fixed price."
+        />
       </div>
     </div>
   </section>
