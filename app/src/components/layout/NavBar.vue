@@ -176,11 +176,6 @@ function hasActiveChild(children?: { label: string; href: string }[]) {
   return children.some(child => isActiveLink(child.href))
 }
 
-// A top-level nav item counts as active when you're on its own page OR on any
-// page nested under its dropdown — so the parent stays marked from a child route.
-function isNavItemActive(link: NavLink) {
-  return isActiveLink(link.href) || hasActiveChild(link.children)
-}
 </script>
 
 <template>
@@ -245,8 +240,8 @@ function isNavItemActive(link: NavLink) {
           <button
             v-if="link.children"
             type="button"
-            class="group relative flex items-center gap-1 py-2 font-semibold hover:text-romara-green text-sm uppercase tracking-wide"
-            :class="isActiveLink(link.href) || hasActiveChild(link.children) ? 'text-romara-green' : 'text-romara-ink'"
+            class="group relative flex items-center gap-1 py-2 font-semibold text-sm uppercase tracking-wide transition-colors duration-200 hover:text-romara-amber"
+            :class="isActiveLink(link.href) || hasActiveChild(link.children) ? 'text-romara-amber' : 'text-romara-ink'"
             @mouseenter="openDropdownLabel = link.label"
             @mouseleave="openDropdownLabel = null"
           >
@@ -257,20 +252,11 @@ function isNavItemActive(link: NavLink) {
           <a
             v-else
             :href="link.href"
-            class="group relative flex items-center gap-1 py-2 font-semibold hover:text-romara-green text-sm uppercase tracking-wide"
-            :class="isActiveLink(link.href) ? 'text-romara-green' : 'text-romara-ink'"
+            class="group relative flex items-center gap-1 py-2 font-semibold text-sm uppercase tracking-wide transition-colors duration-200 hover:text-romara-amber"
+            :class="isActiveLink(link.href) ? 'text-romara-amber' : 'text-romara-ink'"
           >
             {{ link.label }}
           </a>
-
-          <!-- Active marker: a full amber underline whenever this section — or a
-               page nested under its dropdown — is the current route; a soft
-               preview slides in on hover. -->
-          <span
-            aria-hidden="true"
-            class="pointer-events-none absolute -bottom-1 left-1/2 h-[3px] -translate-x-1/2 rounded-full bg-romara-amber transition-all duration-300 ease-out-expo"
-            :class="isNavItemActive(link) ? 'w-2/3 opacity-100' : 'w-0 opacity-0 group-hover:w-2/3 group-hover:opacity-50'"
-          />
 
           <!-- Mega-menu: each item is clearly labelled with an icon and a short
                description so it's easy to scan and find. -->
@@ -286,18 +272,12 @@ function isNavItemActive(link: NavLink) {
                 v-for="child in link.children"
                 :key="child.label"
                 :href="child.href"
-                class="group/item relative flex items-center gap-3.5 rounded-xl p-4"
+                class="group/item flex items-center rounded-xl p-4"
               >
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-romara-amber/10 text-romara-amber">
-                  <component :is="child.icon" class="h-5 w-5" />
-                </span>
-                <span class="font-heading text-[15px] font-semibold text-romara-green">{{ child.label }}</span>
-                <!-- Amber line — hover preview + active-page identifier, matching the parent nav. -->
                 <span
-                  aria-hidden="true"
-                  class="pointer-events-none absolute bottom-2 left-[4.5rem] h-[3px] rounded-full bg-romara-amber transition-all duration-300 ease-out-expo"
-                  :class="isActiveLink(child.href) ? 'w-8 opacity-100' : 'w-0 opacity-0 group-hover/item:w-8 group-hover/item:opacity-60'"
-                />
+                  class="font-heading text-[15px] font-semibold transition-colors duration-200 group-hover/item:text-romara-amber"
+                  :class="isActiveLink(child.href) ? 'text-romara-amber' : 'text-romara-green'"
+                >{{ child.label }}</span>
               </a>
             </div>
           </div>
