@@ -23,12 +23,13 @@ export interface OfficeInfo {
 
 export const romaraOffice: OfficeInfo = {
   name: 'ROMARA Tours & Travel',
-  addressLines: ['Delta Corner, Office Suite 5', 'Westlands Road, Nairobi, Kenya'],
+  addressLines: ['Ngong Road', 'Near The Junction Mall, Nairobi, Kenya'],
   phone: '+254 780 389 444',
   email: 'info@romaratours.com',
   hours: 'Mon - Sat: 8:00 AM - 6:00 PM EAT',
   website: 'www.romaratours.com',
-  mapEmbedSrc: 'https://www.google.com/maps?q=Westlands+Road,+Nairobi,+Kenya&output=embed',
+  // Pin sits on Ngong Road near The Junction Mall (not on the mall itself).
+  mapEmbedSrc: 'https://www.google.com/maps?q=-1.29755,36.76905&output=embed',
 }
 
 export async function submitContactForm(formData: ContactFormData): Promise<{ success: boolean }> {

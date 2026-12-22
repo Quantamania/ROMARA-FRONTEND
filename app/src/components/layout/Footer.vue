@@ -7,6 +7,7 @@ import IconMapPin from '@/components/icons/IconMapPin.vue'
 import IconFacebook from '@/components/icons/IconFacebook.vue'
 import IconInstagram from '@/components/icons/IconInstagram.vue'
 import IconTripadvisor from '@/components/icons/IconTripadvisor.vue'
+import IconTiktok from '@/components/icons/IconTiktok.vue'
 import IconWhatsapp from '@/components/icons/IconWhatsapp.vue'
 import IconArrowRight from '@/components/icons/IconArrowRight.vue'
 import { subscribeToNewsletter } from '@/features/newsletter/newsletter.api'
@@ -41,8 +42,9 @@ const services = [
 
 const socialLinks = [
   { name: 'Facebook', href: 'https://facebook.com', icon: IconFacebook, color: '#1877F2' },
-  { name: 'Instagram', href: 'https://instagram.com', icon: IconInstagram, color: '#E4405F' },
+  { name: 'Instagram', href: 'https://www.instagram.com/romaratourstravel?bqrl=MWFxZ3cxN3N0dTRsYw==', icon: IconInstagram, color: '#E4405F' },
   { name: 'TripAdvisor', href: 'https://tripadvisor.com', icon: IconTripadvisor, color: '#34E0A1' },
+  { name: 'TikTok', href: 'https://www.tiktok.com/@romara_tours_travel?_r=1&_t=ZS-9CRf5RArNon', icon: IconTiktok, color: '#010101' },
   { name: 'WhatsApp', href: 'https://wa.me/254780389444', icon: IconWhatsapp, color: '#25D366' },
 ]
 

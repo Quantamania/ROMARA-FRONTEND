@@ -13,6 +13,7 @@ const errorClasses = 'mt-1.5 text-xs font-medium text-red-600'
 
 const isSubmitting = ref(false)
 const isSubmitted = ref(false)
+const submitError = ref('')
 
 const formData = reactive<ContactFormData>({
   fullName: '',
@@ -66,13 +67,21 @@ async function handleSubmit() {
   if (!validateForm()) return
 
   isSubmitting.value = true
-  await submitContactForm(formData)
-  isSubmitting.value = false
-  isSubmitted.value = true
+  submitError.value = ''
+  try {
+    await submitContactForm(formData)
+    isSubmitted.value = true
+  } catch {
+    submitError.value =
+      "Sorry — your message couldn't be sent just now. Please try again, or reach us on WhatsApp or by email."
+  } finally {
+    isSubmitting.value = false
+  }
 }
 
 function sendAnotherMessage() {
   isSubmitted.value = false
+  submitError.value = ''
   formData.fullName = ''
   formData.email = ''
   formData.phone = ''
@@ -146,6 +155,10 @@ function sendAnotherMessage() {
         </label>
         <p v-if="errors.agreedToPrivacyPolicy" :class="errorClasses">{{ errors.agreedToPrivacyPolicy }}</p>
       </div>
+
+      <p v-if="submitError" class="rounded-lg bg-red-50 px-4 py-3 text-sm font-medium leading-relaxed text-red-700" role="alert">
+        {{ submitError }}
+      </p>
 
       <BaseButton type="submit" variant="primary" size="lg" :disabled="isSubmitting">
         {{ isSubmitting ? 'Sending...' : 'Send Message' }}

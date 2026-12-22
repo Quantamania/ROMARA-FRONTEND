@@ -4,6 +4,7 @@ import IconMail from '@/components/icons/IconMail.vue'
 import IconFacebook from '@/components/icons/IconFacebook.vue'
 import IconInstagram from '@/components/icons/IconInstagram.vue'
 import IconTripadvisor from '@/components/icons/IconTripadvisor.vue'
+import IconTiktok from '@/components/icons/IconTiktok.vue'
 import IconWhatsapp from '@/components/icons/IconWhatsapp.vue'
 
 const phone = '+254 780 389 444'
@@ -11,8 +12,9 @@ const email = 'info@romaratours.com'
 
 const socialLinks = [
   { name: 'Facebook', href: 'https://facebook.com', icon: IconFacebook },
-  { name: 'Instagram', href: 'https://instagram.com', icon: IconInstagram },
+  { name: 'Instagram', href: 'https://www.instagram.com/romaratourstravel?bqrl=MWFxZ3cxN3N0dTRsYw==', icon: IconInstagram },
   { name: 'TripAdvisor', href: 'https://tripadvisor.com', icon: IconTripadvisor },
+  { name: 'TikTok', href: 'https://www.tiktok.com/@romara_tours_travel?_r=1&_t=ZS-9CRf5RArNon', icon: IconTiktok },
   { name: 'WhatsApp', href: 'https://wa.me/254780389444', icon: IconWhatsapp },
 ]
 </script>
