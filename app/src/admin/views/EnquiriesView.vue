@@ -2,7 +2,6 @@
 import { ref, computed, onMounted } from 'vue'
 import { supabase } from '@/shared/api/supabaseClient'
 import SlideOver from '@/admin/components/SlideOver.vue'
-import ConfirmDeleteButton from '@/admin/components/ConfirmDeleteButton.vue'
 
 const items = ref<any[]>([])
 const drawerOpen = ref(false)
@@ -90,6 +89,7 @@ function openRow(row: any) {
   replyBody.value = ''
   feedback.value = null
   replies.value = []
+  deleteStep.value = 0
   drawerOpen.value = true
   loadReplies(row.id)
 }
@@ -101,14 +101,27 @@ async function setStatus(status: string) {
 }
 
 const deleting = ref(false)
+const deleteStep = ref(0) // 0 idle · 1 first confirm · 2 final confirm
 async function remove() {
   if (!active.value) return
   deleting.value = true
-  const { error } = await supabase.from('enquiries').delete().eq('id', active.value.id)
+  const id = active.value.id
+  // .select() returns the rows actually deleted — so we can tell a real delete
+  // from one the database silently refused (no row-level delete permission),
+  // which used to look like success and let the row reappear on reload.
+  const { data, error } = await supabase.from('enquiries').delete().eq('id', id).select('id')
   deleting.value = false
-  if (error) { alert('Could not delete: ' + error.message); return }
+  if (error) {
+    feedback.value = { kind: 'error', text: `Could not delete: ${error.message}` }
+    return
+  }
+  if (!data || data.length === 0) {
+    feedback.value = { kind: 'error', text: 'Nothing was deleted — your account may not have permission to delete enquiries.' }
+    return
+  }
+  items.value = items.value.filter((i) => i.id !== id)
+  deleteStep.value = 0
   drawerOpen.value = false
-  await load()
 }
 
 /**
@@ -296,9 +309,25 @@ function formatDate(value: string) {
           <button class="admin-btn w-full" :disabled="sending || !replyBody.trim()" @click="sendReply">
             {{ sending ? 'Sending…' : 'Send reply' }}
           </button>
-          <div class="flex items-center justify-between">
+
+          <div v-if="deleteStep === 0" class="flex items-center justify-between gap-3">
             <button class="admin-btn-ghost" :disabled="active.status === 'closed'" @click="setStatus('closed')">Close enquiry</button>
-            <ConfirmDeleteButton variant="link" label="Delete" :busy="deleting" @confirm="remove" />
+            <button class="text-sm font-semibold text-red-600 transition-colors hover:text-red-700 hover:underline" @click="deleteStep = 1">Delete</button>
+          </div>
+          <div v-else class="rounded-card border border-red-200 bg-red-50 p-3">
+            <p class="mb-2 text-sm font-medium text-red-700">
+              {{ deleteStep === 1 ? 'Delete this enquiry?' : 'This is permanent and cannot be undone.' }}
+            </p>
+            <div class="flex gap-2">
+              <button class="admin-btn-ghost flex-1" :disabled="deleting" @click="deleteStep = 0">Cancel</button>
+              <button
+                class="flex-1 rounded-card bg-red-600 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-50"
+                :disabled="deleting"
+                @click="deleteStep === 1 ? (deleteStep = 2) : remove()"
+              >
+                {{ deleting ? 'Deleting…' : deleteStep === 1 ? 'Yes, delete' : 'Delete permanently' }}
+              </button>
+            </div>
           </div>
         </div>
       </template>

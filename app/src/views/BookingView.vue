@@ -53,7 +53,7 @@ const helpOptions: HelpOption[] = [
   <!-- Page header — safari image behind a green scrim; the sheet below straddles its edge -->
   <section class="relative isolate overflow-hidden bg-romara-green text-white">
     <img
-      src="/images/booking/maasai-mara-safari.webp"
+      src="/images/gallery/fleet-cruisers-field.webp"
       alt=""
       aria-hidden="true"
       fetchpriority="high"

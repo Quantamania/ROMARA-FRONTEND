@@ -15,7 +15,9 @@ const allImages = galleryImagesData as GalleryImage[]
 const mosaicImages = allImages.slice(0, 12)
 
 const selectedCategory = ref<GalleryCategory | 'all'>('all')
-const visibleCount = ref(9)
+// Start with a fuller wall so there's more to scroll before the button shows.
+const INITIAL_VISIBLE = 24
+const visibleCount = ref(INITIAL_VISIBLE)
 const activeIndex = ref<number | null>(null)
 
 const filteredImages = computed(function getFilteredImages() {
@@ -34,12 +36,13 @@ const hasMore = computed(function checkHasMore() {
 // Changing category starts the grid fresh and closes any open lightbox,
 // since the previously-open image may no longer be in the filtered set.
 watch(selectedCategory, function resetOnCategoryChange() {
-  visibleCount.value = 9
+  visibleCount.value = INITIAL_VISIBLE
   activeIndex.value = null
 })
 
+// Load everything that's left in one click rather than a few at a time.
 function loadMore() {
-  visibleCount.value += 6
+  visibleCount.value = filteredImages.value.length
 }
 
 function openImage(image: GalleryImage) {

@@ -122,13 +122,17 @@ async function setStatus(id: number, status: string, current: string) {
 async function remove(id: number) {
   errorMessage.value = ''
   deletingId.value = id
-  const { error } = await supabase.from('bookings').delete().eq('id', id)
+  const { data, error } = await supabase.from('bookings').delete().eq('id', id).select('id')
   deletingId.value = null
   if (error) {
     errorMessage.value = `Could not delete booking: ${error.message}`
     return
   }
-  await load()
+  if (!data || data.length === 0) {
+    errorMessage.value = 'Nothing was deleted — your account may not have permission to delete bookings.'
+    return
+  }
+  items.value = items.value.filter((b) => b.id !== id)
 }
 </script>
 

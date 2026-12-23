@@ -60,7 +60,7 @@ const saloon = `<svg viewBox="0 0 200 120" class="h-full w-full" aria-hidden="tr
 </svg>`
 
 export const fleet: FleetVehicle[] = [
-  { key: 'cruiser', name: 'Safari Land Cruiser', capacity: '5–7 guests', seats: 7, desc: 'Rugged 4x4 with a pop-up roof hatch — the classic game-drive vehicle.', dailyRate: 15000, image: '/images/fleet/cruiser.webp', svg: cruiser },
+  { key: 'cruiser', name: 'Safari Land Cruiser', capacity: '5–7 guests', seats: 7, desc: 'Rugged 4x4 with a pop-up roof hatch — the classic game-drive vehicle.', dailyRate: 15000, image: '/images/gallery/fleet-cruiser-garden.webp', svg: cruiser },
   { key: 'van', name: 'Safari Van', capacity: '7–9 guests', seats: 9, desc: 'Pop-top minivan, great value for family and small-group safaris.', dailyRate: 10000, image: '/images/fleet/van.webp', svg: van },
   { key: 'executive', name: 'Executive Van', capacity: '8–12 guests', seats: 12, desc: 'Sleek, comfortable transfers for corporate travel and larger groups.', dailyRate: 12000, image: '/images/fleet/executive.webp', svg: executive },
   { key: 'saloon', name: 'Saloon Car', capacity: '2–3 guests', seats: 3, desc: 'Comfortable city rides and airport transfers around town.', dailyRate: 6000, image: '/images/fleet/saloon.webp', svg: saloon },

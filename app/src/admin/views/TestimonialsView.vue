@@ -44,11 +44,16 @@ const deleting = ref(false)
 async function remove() {
   if (!active.value?.id) return
   deleting.value = true
-  const { error } = await supabase.from('testimonials').delete().eq('id', active.value.id)
+  const id = active.value.id
+  const { data, error } = await supabase.from('testimonials').delete().eq('id', id).select('id')
   deleting.value = false
   if (error) { alert('Could not delete: ' + error.message); return }
+  if (!data || data.length === 0) {
+    alert('Nothing was deleted — your account may not have permission to delete testimonials.')
+    return
+  }
+  items.value = items.value.filter((i) => i.id !== id)
   drawerOpen.value = false
-  load()
 }
 </script>
 

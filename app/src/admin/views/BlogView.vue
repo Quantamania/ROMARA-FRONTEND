@@ -5,9 +5,34 @@
  * so a post could never reach the public site, which reads
  * status = 'published'.
  */
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, nextTick } from 'vue'
 import { supabase } from '@/shared/api/supabaseClient'
 import SlideOver from '@/admin/components/SlideOver.vue'
+import blogPostsData from '@/data/blogPosts.json'
+
+// The public blog resolves each post's image the same way: an uploaded
+// featured_image_url if there is one, otherwise the bundled image that ships
+// with that slug/category. Mirroring it here makes the admin cards show exactly
+// what the live site shows, rather than an empty "Drop photo" placeholder.
+const bundledImageBySlug = new Map(
+  (blogPostsData as Array<{ slug: string; image: string }>).map((p) => [p.slug, p.image]),
+)
+const categoryFallbackImage: Record<string, string> = {
+  'safari-tips': '/images/blog/safari-tips-hero.webp',
+  destinations: '/images/blog/day-in-nairobi.webp',
+  'travel-guides': '/images/blog/top-10.webp',
+  wildlife: '/images/blog/bigfive.webp',
+  'travel-news': '/images/blog/safari-tips-hero.webp',
+  'culture-people': '/images/blog/culture.webp',
+}
+function postImage(p: any): string {
+  return (
+    p.featured_image_url ||
+    bundledImageBySlug.get(p.slug) ||
+    categoryFallbackImage[p.category] ||
+    '/images/blog/safari-tips-hero.webp'
+  )
+}
 
 const items = ref<any[]>([])
 const drawerOpen = ref(false)
@@ -96,6 +121,51 @@ function onTitleInput() {
   if (!active.value.id) active.value.slug = slugify(active.value.title)
 }
 
+const statusSubtitle = computed(() => {
+  if (!active.value) return ''
+  if (!active.value.id) return 'New post — not saved yet'
+  if (active.value.status === 'published') return 'Published, live on the site'
+  if (active.value.status === 'archived') return 'Archived, removed from the site'
+  return 'Draft, not on the site'
+})
+
+// Lightweight markdown toolbar over the plain-text content field.
+const contentEl = ref<HTMLTextAreaElement>()
+function applyToContent(transform: (sel: string) => string) {
+  const el = contentEl.value
+  const val = active.value.content || ''
+  const start = el ? el.selectionStart : val.length
+  const end = el ? el.selectionEnd : val.length
+  const replacement = transform(val.slice(start, end))
+  active.value.content = val.slice(0, start) + replacement + val.slice(end)
+  nextTick(() => {
+    if (!el) return
+    el.focus()
+    const pos = start + replacement.length
+    el.setSelectionRange(pos, pos)
+  })
+}
+function wrap(before: string, after = before) {
+  applyToContent((sel) => `${before}${sel}${after}`)
+}
+function prefixLines(prefix: string) {
+  applyToContent((sel) => (sel || '').split('\n').map((l) => `${prefix}${l}`).join('\n'))
+}
+const toolbar = [
+  { label: 'Heading', run: () => prefixLines('## ') },
+  { label: 'Bold', run: () => wrap('**') },
+  { label: 'Italic', run: () => wrap('_') },
+  { label: 'Link', run: () => wrap('[', '](https://)') },
+  { label: 'List', run: () => prefixLines('- ') },
+  { label: 'Image', run: () => applyToContent(() => '![caption](image-url)') },
+]
+
+function onCoverDrop(e: DragEvent) {
+  const file = e.dataTransfer?.files?.[0]
+  if (!file) return
+  uploadCover({ target: { files: [file] } } as unknown as Event)
+}
+
 async function uploadCover(e: Event) {
   const file = (e.target as HTMLInputElement).files?.[0]
   if (!file) return
@@ -173,8 +243,8 @@ async function remove() {
       class="group relative mt-6 block min-h-[300px] w-full overflow-hidden rounded-2xl bg-[#3c4b40] text-left sm:min-h-[400px]"
       @click="openRow(heroPost)"
     >
-      <img v-if="heroPost.featured_image_url" :src="heroPost.featured_image_url" alt="" class="absolute inset-0 h-full w-full object-cover" />
-      <span v-else class="absolute inset-0 flex items-center justify-center text-sm text-romara-cream/50">Drop photo</span>
+      <img :src="postImage(heroPost)" alt="" class="absolute inset-0 h-full w-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r from-romara-green-dark/40 to-transparent" />
       <div class="absolute inset-0 flex items-center p-4 sm:p-8">
         <div class="w-full max-w-md rounded-2xl bg-romara-cream p-6 shadow-elevated sm:p-8">
           <p class="text-sm font-semibold text-romara-amber">Featured, {{ categoryLabel(heroPost.category) }}</p>
@@ -194,8 +264,7 @@ async function remove() {
         @click="openRow(p)"
       >
         <div class="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#3c4b40]">
-          <img v-if="p.featured_image_url" :src="p.featured_image_url" alt="" class="absolute inset-0 h-full w-full object-cover" />
-          <span v-else class="absolute inset-0 flex items-center justify-center text-sm text-romara-cream/50">Drop photo</span>
+          <img :src="postImage(p)" alt="" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
           <span
             v-if="p.status !== 'published'"
             class="absolute left-3 top-3 rounded-full bg-romara-ink/80 px-2.5 py-0.5 text-xs font-semibold capitalize text-white"
@@ -213,88 +282,138 @@ async function remove() {
       No blog posts yet.
     </p>
 
-    <SlideOver :open="drawerOpen" :title="active?.id ? 'Edit post' : 'New post'" @close="drawerOpen = false">
-      <form v-if="active" class="space-y-4" @submit.prevent="save">
-        <p v-if="error" class="admin-notice">
-          {{ error }}
-        </p>
-
-        <div>
-          <label class="admin-label">Title</label>
-          <input v-model="active.title" required @input="onTitleInput"
-            class="admin-input" />
-        </div>
-
-        <div>
-          <label class="admin-label">URL slug</label>
-          <input v-model="active.slug" required
-            class="admin-input font-mono" />
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
+    <SlideOver :open="drawerOpen" wide @close="drawerOpen = false">
+      <!-- Header -->
+      <template v-if="active" #header>
+        <div class="flex items-start justify-between gap-4 border-b border-romara-ink/10 bg-white px-6 py-5 sm:px-8">
           <div>
-            <label class="admin-label">Category</label>
-            <select v-model="active.category"
-              class="admin-input">
+            <h2 class="font-heading text-2xl font-bold text-romara-ink">{{ active.id ? 'Edit post' : 'New post' }}</h2>
+            <p class="mt-0.5 text-sm text-romara-ink-soft">{{ statusSubtitle }}</p>
+          </div>
+          <button
+            aria-label="Close panel"
+            class="flex h-9 w-9 items-center justify-center rounded-full text-2xl leading-none text-romara-ink/60 transition-colors hover:bg-romara-ink/5 hover:text-romara-ink"
+            @click="drawerOpen = false"
+          >
+            &times;
+          </button>
+        </div>
+      </template>
+
+      <!-- Two-column editor -->
+      <div v-if="active" class="flex flex-col lg:min-h-full lg:flex-row">
+        <!-- Main column -->
+        <div class="flex-1 space-y-6 p-6 sm:p-8">
+          <p v-if="error" class="admin-notice">{{ error }}</p>
+
+          <div>
+            <label class="mb-1.5 block text-sm font-semibold text-romara-ink">Title</label>
+            <input
+              v-model="active.title"
+              required
+              class="w-full rounded-card border border-romara-ink/15 bg-white px-4 py-3 font-heading text-2xl font-bold text-romara-ink focus:border-romara-amber focus:outline-none focus:ring-2 focus:ring-romara-amber/25"
+              @input="onTitleInput"
+            />
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-sm font-semibold text-romara-ink">
+              Excerpt <span class="font-normal text-romara-ink-soft">(shown on blog cards)</span>
+            </label>
+            <textarea v-model="active.excerpt" rows="2" class="admin-input" placeholder="A one-line summary for the blog card." />
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-sm font-semibold text-romara-ink">Content</label>
+            <div class="overflow-hidden rounded-card border border-romara-ink/15">
+              <div class="flex flex-wrap gap-2 border-b border-romara-ink/10 bg-romara-cream px-3 py-2.5">
+                <button
+                  v-for="t in toolbar"
+                  :key="t.label"
+                  type="button"
+                  class="rounded-card border border-romara-ink/10 bg-white px-3 py-1.5 text-sm font-semibold text-romara-ink transition-colors hover:border-romara-amber hover:text-romara-amber"
+                  @click="t.run()"
+                >
+                  {{ t.label }}
+                </button>
+              </div>
+              <textarea
+                ref="contentEl"
+                v-model="active.content"
+                rows="16"
+                class="w-full resize-y border-0 bg-white px-4 py-3 text-sm leading-relaxed text-romara-ink focus:outline-none"
+                placeholder="Write the full article. The toolbar inserts Markdown."
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar column -->
+        <div class="w-full shrink-0 space-y-5 border-t border-romara-ink/10 bg-romara-cream p-6 lg:w-[340px] lg:border-l lg:border-t-0">
+          <div>
+            <label class="mb-1.5 block text-sm font-semibold text-romara-ink">Cover image</label>
+            <div
+              class="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-card border border-dashed border-romara-ink/25 bg-[#3c4b40]"
+              @dragover.prevent
+              @drop.prevent="onCoverDrop"
+            >
+              <img v-if="active.featured_image_url" :src="active.featured_image_url" alt="Cover" class="absolute inset-0 h-full w-full object-cover" />
+              <span v-else class="text-sm text-romara-cream/70">Drop cover photo</span>
+            </div>
+            <label class="mt-2 block w-full cursor-pointer rounded-card border border-romara-ink/15 bg-white px-4 py-2.5 text-center text-sm font-semibold text-romara-ink transition-colors hover:border-romara-amber hover:text-romara-amber">
+              {{ uploading ? 'Uploading…' : active.featured_image_url ? 'Replace image' : 'Upload image' }}
+              <input type="file" accept="image/*" class="hidden" :disabled="uploading" @change="uploadCover" />
+            </label>
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-sm font-semibold text-romara-ink">Category</label>
+            <select v-model="active.category" class="admin-input bg-white">
               <option v-for="c in categories" :key="c.value" :value="c.value">{{ c.label }}</option>
             </select>
           </div>
+
           <div>
-            <label class="admin-label">Read time (min)</label>
-            <input v-model.number="active.read_time_minutes" type="number" min="1"
-              class="admin-input" />
+            <label class="mb-1.5 block text-sm font-semibold text-romara-ink">Read time (minutes)</label>
+            <input v-model.number="active.read_time_minutes" type="number" min="1" class="admin-input bg-white" />
           </div>
-        </div>
 
-        <div>
-          <label class="admin-label">Excerpt</label>
-          <textarea v-model="active.excerpt" rows="3" placeholder="Shown on the blog card."
-            class="admin-input" />
-        </div>
-
-        <div>
-          <label class="admin-label">Content</label>
-          <textarea v-model="active.content" rows="10" placeholder="The full article."
-            class="admin-input" />
-        </div>
-
-        <div>
-          <label class="admin-label">Cover image</label>
-          <div v-if="active.featured_image_url" class="mb-2 w-32 aspect-[4/3] rounded-card overflow-hidden border border-romara-ink/10">
-            <img :src="active.featured_image_url" class="w-full h-full object-cover" alt="Cover" />
+          <div>
+            <label class="mb-1.5 block text-sm font-semibold text-romara-ink">URL slug</label>
+            <input v-model="active.slug" required class="admin-input bg-white font-mono text-sm" />
           </div>
-          <label class="inline-flex items-center gap-2 text-sm text-romara-amber font-medium cursor-pointer">
-            <input type="file" accept="image/*" class="hidden" @change="uploadCover" />
-            {{ uploading ? 'Uploading…' : active.featured_image_url ? '+ Replace image' : '+ Upload image' }}
+
+          <label class="flex items-center gap-2.5">
+            <input v-model="active.featured" type="checkbox" class="h-4 w-4 rounded border-romara-ink/25 text-romara-amber focus:ring-romara-amber" />
+            <span class="text-sm font-medium text-romara-ink">Show in Featured Stories</span>
           </label>
+
+          <div>
+            <label class="mb-1.5 block text-sm font-semibold text-romara-ink">Status</label>
+            <select v-model="active.status" class="admin-input bg-white">
+              <option value="draft">Draft — not on the site</option>
+              <option value="published">Published — live on the site</option>
+              <option value="archived">Archived — removed from the site</option>
+            </select>
+          </div>
         </div>
+      </div>
 
-        <label class="flex items-center gap-2.5">
-          <input v-model="active.featured" type="checkbox" class="w-4 h-4 rounded border-romara-ink/10 text-romara-amber focus:ring-romara-amber" />
-          <span class="text-sm text-romara-ink">Featured (shown in Featured Stories)</span>
-        </label>
-
-        <div>
-          <label class="admin-label">Status</label>
-          <select v-model="active.status"
-            class="admin-input">
-            <option value="draft">Draft — not on the site</option>
-            <option value="published">Published — live on the site</option>
-            <option value="archived">Archived — removed from the site</option>
-          </select>
-        </div>
-
-        <div class="flex items-center justify-between pt-3 border-t border-romara-ink/10">
-          <button v-if="active.id" type="button" class="text-romara-amber text-sm font-medium hover:underline" @click="remove">
+      <!-- Footer -->
+      <template v-if="active" #footer>
+        <div class="flex items-center justify-between gap-3 border-t border-romara-ink/10 bg-white px-6 py-4 sm:px-8">
+          <button v-if="active.id" type="button" class="text-sm font-semibold text-red-600 transition-colors hover:text-red-700 hover:underline" @click="remove">
             Delete post
           </button>
-          <div v-else />
-          <button type="submit" :disabled="saving"
-            class="admin-btn">
-            {{ saving ? 'Saving…' : 'Save post' }}
-          </button>
+          <span v-else />
+          <div class="flex items-center gap-3">
+            <button type="button" class="admin-btn-ghost" @click="drawerOpen = false">Cancel</button>
+            <button type="button" class="admin-btn" :disabled="saving" @click="save">
+              {{ saving ? 'Saving…' : 'Save post' }}
+            </button>
+          </div>
         </div>
-      </form>
+      </template>
     </SlideOver>
   </div>
 </template>

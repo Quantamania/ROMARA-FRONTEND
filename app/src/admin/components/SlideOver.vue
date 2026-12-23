@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, useSlots } from 'vue'
 
-defineProps<{ open: boolean; title?: string }>()
+defineProps<{ open: boolean; title?: string; wide?: boolean }>()
 defineEmits<{ close: [] }>()
 
 // When a caller supplies a custom header or footer, the body is handed over
@@ -20,9 +20,10 @@ const padded = computed(() => !slots.header && !slots.footer)
       <aside
         v-if="open"
         class="fixed z-50 flex flex-col bg-romara-sand shadow-elevated
-               inset-x-0 bottom-0 rounded-t-2.5xl max-h-[88vh]
-               sm:inset-y-0 sm:right-0 sm:left-auto sm:w-[480px] sm:rounded-none sm:max-h-none
+               inset-x-0 bottom-0 rounded-t-2.5xl max-h-[92vh]
+               sm:inset-y-0 sm:right-0 sm:left-auto sm:rounded-none sm:max-h-none
                border-l border-romara-ink/10"
+        :class="wide ? 'sm:w-[1120px] sm:max-w-[96vw]' : 'sm:w-[520px]'"
       >
         <!-- Header: custom hero or default title bar -->
         <slot name="header">

@@ -33,7 +33,7 @@ function hireHref(key: string) {
 
 // Compact cards for the mobile horizontal shelf.
 const vehicles = [
-  { name: 'Safari Land Cruiser', key: 'cruiser', spec: '4x4 • 7 Seats', image: '/images/fleet/cruiser.webp' },
+  { name: 'Safari Land Cruiser', key: 'cruiser', spec: '4x4 • 7 Seats', image: '/images/gallery/fleet-cruiser-garden.webp' },
   { name: 'Safari Van', key: 'van', spec: '14 Seats', image: '/images/fleet/van.webp' },
   { name: 'Executive Van', key: 'executive', spec: '7 Seats', image: '/images/fleet/executive.webp' },
   { name: 'Sedan', key: 'saloon', spec: '4 Seats', image: '/images/fleet/saloon.webp' },

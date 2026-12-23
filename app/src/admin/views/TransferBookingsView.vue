@@ -74,11 +74,16 @@ const deleting = ref(false)
 async function remove() {
   if (!active.value) return
   deleting.value = true
-  const { error: err } = await supabase.from('transfer_bookings').delete().eq('id', active.value.id)
+  const id = active.value.id
+  const { data, error: err } = await supabase.from('transfer_bookings').delete().eq('id', id).select('id')
   deleting.value = false
   if (err) { error.value = err.message; return }
+  if (!data || data.length === 0) {
+    error.value = 'Nothing was deleted — your account may not have permission to delete transfer bookings.'
+    return
+  }
+  items.value = items.value.filter((i) => i.id !== id)
   drawerOpen.value = false
-  await load()
 }
 </script>
 
