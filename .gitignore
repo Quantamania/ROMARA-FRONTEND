@@ -1,3 +1,24 @@
+# Local AI-tooling config — not part of the app
+.claude/
+
+# Env files — set these in Vercel instead of committing them
+.env
+.env.*
+!.env.example
+app/.env
+app/.env.*
+!app/.env.example
+
+# Secrets / credentials — never commit these
+*.pem
+*.key
+*.p12
+*.pfx
+*-service-account*.json
+service-account*.json
+secrets.json
+.secrets
+
 # Logs
 logs
 *.log
