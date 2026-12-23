@@ -5,10 +5,8 @@
  * so a post could never reach the public site, which reads
  * status = 'published'.
  */
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { supabase } from '@/shared/api/supabaseClient'
-import DataTable from '@/admin/components/DataTable.vue'
-import StatusStamp from '@/admin/components/StatusStamp.vue'
 import SlideOver from '@/admin/components/SlideOver.vue'
 
 const items = ref<any[]>([])
@@ -28,11 +26,21 @@ const categories = [
   { value: 'culture-people', label: 'Culture & People' },
 ]
 
-const columns = [
-  { key: 'title', label: 'Post', primary: true },
-  { key: 'category', label: 'Category' },
-  { key: 'status', label: 'Status' },
-]
+function categoryLabel(value: string) {
+  return categories.find((c) => c.value === value)?.label ?? value
+}
+
+// First featured post heads the page as a banner; the rest flow into the grid.
+const heroPost = computed(() => items.value.find((p) => p.featured) ?? items.value[0] ?? null)
+const gridPosts = computed(() => items.value.filter((p) => p !== heroPost.value))
+
+const subtitle = computed(() => {
+  const n = items.value.length
+  if (!n) return 'No posts yet — write your first.'
+  const live = items.value.filter((p) => p.status === 'published').length
+  const posts = `${n} post${n === 1 ? '' : 's'}`
+  return live === n ? `${posts}, all live on the website` : `${posts}, ${live} live on the website`
+})
 
 async function load() {
   const { data, error: err } = await supabase
@@ -146,25 +154,64 @@ async function remove() {
 
 <template>
   <div>
-    <div class="flex items-center justify-between mb-6">
-      <p class="admin-eyebrow">Website content</p>
-    <h1 class="admin-title">Blog</h1>
-      <button class="admin-btn" @click="openNew">
-        + Write post
-      </button>
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <h1 class="admin-title !mb-1">Blog</h1>
+        <p class="text-sm text-romara-ink-soft">{{ subtitle }}</p>
+      </div>
+      <button class="admin-btn shrink-0" @click="openNew">Write post</button>
     </div>
 
-    <p v-if="error && !drawerOpen" class="mb-4 admin-notice">
+    <p v-if="error && !drawerOpen" class="mt-4 admin-notice">
       {{ error }}
     </p>
 
-    <div class="admin-card overflow-hidden">
-      <DataTable :columns="columns" :rows="items" empty-label="No blog posts yet." @row-click="openRow">
-        <template #cell-status="{ row }"><StatusStamp :status="row.status || 'draft'" /></template>
-      </DataTable>
+    <!-- Featured post -->
+    <button
+      v-if="heroPost"
+      type="button"
+      class="group relative mt-6 block min-h-[300px] w-full overflow-hidden rounded-2xl bg-[#3c4b40] text-left sm:min-h-[400px]"
+      @click="openRow(heroPost)"
+    >
+      <img v-if="heroPost.featured_image_url" :src="heroPost.featured_image_url" alt="" class="absolute inset-0 h-full w-full object-cover" />
+      <span v-else class="absolute inset-0 flex items-center justify-center text-sm text-romara-cream/50">Drop photo</span>
+      <div class="absolute inset-0 flex items-center p-4 sm:p-8">
+        <div class="w-full max-w-md rounded-2xl bg-romara-cream p-6 shadow-elevated sm:p-8">
+          <p class="text-sm font-semibold text-romara-amber">Featured, {{ categoryLabel(heroPost.category) }}</p>
+          <h2 class="mt-2 font-heading text-2xl font-bold leading-tight text-romara-ink sm:text-3xl">{{ heroPost.title }}</h2>
+          <span class="mt-4 inline-block text-sm font-semibold text-romara-amber underline underline-offset-2 group-hover:text-romara-amber-dark">Edit post</span>
+        </div>
+      </div>
+    </button>
+
+    <!-- Post grid -->
+    <div v-if="gridPosts.length" class="mt-6 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+      <button
+        v-for="p in gridPosts"
+        :key="p.id"
+        type="button"
+        class="group block text-left"
+        @click="openRow(p)"
+      >
+        <div class="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#3c4b40]">
+          <img v-if="p.featured_image_url" :src="p.featured_image_url" alt="" class="absolute inset-0 h-full w-full object-cover" />
+          <span v-else class="absolute inset-0 flex items-center justify-center text-sm text-romara-cream/50">Drop photo</span>
+          <span
+            v-if="p.status !== 'published'"
+            class="absolute left-3 top-3 rounded-full bg-romara-ink/80 px-2.5 py-0.5 text-xs font-semibold capitalize text-white"
+          >
+            {{ p.status || 'draft' }}
+          </span>
+        </div>
+        <p class="mt-3 text-sm font-semibold text-romara-amber">{{ categoryLabel(p.category) }}</p>
+        <h3 class="mt-1 font-heading text-xl font-bold leading-snug text-romara-ink">{{ p.title }}</h3>
+        <span class="mt-2 inline-block text-sm font-semibold text-romara-amber underline underline-offset-2 group-hover:text-romara-amber-dark">Edit</span>
+      </button>
     </div>
 
-    <p class="text-xs text-romara-ink/50 mt-3">Published posts appear on the live site immediately.</p>
+    <p v-if="!heroPost" class="mt-6 admin-card px-5 py-12 text-center text-sm text-romara-ink-soft">
+      No blog posts yet.
+    </p>
 
     <SlideOver :open="drawerOpen" :title="active?.id ? 'Edit post' : 'New post'" @close="drawerOpen = false">
       <form v-if="active" class="space-y-4" @submit.prevent="save">

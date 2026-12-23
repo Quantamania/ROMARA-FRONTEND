@@ -4,6 +4,7 @@ import { supabase } from '@/shared/api/supabaseClient'
 import DataTable from '@/admin/components/DataTable.vue'
 import StatusStamp from '@/admin/components/StatusStamp.vue'
 import SlideOver from '@/admin/components/SlideOver.vue'
+import ConfirmDeleteButton from '@/admin/components/ConfirmDeleteButton.vue'
 
 const items = ref<any[]>([])
 const drawerOpen = ref(false)
@@ -39,9 +40,13 @@ async function save() {
   load()
 }
 
+const deleting = ref(false)
 async function remove() {
-  if (!active.value.id || !confirm('Delete this testimonial?')) return
-  await supabase.from('testimonials').delete().eq('id', active.value.id)
+  if (!active.value?.id) return
+  deleting.value = true
+  const { error } = await supabase.from('testimonials').delete().eq('id', active.value.id)
+  deleting.value = false
+  if (error) { alert('Could not delete: ' + error.message); return }
   drawerOpen.value = false
   load()
 }
@@ -87,10 +92,11 @@ async function remove() {
           <input v-model="active.approved" type="checkbox" class="w-4 h-4 rounded border-romara-ink/10 text-romara-amber focus:ring-romara-amber" />
           <span class="text-sm text-romara-ink">Approved (visible on live site)</span>
         </label>
-        <div class="flex items-center justify-between pt-2">
-          <button v-if="active.id" type="button" class="text-romara-amber text-sm font-medium hover:underline" @click="remove">Delete</button>
-          <div v-else />
-          <button type="submit" class="bg-romara-amber hover:bg-romara-amber text-white font-medium rounded-card px-5 py-2.5">Save</button>
+        <div class="pt-2">
+          <button type="submit" class="w-full bg-romara-amber hover:bg-romara-amber text-white font-medium rounded-card px-5 py-2.5">Save</button>
+        </div>
+        <div v-if="active.id" class="pt-3 border-t border-romara-ink/10">
+          <ConfirmDeleteButton label="Delete this testimonial" :busy="deleting" @confirm="remove" />
         </div>
       </form>
     </SlideOver>

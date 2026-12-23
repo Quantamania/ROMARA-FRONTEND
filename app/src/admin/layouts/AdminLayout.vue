@@ -35,13 +35,13 @@ async function handleSignOut() {
         </button>
         <div class="hidden lg:block" />
 
-        <div class="flex items-center gap-4">
-          <span v-if="adminName" class="hidden sm:inline text-sm text-romara-ink-soft">
+        <div class="flex items-center gap-4 sm:gap-5">
+          <span v-if="adminName" class="hidden text-sm text-romara-ink sm:inline">
             {{ adminName }}
           </span>
           <button
-            class="text-sm font-medium text-romara-ink-soft hover:text-romara-amber transition-colors
-                   focus-visible:outline focus-visible:outline-2 focus-visible:outline-romara-amber rounded"
+            class="text-sm font-medium text-romara-amber underline underline-offset-2 transition-colors hover:text-romara-amber-dark
+                   rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-romara-amber"
             @click="handleSignOut"
           >
             Sign out

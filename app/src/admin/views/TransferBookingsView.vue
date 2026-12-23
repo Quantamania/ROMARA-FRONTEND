@@ -4,6 +4,7 @@ import { supabase } from '@/shared/api/supabaseClient'
 import DataTable from '@/admin/components/DataTable.vue'
 import StatusStamp from '@/admin/components/StatusStamp.vue'
 import SlideOver from '@/admin/components/SlideOver.vue'
+import ConfirmDeleteButton from '@/admin/components/ConfirmDeleteButton.vue'
 
 const items = ref<any[]>([])
 const drawerOpen = ref(false)
@@ -67,6 +68,17 @@ async function setStatus(status: string) {
   }
   active.value.status = status
   load()
+}
+
+const deleting = ref(false)
+async function remove() {
+  if (!active.value) return
+  deleting.value = true
+  const { error: err } = await supabase.from('transfer_bookings').delete().eq('id', active.value.id)
+  deleting.value = false
+  if (err) { error.value = err.message; return }
+  drawerOpen.value = false
+  await load()
 }
 </script>
 
@@ -170,6 +182,10 @@ async function setStatus(status: string) {
           >
             Cancel
           </button>
+        </div>
+
+        <div class="pt-3 border-t border-romara-ink/10">
+          <ConfirmDeleteButton label="Delete this transfer booking" :busy="deleting" @confirm="remove" />
         </div>
       </div>
     </SlideOver>

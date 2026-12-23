@@ -1,20 +1,8 @@
 <script setup lang="ts">
-import { computed, type Component } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
+import { supabase } from '@/shared/api/supabaseClient'
 import { useAdminAuth } from '@/admin/composables/useAdminAuth'
-import IconGrid from '@/components/icons/IconGrid.vue'
-import IconMail from '@/components/icons/IconMail.vue'
-import IconSuitcase from '@/components/icons/IconSuitcase.vue'
-import IconCheckSquare from '@/components/icons/IconCheckSquare.vue'
-import IconPlaneLanding from '@/components/icons/IconPlaneLanding.vue'
-import IconCar from '@/components/icons/IconCar.vue'
-import IconCompass from '@/components/icons/IconCompass.vue'
-import IconCamera from '@/components/icons/IconCamera.vue'
-import IconStar from '@/components/icons/IconStar.vue'
-import IconTag from '@/components/icons/IconTag.vue'
-import IconWallet from '@/components/icons/IconWallet.vue'
-import IconUsers from '@/components/icons/IconUsers.vue'
-import IconUserCheck from '@/components/icons/IconUserCheck.vue'
 
 defineProps<{ open: boolean }>()
 defineEmits<{ close: [] }>()
@@ -24,48 +12,46 @@ const { canAny } = useAdminAuth()
 interface NavItem {
   to: string
   label: string
-  icon: Component
   /** Only the dashboard matches on an exact path; the rest match by prefix. */
   exact?: boolean
   /** Roles that see this item. Omitted means every admin does. */
   roles?: string[]
+  /** Key into the live counts, for the "new items" number. */
+  countKey?: string
 }
 
-// Grouped so the panel reads as a workflow rather than a flat list: what came
-// in today, what the public site shows, and the money.
+// Grouped so the panel reads as a workflow: what came in, what the public site
+// shows, and the money & account settings.
 const groups: { label: string; items: NavItem[] }[] = [
   {
     label: 'Overview',
-    items: [{ to: '/admin', label: 'Dashboard', icon: IconGrid, exact: true }],
+    items: [{ to: '/admin', label: 'Dashboard', exact: true }],
   },
   {
-    label: 'Enquiries & bookings',
+    label: 'Enquiries and bookings',
     items: [
-      { to: '/admin/enquiries', label: 'Enquiries', icon: IconMail, roles: ['owner','manager','finance'] },
-      { to: '/admin/bookings', label: 'Bookings', icon: IconSuitcase, roles: ['owner','manager','finance'] },
-      { to: '/admin/booking-requests', label: 'Booking Requests', icon: IconCheckSquare, roles: ['owner','manager','finance'] },
-      { to: '/admin/transfers', label: 'Airport Transfers', icon: IconPlaneLanding, roles: ['owner','manager','finance'] },
-      { to: '/admin/vehicle-hire', label: 'Vehicle Hire', icon: IconCar, roles: ['owner','manager','finance'] },
+      { to: '/admin/enquiries', label: 'Enquiries', roles: ['owner','manager','finance'], countKey: 'newEnquiries' },
+      { to: '/admin/bookings', label: 'Bookings', roles: ['owner','manager','finance'] },
+      { to: '/admin/booking-requests', label: 'Booking requests', roles: ['owner','manager','finance'], countKey: 'newBookingRequests' },
+      { to: '/admin/transfers', label: 'Airport transfers', roles: ['owner','manager','finance'], countKey: 'newTransfers' },
+      { to: '/admin/vehicle-hire', label: 'Vehicle hire', roles: ['owner','manager','finance'], countKey: 'newVehicleHire' },
     ],
   },
   {
     label: 'Website content',
     items: [
-      { to: '/admin/tours', label: 'Tour Packages', icon: IconCompass },
-      { to: '/admin/blog', label: 'Blog', icon: IconCamera },
-      { to: '/admin/testimonials', label: 'Testimonials', icon: IconStar },
-      { to: '/admin/promotions', label: 'Promotions', icon: IconTag },
+      { to: '/admin/tours', label: 'Tour packages' },
+      { to: '/admin/blog', label: 'Blog' },
+      { to: '/admin/testimonials', label: 'Testimonials' },
+      { to: '/admin/promotions', label: 'Promotions' },
     ],
   },
   {
-    label: 'Money',
-    items: [{ to: '/admin/payments', label: 'Payments', icon: IconWallet, roles: ['owner','manager','finance'] }],
-  },
-  {
-    label: 'Settings',
+    label: 'Money and settings',
     items: [
-      { to: '/admin/settings', label: 'My Profile', icon: IconUserCheck },
-      { to: '/admin/team', label: 'Admin Team', icon: IconUsers, roles: ['owner'] },
+      { to: '/admin/payments', label: 'Payments', roles: ['owner','manager','finance'] },
+      { to: '/admin/settings', label: 'My profile' },
+      { to: '/admin/team', label: 'Admin team', roles: ['owner'] },
     ],
   },
 ]
@@ -81,6 +67,19 @@ const visibleGroups = computed(() =>
 function isActive(path: string, exact?: boolean) {
   return exact ? route.path === path : route.path.startsWith(path)
 }
+
+// Live "new items" counts, from the same RPC the dashboard uses.
+const counts = ref<Record<string, number>>({})
+onMounted(async () => {
+  const { data } = await supabase.rpc('admin_dashboard_counts')
+  if (!data) return
+  counts.value = {
+    newEnquiries: data.new_enquiries ?? 0,
+    newBookingRequests: data.new_booking_requests ?? 0,
+    newTransfers: data.new_transfers ?? 0,
+    newVehicleHire: data.new_vehicle_hire ?? 0,
+  }
+})
 </script>
 
 <template>
@@ -95,17 +94,15 @@ function isActive(path: string, exact?: boolean) {
            transition-transform duration-200 ease-out-expo lg:translate-x-0"
     :class="open ? 'translate-x-0' : '-translate-x-full'"
   >
-    <!-- Wordmark. The amber hairline is the panel's tell: same brand, admin mode. -->
-    <div class="px-5 pb-4 pt-5">
+    <!-- Wordmark -->
+    <div class="px-5 pb-5 pt-5">
       <p class="font-logo text-2xl font-bold leading-none text-romara-cream">ROMARA</p>
-      <p class="mt-2 text-[0.6rem] uppercase tracking-widest2 text-romara-cream/50">
-        Content Manager
-      </p>
+      <p class="mt-1.5 text-xs text-romara-cream/45">Content manager</p>
     </div>
 
-    <nav class="flex-1 space-y-3 overflow-y-auto px-3 pb-3 [scrollbar-width:thin]">
+    <nav class="flex-1 space-y-4 overflow-y-auto px-3 pb-3 [scrollbar-width:thin]">
       <div v-for="group in visibleGroups" :key="group.label">
-        <p class="mb-1 px-3 text-[0.58rem] font-semibold uppercase tracking-widest2 text-romara-cream/35">
+        <p class="mb-1.5 px-3 text-[0.62rem] font-semibold uppercase tracking-widest2 text-romara-cream/35">
           {{ group.label }}
         </p>
         <div class="space-y-0.5">
@@ -113,25 +110,29 @@ function isActive(path: string, exact?: boolean) {
             v-for="item in group.items"
             :key="item.to"
             :to="item.to"
-            class="admin-nav-link group"
-            :class="isActive(item.to, item.exact) && 'admin-nav-link-active'"
+            class="flex items-center justify-between gap-2 rounded-card px-3 py-2.5 text-sm transition-colors
+                   focus-visible:outline focus-visible:outline-2 focus-visible:outline-romara-amber"
+            :class="isActive(item.to, item.exact)
+              ? 'bg-romara-amber font-semibold text-romara-green-dark'
+              : 'font-medium text-romara-cream/80 hover:bg-white/[0.07] hover:text-romara-cream'"
             @click="$emit('close')"
           >
+            <span>{{ item.label }}</span>
             <span
-              class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] transition-colors duration-200"
-              :class="isActive(item.to, item.exact) ? 'text-romara-amber-300' : 'text-romara-cream/70 group-hover:text-romara-cream'"
+              v-if="item.countKey && counts[item.countKey]"
+              class="text-sm font-semibold"
+              :class="isActive(item.to, item.exact) ? 'text-romara-green-dark' : 'text-romara-cream'"
             >
-              <component :is="item.icon" class="h-[17px] w-[17px]" />
+              {{ counts[item.countKey] }}
             </span>
-            {{ item.label }}
           </RouterLink>
         </div>
       </div>
     </nav>
 
-    <div class="border-t border-white/10 px-5 py-3">
-      <a href="/" class="inline-flex items-center gap-1.5 text-xs text-romara-cream/60 transition-colors hover:text-romara-amber">
-        <span aria-hidden="true">←</span> Back to live site
+    <div class="border-t border-white/10 px-5 py-3.5">
+      <a href="/" class="text-sm text-romara-cream/70 underline underline-offset-2 transition-colors hover:text-romara-amber">
+        Back to live site
       </a>
     </div>
   </aside>

@@ -1,6 +1,14 @@
 <script setup lang="ts">
-defineProps<{ open: boolean; title: string }>()
+import { computed, useSlots } from 'vue'
+
+defineProps<{ open: boolean; title?: string }>()
 defineEmits<{ close: [] }>()
+
+// When a caller supplies a custom header or footer, the body is handed over
+// un-padded so that caller controls its own layout (e.g. a dark hero header or
+// an edge-to-edge message thread). Plain callers keep the original padded body.
+const slots = useSlots()
+const padded = computed(() => !slots.header && !slots.footer)
 </script>
 
 <template>
@@ -11,24 +19,33 @@ defineEmits<{ close: [] }>()
     <Transition name="slide">
       <aside
         v-if="open"
-        class="fixed z-50 bg-romara-sand shadow-elevated overflow-y-auto
-               inset-x-0 bottom-0 rounded-t-2.5xl max-h-[85vh]
-               sm:inset-y-0 sm:right-0 sm:left-auto sm:w-[440px] sm:rounded-none sm:max-h-none
+        class="fixed z-50 flex flex-col bg-romara-sand shadow-elevated
+               inset-x-0 bottom-0 rounded-t-2.5xl max-h-[88vh]
+               sm:inset-y-0 sm:right-0 sm:left-auto sm:w-[480px] sm:rounded-none sm:max-h-none
                border-l border-romara-ink/10"
       >
-        <div class="relative flex items-center justify-between px-6 py-4 border-b border-romara-ink/10 sticky top-0 bg-romara-sand z-10">
-          <h2 class="font-heading text-xl text-romara-ink">{{ title }}</h2>
-          <button
-            aria-label="Close panel"
-            class="text-romara-ink/60 hover:text-romara-ink text-xl leading-none w-8 h-8 flex items-center justify-center rounded-full hover:bg-romara-ink/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-romara-amber"
-            @click="$emit('close')"
-          >
-            &times;
-          </button>
+        <!-- Header: custom hero or default title bar -->
+        <slot name="header">
+          <div class="flex items-center justify-between border-b border-romara-ink/10 px-6 py-4">
+            <h2 class="font-heading text-xl text-romara-ink">{{ title }}</h2>
+            <button
+              aria-label="Close panel"
+              class="flex h-8 w-8 items-center justify-center rounded-full text-xl leading-none text-romara-ink/60 transition-colors hover:bg-romara-ink/5 hover:text-romara-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-romara-amber"
+              @click="$emit('close')"
+            >
+              &times;
+            </button>
+          </div>
+        </slot>
+
+        <!-- Body (scrolls) -->
+        <div class="min-h-0 flex-1 overflow-y-auto">
+          <div v-if="padded" class="p-6"><slot /></div>
+          <slot v-else />
         </div>
-        <div class="p-6">
-          <slot />
-        </div>
+
+        <!-- Footer (optional, pinned to the bottom) -->
+        <slot name="footer" />
       </aside>
     </Transition>
   </Teleport>

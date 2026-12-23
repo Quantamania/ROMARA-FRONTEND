@@ -2,8 +2,6 @@
 import { ref, computed, onMounted } from 'vue'
 import { supabase } from '@/shared/api/supabaseClient'
 import { useAdminAuth } from '@/admin/composables/useAdminAuth'
-import IconEye from '@/components/icons/IconEye.vue'
-import IconEyeOff from '@/components/icons/IconEyeOff.vue'
 
 const { checkAdminStatus } = useAdminAuth()
 
@@ -24,8 +22,7 @@ const profileErr = ref('')
 // Password form state
 const newPassword = ref('')
 const confirmPassword = ref('')
-const showNew = ref(false)
-const showConfirm = ref(false)
+const showPasswords = ref(false)
 const savingPassword = ref(false)
 const passwordMsg = ref('')
 const passwordErr = ref('')
@@ -127,99 +124,100 @@ async function changePassword() {
 
 <template>
   <div>
-    <div>
-      <p class="admin-eyebrow">Settings</p>
-      <h1 class="admin-title">My Profile</h1>
-    </div>
+    <h1 class="admin-title">My profile</h1>
 
     <p v-if="loading" class="mt-6 text-sm text-romara-ink-soft">Loading your profile…</p>
 
-    <div v-else class="mt-6 grid gap-6 lg:grid-cols-2">
-      <!-- Profile: photo + name -->
-      <form class="admin-card p-6 space-y-5" @submit.prevent="saveProfile">
-        <div>
-          <p class="admin-eyebrow">Profile</p>
-          <h2 class="font-heading text-lg font-semibold text-romara-green">Photo &amp; name</h2>
-        </div>
-
-        <!-- Avatar -->
-        <div class="flex items-center gap-4">
-          <span class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-romara-green/10 text-lg font-bold text-romara-green">
-            <img v-if="avatarUrl" :src="avatarUrl" alt="Profile photo" class="h-full w-full object-cover" />
-            <span v-else>{{ initials }}</span>
-          </span>
+    <div v-else class="mt-6 space-y-6">
+      <!-- Your details -->
+      <section class="admin-card p-6 sm:p-8">
+        <form class="grid gap-8 md:grid-cols-[minmax(0,15rem)_1fr]" @submit.prevent="saveProfile">
           <div>
-            <label class="admin-btn cursor-pointer !px-4 !py-2 text-xs">
-              {{ uploading ? 'Uploading…' : 'Change photo' }}
-              <input type="file" accept="image/*" class="hidden" :disabled="uploading" @change="handleAvatarUpload" />
-            </label>
-            <p class="mt-1.5 text-xs text-romara-ink-soft">JPG or PNG, square works best.</p>
+            <h2 class="text-xl font-bold text-romara-ink">Your details</h2>
+            <p class="mt-2 text-sm text-romara-ink-soft">How your name and photo appear in the content manager.</p>
           </div>
-        </div>
 
-        <div>
-          <label for="full-name" class="admin-label">Full name</label>
-          <input id="full-name" v-model="fullName" type="text" class="admin-input" placeholder="Your name" />
-        </div>
+          <div class="space-y-5">
+            <!-- Avatar -->
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-romara-green-dark text-lg font-bold text-romara-cream">
+                <img v-if="avatarUrl" :src="avatarUrl" alt="Profile photo" class="h-full w-full object-cover" />
+                <span v-else>{{ initials }}</span>
+              </span>
+              <label class="admin-btn-ghost cursor-pointer">
+                {{ uploading ? 'Uploading…' : 'Change photo' }}
+                <input type="file" accept="image/*" class="hidden" :disabled="uploading" @change="handleAvatarUpload" />
+              </label>
+              <p class="text-sm text-romara-ink-soft">JPG or PNG, square works best</p>
+            </div>
 
-        <div>
-          <label for="email" class="admin-label">Email</label>
-          <input id="email" :value="email" type="email" class="admin-input" disabled />
-          <p class="mt-1 text-xs text-romara-ink-soft">Email is your sign-in — contact an owner to change it.</p>
-        </div>
+            <div>
+              <label for="full-name" class="mb-1.5 block text-sm font-semibold text-romara-ink">Full name</label>
+              <input id="full-name" v-model="fullName" type="text" class="admin-input" placeholder="Your name" />
+            </div>
 
-        <p v-if="profileErr" class="admin-notice" role="alert">{{ profileErr }}</p>
-        <p v-if="profileMsg" class="text-sm font-medium text-romara-green">{{ profileMsg }}</p>
+            <div>
+              <label for="email" class="mb-1.5 block text-sm font-semibold text-romara-ink">Sign-in email</label>
+              <input id="email" :value="email" type="email" class="admin-input !bg-romara-sand/70 text-romara-ink-soft" disabled />
+              <p class="mt-1.5 text-sm text-romara-ink-soft">Contact an owner to change it.</p>
+            </div>
 
-        <button type="submit" class="admin-btn" :disabled="savingProfile || uploading">
-          {{ savingProfile ? 'Saving…' : 'Save changes' }}
-        </button>
-      </form>
+            <p v-if="profileErr" class="admin-notice" role="alert">{{ profileErr }}</p>
+            <p v-if="profileMsg" class="text-sm font-medium text-romara-green">{{ profileMsg }}</p>
+
+            <button type="submit" class="admin-btn" :disabled="savingProfile || uploading">
+              {{ savingProfile ? 'Saving…' : 'Save changes' }}
+            </button>
+          </div>
+        </form>
+      </section>
 
       <!-- Password -->
-      <form class="admin-card p-6 space-y-5" @submit.prevent="changePassword">
-        <div>
-          <p class="admin-eyebrow">Security</p>
-          <h2 class="font-heading text-lg font-semibold text-romara-green">Change password</h2>
-        </div>
+      <section class="admin-card p-6 sm:p-8">
+        <form class="grid gap-8 md:grid-cols-[minmax(0,15rem)_1fr]" @submit.prevent="changePassword">
+          <div>
+            <h2 class="text-xl font-bold text-romara-ink">Password</h2>
+            <p class="mt-2 text-sm text-romara-ink-soft">Change the password you sign in with.</p>
+          </div>
 
-        <div>
-          <label for="new-password" class="admin-label">New password</label>
-          <div class="relative">
-            <input id="new-password" v-model="newPassword" :type="showNew ? 'text' : 'password'" autocomplete="new-password" class="admin-input pr-11" placeholder="At least 8 characters" />
-            <button
-              type="button"
-              class="absolute right-3 top-1/2 -translate-y-1/2 text-romara-ink-soft transition-colors hover:text-romara-green"
-              :aria-label="showNew ? 'Hide password' : 'Show password'"
-              @click="showNew = !showNew"
-            >
-              <component :is="showNew ? IconEyeOff : IconEye" class="h-4 w-4" />
+          <div class="space-y-5">
+            <div>
+              <label for="new-password" class="mb-1.5 block text-sm font-semibold text-romara-ink">New password</label>
+              <input
+                id="new-password"
+                v-model="newPassword"
+                :type="showPasswords ? 'text' : 'password'"
+                autocomplete="new-password"
+                class="admin-input"
+              />
+              <p class="mt-1.5 text-sm text-romara-ink-soft">At least 8 characters</p>
+            </div>
+
+            <div>
+              <label for="confirm-password" class="mb-1.5 block text-sm font-semibold text-romara-ink">Confirm new password</label>
+              <input
+                id="confirm-password"
+                v-model="confirmPassword"
+                :type="showPasswords ? 'text' : 'password'"
+                autocomplete="new-password"
+                class="admin-input"
+              />
+            </div>
+
+            <label class="flex items-center gap-2.5 text-sm text-romara-ink">
+              <input v-model="showPasswords" type="checkbox" class="h-4 w-4 rounded border-romara-ink/25 text-romara-amber focus:ring-romara-amber" />
+              Show passwords
+            </label>
+
+            <p v-if="passwordErr" class="admin-notice" role="alert">{{ passwordErr }}</p>
+            <p v-if="passwordMsg" class="text-sm font-medium text-romara-green">{{ passwordMsg }}</p>
+
+            <button type="submit" class="admin-btn-ghost" :disabled="savingPassword">
+              {{ savingPassword ? 'Updating…' : 'Update password' }}
             </button>
           </div>
-        </div>
-
-        <div>
-          <label for="confirm-password" class="admin-label">Confirm new password</label>
-          <div class="relative">
-            <input id="confirm-password" v-model="confirmPassword" :type="showConfirm ? 'text' : 'password'" autocomplete="new-password" class="admin-input pr-11" placeholder="Re-type the new password" />
-            <button
-              type="button"
-              class="absolute right-3 top-1/2 -translate-y-1/2 text-romara-ink-soft transition-colors hover:text-romara-green"
-              :aria-label="showConfirm ? 'Hide password' : 'Show password'"
-              @click="showConfirm = !showConfirm"
-            >
-              <component :is="showConfirm ? IconEyeOff : IconEye" class="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-
-        <p v-if="passwordErr" class="admin-notice" role="alert">{{ passwordErr }}</p>
-        <p v-if="passwordMsg" class="text-sm font-medium text-romara-green">{{ passwordMsg }}</p>
-
-        <button type="submit" class="admin-btn" :disabled="savingPassword">
-          {{ savingPassword ? 'Updating…' : 'Update password' }}
-        </button>
-      </form>
+        </form>
+      </section>
     </div>
   </div>
 </template>

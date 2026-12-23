@@ -1,7 +1,12 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import { supabase } from '@/shared/api/supabaseClient'
+import { useAdminAuth } from '@/admin/composables/useAdminAuth'
+
+const { adminName } = useAdminAuth()
+const firstName = computed(() => (adminName.value || '').trim().split(/\s+/)[0] || '')
+
 const counts = ref({
   tours: 0,
   newBookingRequests: 0,
@@ -10,17 +15,11 @@ const counts = ref({
   newTransfers: 0,
   pendingTestimonials: 0,
 })
-
 const revenue = ref(0)
-const loading = ref(true)
 
 onMounted(async () => {
-  // One RPC instead of six count queries. Each round trip to the hosted project
-  // costs ~190ms, so six of them made the dashboard the slowest page in the panel.
   const { data, error } = await supabase.rpc('admin_dashboard_counts')
-  loading.value = false
   if (error || !data) return
-
   counts.value = {
     tours: data.published_tours ?? 0,
     newBookingRequests: data.new_booking_requests ?? 0,
@@ -32,63 +31,101 @@ onMounted(async () => {
   revenue.value = Number(data.revenue_kes) || 0
 })
 
-const cards = [
-  { key: 'newEnquiries', label: 'New enquiries', to: '/admin/enquiries' },
-  { key: 'newBookingRequests', label: 'New booking requests', to: '/admin/booking-requests' },
-  { key: 'newTransfers', label: 'New airport transfers', to: '/admin/transfers' },
-  { key: 'newVehicleHire', label: 'New vehicle hire requests', to: '/admin/vehicle-hire' },
-  { key: 'pendingTestimonials', label: 'Testimonials to feature', to: '/admin/testimonials' },
-  { key: 'tours', label: 'Tour packages', to: '/admin/tours' },
-] as const
+// The reply queue — each with a count, a plain-English line and where Review goes.
+const queue = computed(() => [
+  { label: 'Booking requests', desc: 'Travellers asking to book a tour', count: counts.value.newBookingRequests, to: '/admin/booking-requests' },
+  { label: 'Vehicle hire', desc: 'Requests to hire a vehicle', count: counts.value.newVehicleHire, to: '/admin/vehicle-hire' },
+  { label: 'Airport transfers', desc: 'Pick-ups and drop-offs to confirm', count: counts.value.newTransfers, to: '/admin/transfers' },
+  { label: 'Enquiries', desc: 'General questions from the website', count: counts.value.newEnquiries, to: '/admin/enquiries' },
+])
+
+const totalNew = computed(() => queue.value.reduce((sum, row) => sum + row.count, 0))
+const maxCount = computed(() => Math.max(1, ...queue.value.map((row) => row.count)))
 </script>
+
 <template>
   <div>
-    <p class="admin-eyebrow">Overview</p>
-    <h1 class="admin-title">Welcome back</h1>
-
-    <div class="flex flex-wrap items-baseline justify-between gap-3 -mt-3 mb-7">
-      <p class="text-sm text-romara-ink-soft">Here's what needs your attention today.</p>
-      <p class="text-sm text-romara-ink-soft">
-        Collected to date
-        <span class="font-heading text-lg text-romara-ink ml-1.5">
-          KES {{ revenue.toLocaleString() }}
-        </span>
+    <!-- Welcome header -->
+    <div class="mb-7">
+      <h1 class="admin-title !mb-1">Welcome back{{ firstName ? `, ${firstName}` : '' }}</h1>
+      <p class="mt-1 text-sm text-romara-ink-soft">
+        {{ totalNew }} new request{{ totalNew === 1 ? '' : 's' }} {{ totalNew === 1 ? 'is' : 'are' }} waiting for you.
       </p>
     </div>
 
-    <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
-      <RouterLink
-        v-for="card in cards"
-        :key="card.key"
-        :to="card.to"
-        class="admin-card p-5 group transition-[border-color,box-shadow] duration-150
-               hover:border-romara-amber/60 hover:shadow-card"
-      >
-        <p class="font-heading text-[2rem] leading-none text-romara-ink">{{ counts[card.key] }}</p>
-        <p class="text-sm text-romara-ink-soft mt-1.5">{{ card.label }}</p>
-      </RouterLink>
-    </div>
-    <div class="admin-card p-6">
-      <h2 class="font-heading text-xl text-romara-ink mb-3">Quick actions</h2>
-      <div class="flex flex-wrap gap-3">
-        <RouterLink
-          to="/admin/tours/new"
-          class="admin-btn"
-        >
-          + Add tour package
-        </RouterLink>
-        <RouterLink
-          to="/admin/blog"
-          class="bg-romara-cream hover:bg-white text-romara-ink text-sm font-medium rounded-card px-4 py-2.5 transition-colors border border-romara-ink/10"
-        >
-          + Write blog post
-        </RouterLink>
-        <RouterLink
-          to="/admin/promotions"
-          class="bg-romara-cream hover:bg-white text-romara-ink text-sm font-medium rounded-card px-4 py-2.5 transition-colors border border-romara-ink/10"
-        >
-          + Add promotion
-        </RouterLink>
+    <div class="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+      <!-- Needs your reply -->
+      <div class="admin-card p-6 sm:p-7">
+        <h2 class="mb-5 text-xl font-bold text-romara-ink">Needs your reply</h2>
+        <div class="divide-y divide-romara-ink/10">
+          <RouterLink
+            v-for="row in queue"
+            :key="row.label"
+            :to="row.to"
+            class="group flex items-center gap-4 py-4 first:pt-0 last:pb-0 sm:gap-5"
+          >
+            <span class="w-12 shrink-0 font-heading text-4xl font-bold leading-none text-romara-ink">{{ row.count }}</span>
+            <div class="min-w-0 flex-1">
+              <p class="font-medium text-romara-ink">{{ row.label }}</p>
+              <p class="text-sm text-romara-ink-soft">{{ row.desc }}</p>
+              <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-romara-ink/5">
+                <div class="h-full rounded-full bg-romara-amber transition-all" :style="{ width: `${(row.count / maxCount) * 100}%` }" />
+              </div>
+            </div>
+            <span class="shrink-0 rounded-card border border-romara-ink/10 px-4 py-2 text-sm font-medium text-romara-ink transition-colors group-hover:border-romara-amber group-hover:text-romara-amber">
+              Review
+            </span>
+          </RouterLink>
+        </div>
+      </div>
+
+      <!-- Aside -->
+      <div class="space-y-6">
+        <!-- Collected to date -->
+        <div class="rounded-card bg-romara-green-dark p-6 text-white">
+          <p class="text-sm text-white/60">Collected to date</p>
+          <p class="mt-1 font-heading text-5xl font-bold">KES {{ revenue.toLocaleString() }}</p>
+          <p class="mt-2 text-sm text-white/60">
+            {{ revenue > 0 ? 'Total payments received to date.' : 'No payments recorded yet.' }}
+          </p>
+        </div>
+
+        <!-- Website content -->
+        <div class="admin-card p-6 sm:p-7">
+          <h2 class="mb-4 text-xl font-bold text-romara-ink">Website content</h2>
+
+          <div class="divide-y divide-romara-ink/10">
+            <div class="flex items-center justify-between gap-3 py-4 first:pt-0">
+              <p class="flex items-center gap-2.5 text-romara-ink"><span class="font-heading text-2xl font-bold">{{ counts.tours }}</span>Tour packages</p>
+              <RouterLink to="/admin/tours" class="text-sm font-semibold text-romara-amber underline underline-offset-2 hover:text-romara-amber-dark">Manage</RouterLink>
+            </div>
+            <div class="flex items-center justify-between gap-3 py-4">
+              <p class="flex items-center gap-2.5 text-romara-ink"><span class="font-heading text-2xl font-bold">{{ counts.pendingTestimonials }}</span>Testimonials to feature</p>
+              <RouterLink to="/admin/testimonials" class="text-sm font-semibold text-romara-amber underline underline-offset-2 hover:text-romara-amber-dark">View</RouterLink>
+            </div>
+          </div>
+
+          <div class="mt-5 space-y-2.5">
+            <RouterLink
+              to="/admin/tours/new"
+              class="block w-full rounded-card bg-romara-amber px-4 py-3 text-center text-sm font-semibold text-romara-green-dark transition-colors hover:bg-romara-amber/90"
+            >
+              Add tour package
+            </RouterLink>
+            <RouterLink
+              to="/admin/blog"
+              class="block w-full rounded-card border border-romara-ink/15 bg-white px-4 py-3 text-center text-sm font-semibold text-romara-ink transition-colors hover:border-romara-ink/30"
+            >
+              Write blog post
+            </RouterLink>
+            <RouterLink
+              to="/admin/promotions"
+              class="block w-full rounded-card border border-romara-ink/15 bg-white px-4 py-3 text-center text-sm font-semibold text-romara-ink transition-colors hover:border-romara-ink/30"
+            >
+              Add promotion
+            </RouterLink>
+          </div>
+        </div>
       </div>
     </div>
   </div>
